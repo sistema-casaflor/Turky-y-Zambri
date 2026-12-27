@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Tuky y Zambri</title>
+<meta name="description" content="Ramos Mejía, 1998. Un profesor entra de noche al colegio a buscar unas pruebas. Dos minutos, dijo.">
+<!-- Vista previa al compartir el link (WhatsApp y demás) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Tuky y Zambri">
+<meta property="og:description" content="Ramos Mejía, 1998. Un profesor entra de noche al colegio a buscar unas pruebas. Dos minutos, dijo.">
+<meta property="og:url" content="https://sistema-casaflor.github.io/Turky-y-Zambri/">
+<meta property="og:image" content="https://sistema-casaflor.github.io/Turky-y-Zambri/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <div id="teatro">
+    <canvas id="escena" width="320" height="160" role="img" aria-label="Escena del juego"></canvas>
+    <div id="marcas" hidden></div>
+    <div id="tarjeta" hidden></div>
+    <div id="voz" aria-live="polite" hidden></div>
+    <div id="telon"></div>
+    <div id="pausa" role="status" hidden><span class="tecla">Juego en pausa. Pulse ESPACIO para continuar.</span><span class="dedo">Juego en pausa. Toque para continuar.</span></div>
+    <div id="titulo"><h1>Tuky y Zambri</h1><p>Ramos Mejía, 1998</p><div><button id="empezar">Empezar</button><button id="seguir" hidden>Continuar</button></div></div>
+  </div>
+  <section id="abajo">
+    <p id="frase">&nbsp;</p>
+    <div id="panel" hidden><div id="verbos"></div><div id="inv" aria-label="Inventario"></div></div>
+    <div id="opciones" hidden></div>
+    <div id="final" hidden></div>
+    <nav><button id="pista">Filosofar (pista)</button><button id="ver">Ver objetos</button><button id="pausar">Pausa</button><button id="abrir-menu">Menú</button><button id="sonido">Sonido: sí</button><button id="reiniciar">Reiniciar</button></nav>
+  </section>
+</main>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menú del juego" hidden><div></div></div>
+<script src="motor/dibujo.js"></script>
+<script src="motor/sonido.js"></script>
+<script src="motor/motor.js"></script>
+<script src="motor/personajes.js"></script>
+<!-- Cada lugar del colegio vive en su carpeta. Cada uno usa su renglón y no toca los demás: así Git los junta solo. -->
+<!-- Entrada -->
+<script src="lugares/entrada/arte.js"></script>
+<script src="lugares/entrada/guion.js"></script>
+<!-- Lugar 2: libre -->
+
+<!-- Lugar 3: libre -->
+
+<!-- Lugar 4: libre -->
+
+<!-- Lugar 5: libre -->
+
+<!-- Fin de los lugares -->
+<script src="creditos.js"></script>
+<script>Juego.arrancar()</script>
+</body>
+</html>

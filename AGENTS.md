@@ -1,0 +1,86 @@
+# Guía para trabajar en Tuky y Zambri
+
+Para cualquier IA o persona que toque el código. Los pasos con GitHub están en `README.md`.
+
+Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin librerías. Se abre `index.html` y listo. Lo que está en `main` es lo que se publica.
+
+## Para no pisarse
+
+- Trabajá solo en la carpeta de tu lugar, `lugares/<lugar>/`. No reformatees ni ordenes archivos ajenos.
+- En `index.html`, poné tus `<script>` debajo de un renglón `Lugar N: libre` y cambiá "libre" por el nombre del lugar. No toques los otros renglones.
+- Si hace falta cambiar `motor/` o el lugar de otro, que sea un cambio chico, en un Pull Request aparte y avisando en el grupo.
+- Trabajá en una rama y sumala con un Pull Request. Nunca subas directo a `main`.
+- El repositorio es público: nada de datos personales, fotos de personas ni contraseñas, tampoco en comentarios o commits.
+
+## Dónde está cada cosa
+
+- `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
+- `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos.
+- `creditos.js`: los nombres del final. Se cambia la lista `NOMBRES`.
+
+## Teclas
+
+`.` pasa el diálogo. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa.
+
+## Cómo sumar un lugar
+
+1. Crear `lugares/patio/guion.js` y agregar su `<script>` en uno de los renglones libres de `index.html`.
+2. Registrar la pantalla. La escena mide 320 × 160. Las llaves de afuera evitan que los nombres choquen con los de otro lugar:
+
+```js
+{
+Juego.objeto('pelota', {
+  nombre: 'pelota', mirar: 'Está desinflada. Como yo los lunes.',
+  icono: p => p.o(12, 12, 8, 8, '#a8323a')   // dibujo de 24 × 24
+});
+Juego.sala('patio', {
+  inicio: [40, 130],              // dónde aparece Tuky
+  piso: [10, 122, 310, 150],      // por dónde camina: x1, y1, x2, y2
+  ambiente: { musica: 'calle', lluvia: 0 },
+  fondo: g => { g.grad(0, 0, 320, 160, ['#10183e', '#4a4480']); },
+  pista: async j => j.decir('tuky', 'Miraría la pelota.'),
+  cosas: {
+    pelota: {
+      nombre: 'pelota', zona: [150, 120, 12, 12], pie: [140, 130],
+      mirar: 'Una pelota quieta.',
+      agarrar: async j => { j.dar('pelota'); await j.decir('tuky', 'Ahora es mía.'); }
+    }
+  }
+});
+}
+```
+
+3. Para llegar desde otro lugar: `await j.irA('patio')`. Para verlo sin jugar todo, abrir el juego y escribir `Juego.api.irA('patio')` en la consola del navegador.
+4. `lugares/entrada/` es el ejemplo completo: diálogos con opciones, objetos que se combinan y dibujo.
+
+Un texto suelto lo dice Tuky. Una lista de textos va rotando. Una función es una escena.
+Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
+Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
+
+## Probar antes de subir
+
+El juego no tiene armado ni compilación: lo que está en la carpeta es lo que se publica.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa y menú. También corre solo en cada Pull Request.
+Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un acertijo, hay que actualizar `pruebas/jugar.cjs`.
+
+## Reglas de la casa
+
+- Los profesores son personajes de ficción: se usan solo los apodos y nombres del juego, nunca apellidos reales.
+- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las travesuras de 6to.
+- Elisa habla de los griegos. Tuky cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
+
+## Lo que ya se sabe de la historia
+
+- Es 1998, de noche. Tuky entra a buscar las pruebas de sexto. Elisa espera en el auto.
+- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron.
+- Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
+- Alguien tocó el timbre, y estaban todos en el hall.
+- Quién fue y qué hay en el álef lo deciden entre los cuatro.
