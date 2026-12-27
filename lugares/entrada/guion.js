@@ -118,9 +118,9 @@ async function charla(j){
 async function abrir(j){
   if(!j.tiene('linterna')){await G(j,'Abro y… negro. Negro absoluto. Necesito una linterna.');return G(j,'Elisa debe tener una. Elisa tiene de todo.')}
   if(!j.marca('entrada.conPilas')){await G(j,'Adentro no se ve nada y la linterna no tiene pilas.');return G(j,'Algo mío tiene pilas. Seguro. Lo tengo en el bolsillo.')}
-  await G(j,'Entra. Gira. Abre. Es la primera vez que me salen las tres.');j.sonar('puerta');j.quitar('llave');
+  await G(j,'Entra. Gira. Abre. Es la primera vez que me salen las tres.');j.sonar('puerta');
   await L(j,'¡Dos minutos, Tuky! ¡Yo te espero hasta mañana, tranquilo!');
-  await j.irA('hall',44,132,1)}
+  j.quitar('llave');await j.irA('hall',44,132,1)}
 
 // ---------- el hall ----------
 const ojos=[[284,106],[295,100],[304,108],[311,97]],P=['cieri','santamaria','larralde','torriani'];
@@ -132,7 +132,8 @@ Juego.sala('hall',{
     let l=j.marca('entrada.luz')?Juego.raton:null;if(l&&j.marca('entrada.salieron'))l=[278,104];
     A.noche(g,[j.x,104],l,j.marca('entrada.salieron')?44:31);
     if(j.marca('entrada.pruebas')&&!j.marca('entrada.salieron'))ojos.forEach(([x,y],i)=>{if((t+i*900)%3400>220){g.r(x,y,2,2,'#f4f0c0');g.r(x+4,y,2,2,'#f4f0c0')}})},
-  async alEntrar(j){if(j.marca('entrada.luz'))return;
+  async alEntrar(j){if(j.marca('entrada.salieron'))return final(j); // cerró en medio del final
+    if(j.marca('entrada.luz'))return;
     await G(j,'No veo nada. No es miedo: es una respuesta evolutiva.');j.marcar('entrada.luz');j.sonar('agarrar');await j.esperar(500);
     await G(j,'¡Ah! El hall. Oscuridad, sombras en la pared… Es la caverna de Platón, pero con cartelera.');
     await G(j,'A ver. ¿Dónde dejé las pruebas?')},

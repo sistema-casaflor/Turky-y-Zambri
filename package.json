@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "jugar": "npx http-server . -c-1 -o",
-    "test": "node pruebas/lugares.cjs && node pruebas/menu.cjs && node pruebas/pausa.cjs && node pruebas/pistas.cjs && node pruebas/jugar.cjs 960x680 && node pruebas/jugar.cjs 390x780"
+    "test": "node pruebas/lugares.cjs && node pruebas/menu.cjs && node pruebas/pausa.cjs && node pruebas/pistas.cjs && node pruebas/guardado.cjs && node pruebas/jugar.cjs 960x680 && node pruebas/jugar.cjs 390x780"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

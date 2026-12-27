@@ -68,8 +68,12 @@ npx playwright install chromium
 npm test
 ```
 
-Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa y menú. También corre solo en cada Pull Request.
+Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa, menú y partida guardada. También corre solo en cada Pull Request.
 Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un acertijo, hay que actualizar `pruebas/jugar.cjs`.
+
+## La partida guardada
+
+Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena, sacar un objeto (`j.quitar`) recién cuando ya no haga falta: si alguien cierra en el medio, vuelve a ese punto. `pruebas/guardado.cjs` lo controla.
 
 ## Reglas de la casa
 

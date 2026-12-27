@@ -32,7 +32,7 @@ const ubicarPausa=()=>{const b=$('pausa'),H=$('teatro').clientHeight,h=b.offsetH
 //   ['Texto del botón', () => { lo que hace }]
 // y si necesita una página propia, sumarla a PAGINAS y abrirla con abrirMenu('nombre').
 const MENU=[
-  ['Continuar',()=>abrirMenu(null)],
+  ['Continuar',()=>{abrirMenu(null);if(modo==='titulo'&&leer())$('seguir').click()}],
   ['Atajos',()=>abrirMenu('atajos')],
 ];
 const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente']];
@@ -53,8 +53,15 @@ addEventListener('keyup',e=>{if(e.key===' '&&!menu&&modo!=='titulo')e.preventDef
 for(const n of['click','pointerdown','pointermove','contextmenu'])addEventListener(n,e=>{if(!congelado()||enMenu(e))return;e.stopImmediatePropagation();e.preventDefault();if(n==='click'){if(menu)abrirMenu(null);else pausar(false)}},true);
 $('pausar').onclick=()=>pausar(true);
 $('abrir-menu').onclick=()=>abrirMenu('principal');
-const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch{}};
-const leer=()=>{try{const d=JSON.parse(localStorage.getItem(CLAVE));return d&&J.salas[d.sala]?d:null}catch{return null}};
+// La partida se guarda sola: en cada cambio, mientras camina y al irse de la página.
+let guardado='',ultimo=0;
+const enPartida=()=>(modo==='juego'||modo==='creditos')&&!!E.sala;
+const guardar=()=>{if(!enPartida())return;const s=JSON.stringify(E);if(s===guardado)return;try{localStorage.setItem(CLAVE,s);guardado=s}catch{}};
+const completar=d=>d&&J.salas[d.sala]?{...nuevo(),...d,inv:(d.inv||[]).filter(o=>J.objetos[o]),marcas:d.marcas||{}}:null;
+const leer=()=>{for(const c of[CLAVE,'cuatro-del-fondo'])try{const d=completar(JSON.parse(localStorage.getItem(c)));if(d)return d}catch{}return null};
+const sePuedeGuardar=()=>{try{localStorage.setItem(CLAVE+'-prueba','1');localStorage.removeItem(CLAVE+'-prueba');return true}catch{return false}};
+const borrarPartida=()=>{guardado='';for(const c of[CLAVE,'cuatro-del-fondo'])try{localStorage.removeItem(c)}catch{}};
+addEventListener('pagehide',()=>guardar());document.addEventListener('visibilitychange',()=>{if(document.hidden)guardar()});
 const sala=()=>J.salas[E.sala];
 const val=v=>typeof v==='function'?v(j):v;
 
@@ -88,7 +95,7 @@ const j={
   async narrar(texto){const d=$('voz');d.textContent=texto;d.style.color='#f3ead2';d.className='narra';d.hidden=false;ayuda();await new Promise(r=>{let ok=0;const f=()=>{if(!ok){ok=1;cancelar(t);avanzar=null;r()}};const t=tras(2200+texto.length*62,f);avanzar=f});d.hidden=true;d.className=''},
   async fundido(f){$('telon').classList.add('baja');await espera(quieto?30:450);await f?.();await espera(80);$('telon').classList.remove('baja');await espera(quieto?0:300)},
   async irA(id,x,y,dir=1){await j.fundido(()=>{const s=J.salas[id];E.sala=id;[E.x,E.y]=[x??s.inicio[0],y??s.inicio[1]];E.dir=dir;modo='juego';Sonido.ambiente(val(s.ambiente)||{});guardar();vista()});await sala().alEntrar?.(j)},
-  async creditos(){await j.fundido(()=>{modo='creditos';corte=reloj;habla=null;Sonido.ambiente({musica:'calle'});try{localStorage.removeItem(CLAVE)}catch{}vista()})},
+  async creditos(){await j.fundido(()=>{modo='creditos';corte=reloj;habla=null;Sonido.ambiente({musica:'calle'});E.fin=true;guardar();vista()})},
 };
 J.api=j;
 
@@ -146,7 +153,7 @@ $('ver').onclick=()=>{const m=$('marcas');if(!m.hidden){m.hidden=true;return}if(
   const v=[];[...m.children].forEach(b=>{const r={x:b.offsetLeft-b.offsetWidth/2,w:b.offsetWidth,h:b.offsetHeight};let y=b.offsetTop;for(let k=0;k<30&&v.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&Math.abs(y-o.y)<r.h);k++)y+=b.offsetTop>m.clientHeight*.7?-6:6;v.push({...r,y});b.style.top=y+'px'})};
 $('sonido').onclick=()=>{Sonido.prender();const a=Sonido.alternar();$('sonido').textContent=a?'Sonido: sí':'Sonido: no'};
 $('reiniciar').onclick=()=>{const b=$('reiniciar');if(b.dataset.ok){J.volverAlTitulo()}else{b.dataset.ok=1;b.textContent='¿Seguro?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Reiniciar'},2500)}};
-J.volverAlTitulo=()=>{try{localStorage.removeItem(CLAVE)}catch{}location.reload()};
+J.volverAlTitulo=()=>{E=nuevo();modo='titulo';borrarPartida();location.reload()};
 
 // ---------- dibujo ----------
 let ant=0,npaso=0;
@@ -154,7 +161,7 @@ function andar(dt){if(!caminando)return;const c=caminando,dx=c.x-E.x,dy=c.y-E.y,
 function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);ant=ahora;if(congelado()){requestAnimationFrame(cuadro);return}
   reloj+=real;const t=reloj;for(const a of alarmas.filter(a=>a.fin<=t)){cancelar(a);a.f()}g.limpiar();
   if(modo==='titulo')J.dibujarTitulo(g,t);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
-  else{const s=sala();andar(dt);const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
+  else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
     const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));l.push({id:'tuky',x:E.x,y:E.y,dir:E.dir});l.sort((a,b)=>a.y-b.y);
     for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id==='tuky'&&!!caminando,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
@@ -162,10 +169,11 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
     if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien==='tuky')ubicarVoz()}
   cx.drawImage(g.c,0,0);requestAnimationFrame(cuadro)}
 
-const seguir=async d=>{E=d;modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
-J.arrancar=()=>{const g0=leer();$('seguir').hidden=!g0;$('empezar').onclick=()=>{Sonido.prender();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();seguir(leer())};
+const seguir=async d=>{E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
+J.arrancar=()=>{const g0=leer();$('seguir').hidden=!g0;$('no-guarda').hidden=sePuedeGuardar();const be=$('empezar');if(g0)be.textContent='Empezar de cero';
+  be.onclick=()=>{if(leer()&&!be.dataset.ok){be.dataset.ok=1;be.textContent='¿Borrar la partida?';setTimeout(()=>{delete be.dataset.ok;be.textContent='Empezar de cero'},3000);return}Sonido.prender();borrarPartida();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();seguir(leer())};
   vista();requestAnimationFrame(cuadro);
-  const h=window.claude?.hot;h?.snapshot?.(()=>modo==='juego'?E:null);const vuelve=d=>{if(d&&J.salas[d.sala])seguir(d)};h?.ready?h.ready(vuelve):vuelve(h?.data)};
-J._=()=>({pausa,menu,reloj,E,ocupado,modo,avanzar:!!avanzar});
+  const h=window.claude?.hot;h?.snapshot?.(()=>enPartida()?E:null);const vuelve=d=>{d=completar(d);if(d)seguir(d)};h?.ready?h.ready(vuelve):vuelve(h?.data)};
+J._=()=>({voz:$('voz').hidden?'':$('voz').textContent,pausa,menu,reloj,E,ocupado,modo,avanzar:!!avanzar});
 window.Juego=J;
 }
