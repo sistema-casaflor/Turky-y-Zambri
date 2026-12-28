@@ -38,11 +38,11 @@ Juego.sala('vereda',{
     if(pasado(j))return;
     await j.narrar('Ramos Mejía, 1998. Un martes, a las doce menos cuarto de la noche.');
     await j.caminar(88,126);
-    await G(j,'Acá estamos. Entro, agarro las pruebas de sexto y salgo. Dos minutos.');
+    await G(j,'Acá estamos. Entro, agarro las pruebas de sexto B y salgo. Dos minutos.');
     await L(j,'¿Qué pruebas?');
     await G(j,'Las pruebas. Pruebas en el sentido… amplio de la palabra. Dos minutos.');
-    await L(j,'Confío plenamente en vos, Tuky. Por eso traje un libro y una frazada.');
-    await G(j,'¡Gracias, mi amor! Un año de casados y ya me conocés.');
+    await L(j,'Confío plenamente en vos, Gerardo. Pero no recuerdo que hayas tomado evaluaciones.');
+    await G(j,'Las tomé en potencia, mi amor. En acto, todavía no. Es de Aristóteles.');
     await j.caminar(156,130);
     await G(j,'Mirá, tengo la llave. La saco con cuidado y…');
     j.sonar('agarrar');await j.esperar(350);j.sonar('tornillo');j.marcar('entrada.cayo');j.dar('walkman',false);
@@ -98,7 +98,7 @@ async function charla(j){
       !m('chicle')&&['chicle','¿Tenés algo pegajoso?'],
       !m('pidioLuz')&&['luz','¿Hay una linterna en la guantera?'],
       !m('radioOff')&&['historia','¿Cómo entraron los griegos en Troya?'],
-      ['cuatro',m('cuatro')?'¿Y esa astilla que tenés en la cartera?':'¿Qué opinás de los de sexto?'],
+      ['cuatro',m('cuatro')?'¿Y esa astilla que tenés en la cartera?':'¿Qué opinás de los de sexto B?'],
       m('pidioLuz')&&['sombrero','¿De quién es el sombrero de la guantera?'],
       ['filo','¿Vos sos más de Platón o de Aristóteles?'],
       ['miedo','¿Te da miedo quedarte sola?'],
@@ -111,7 +111,7 @@ async function charla(j){
     if(k==='cuatro'&&!m('cuatro')){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi? Un desastre. Irrecuperables. Les puse un uno a cada uno y me quedé corta.');await L(j,'El otro día destrozaron un banco. En mil pedazos. Fui a buscar al preceptor, volvimos a los pocos minutos y el banco estaba entero.');await G(j,'¿Lo arreglaron?');await L(j,'Magistralmente. No se notaba ni una marca.');await G(j,'¿Te estás riendo?');await L(j,'Es alergia.')}
     else if(k==='cuatro'){await L(j,'Es evidencia.');await G(j,'¿Del banco? ¿Pero el banco no estaba entero?');await L(j,'Por eso es evidencia. Y si les contás que me hacen reír, lo niego y les tomo la Ilíada, verso por verso.')}
     if(k==='sombrero'){await L(j,'Mío. Es para el sol.');await G(j,'Son las doce de la noche.');await L(j,'Por eso está guardado.');await L(j,'Algún día un templo griego, Tuky. Un avión a hélice. Un mapa. Lejos de Ramos Mejía.');await G(j,'¡Qué lindo! ¿Y yo qué hago?');await L(j,'Vos cuidás el campamento. Desde Ramos Mejía.')}
-    if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto año.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Torriani.')}
+    if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto B.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Torriani.')}
     if(k==='miedo'){await L(j,'Tuky, me casé con vos. Ya no me asusta nada.');await G(j,'¡Qué lindo lo que dijiste!');await L(j,'Además, soy una aventurera. En lo que tardás en abrir una puerta, yo descubro una estatua griega, me la roban y la recupero.');await G(j,'Jajaja. Abrigate.')}
     if(k==='fe'){await L(j,'Muchísimo. Lo digo siempre, delante de gente.');await G(j,'¿Y cuando no hay gente?');await L(j,'Cuando no hay gente traigo la frazada.');await G(j,'¿Y si te dijera que vine por otra cosa?');await L(j,'Me sorprendería muchísimo. Avisame antes, así pongo la cara.')}
     if(k==='chau'){await L(j,'Por supuesto. Tomate cinco horas.');return}
@@ -154,7 +154,7 @@ Juego.sala('hall',{
   pista:async j=>G(j,M(j,'ruido')?'Santo Tomás iba del efecto a la causa. El efecto dijo «yo no fui», abajo de la escalera. La causa debe tener unos diecisiete años.':'Aristóteles decía que el alma no piensa nunca sin una imagen. Yo me imagino la número 3 atrás de algo que brilla. Un trofeo, por ejemplo.'),
   cosas:{
     salida:{nombre:'puerta de calle',zona:[4,46,34,72],pie:[36,130],mirar:'La puerta de calle. Del otro lado está Elisa, leyendo con la frazada puesta.',abrir:async j=>{j.sonar('trueno');await L(j,'¡Suelten esa ánfora, que es del siglo quinto antes de Cristo!');await G(j,'¿Todo bien, mi amor?');await L(j,'¡Todo tranquilo, Tuky! ¿Encontraste las pruebas?');await G(j,'¡Casi! ¡Digo, sí! ¡Digo, casi!')},salida:true},
-    cartelera:{nombre:'cartelera',zona:[47,42,46,40],pie:[72,128],mirar:['Avisos de sexto. Ninguna revista. Reviso atrás. Tampoco.','«Se perdió una campera azul.» «Se encontró una campera azul.» Están una al lado de la otra. Hace meses.','«Charla de Filosofía: no se suspende por falta de público.» Fue un éxito. Vine yo.'],agarrar:'Si saco una chinche se cae todo el sistema.'},
+    cartelera:{nombre:'cartelera',zona:[47,42,46,40],pie:[72,128],mirar:['Avisos de sexto B. Ninguna revista. Reviso atrás. Tampoco.','«Se perdió una campera azul.» «Se encontró una campera azul.» Están una al lado de la otra. Hace meses.','«Charla de Filosofía: no se suspende por falta de público.» Fue un éxito. Vine yo.'],agarrar:'Si saco una chinche se cae todo el sistema.'},
     copas:{nombre:'vitrina de trofeos',zona:[103,68,48,50],pie:[96,128],mirar:j=>G(j,M(j,'copas')?'Trofeos. Más horizontales que antes. Y ninguna Hechos.':'Copas intercolegiales. Ninguna de filosofía. Atrás de la más grande asoma un papel. Si muevo un trofeo, uno solo…'),abrir:mover,agarrar:mover,empujar:mover,usar:mover,con:{linterna:'Alumbro. Atrás de la copa grande asoma un papel.'}},
     direccion:{nombre:'dirección',zona:[163,44,32,74],pie:[180,128],mirar:'La dirección. Acá Joan decide quién llegó tarde. Figuro en el primer puesto, y soy profesor.',abrir:'Cerrada. Joan guarda los partes de amonestaciones como si fueran el Santo Grial.',hablar:'Permiso, ¿puedo pasar? …Me salió solo.',empujar:'No cede. Joan tampoco.'},
     timbre:{nombre:'timbre',zona:[170,21,18,17],pie:[180,128],mirar:['San Agustín decía que sabía qué es el tiempo, siempre que nadie se lo preguntara. Para mí el tiempo es este timbre.','El timbre. Suena y salen todos corriendo. Aristóteles lo llamaba causa eficiente.'],usar:'No llego. Y a esta hora sería una declaración de guerra.'},
