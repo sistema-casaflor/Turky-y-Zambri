@@ -26,7 +26,7 @@ Juego.sala('laboratorio',{
     await j.decir('ferrando','Uno, diez, once, cien… ¡Ay! Estoy bien. Era el matafuegos.');
     await j.decir('larralde','Es Ferrando. Da vueltas del otro lado de la puerta. Si me ve, me manda a dirección. Linterna, y nada más.');
     await j.narrar('La luz grande se ve desde el pasillo. Prendela solo para lo que haga falta. Después, apagala o escondete.');
-    await j.narrar('Ahora podés elegir a cualquiera de los cinco: tocá su cara, abajo.')},
+    await j.narrar('Ahora podés elegir a cualquiera de los seis: tocá su cara, abajo.')},
   pista:async j=>{
     if(libre(j))return j.yo(j.marca('laboratorio.salvo')?'Lo mío ya está. Queda saber qué necesita cada uno de los otros.':j.tiene('paquete')?'Ferrando se fue. En la biblioteca hay un fichero que no abre nadie.':'Ferrando se fue, pero no me voy sin el paquete. Sigue en la pecera.');
     if(!j.marca('laboratorio.paquete'))return j.yo('Primero, el paquete. Está en la pecera de vidrio, a la vista de cualquiera que entre.');

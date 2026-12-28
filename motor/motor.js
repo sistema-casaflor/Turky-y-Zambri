@@ -37,7 +37,7 @@ const MENU=[
   ['Continuar',()=>{abrirMenu(null);if(modo==='titulo'&&leer())$('seguir').click()}],
   ['Atajos',()=>abrirMenu('atajos')],
 ];
-const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 5','Cambiar de personaje, cuando se pueda']];
+const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 6','Cambiar de personaje, cuando se pueda']];
 const PAGINAS={
   principal:()=>['Menú',[],MENU],
   atajos:()=>['Atajos',ATAJOS.map(([k,t])=>{const d=document.createElement('p'),b=document.createElement('kbd');b.textContent=k;d.append(b,t);return d}),[['Volver',()=>abrirMenu('principal')]]],
@@ -157,8 +157,8 @@ function pintarInv(){const n=$('inv');n.replaceChildren();E.inv.forEach(id=>{con
 function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habla.quien];let x,y;if(habla.quien===E.quien){x=E.x;y=E.y-p.alto}else{const o=E.otros[habla.quien],q=o?.sala===E.sala?o:sala().gente?.[habla.quien];x=q?q.x:160;y=q?q.y-p.alto:40}
   const W=cv.clientWidth,H=cv.clientHeight,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(6,Math.min(W-w-6,x/320*W-w/2))+'px';d.style.top=Math.max(4,y/160*H-h-4)+'px'}
 function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
-function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?250:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
-// Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 5.
+function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?270:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+// Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
 const cambiarA=q=>{if(!ocupado&&modo==='juego'&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;correr(()=>j.cambiar(q))}};
 function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=Dibujo.figura(q,{t:200}),c=new Pincel(28,24);c.pegar(p,14-Dibujo.PX-1,d.alto-Dibujo.PY+1);b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
 $('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};

@@ -8,8 +8,8 @@
 // Cada lugar se suma al final de su guión con Ronda.armar('patio',{...}).
 {
 const A=Arte,{Pincel}=Dibujo;
-const DOCENTE={laboratorio:'ferrando',taller:'tuky',biblioteca:'elisa',patio:'rizo',preceptoria:'joan'};
-const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio'};
+const DOCENTE={laboratorio:'ferrando',taller:'tuky',biblioteca:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo'};
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio',marquevichi:'gimnasio'};
 const CFG={},FRASES={
   ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
   tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
@@ -82,7 +82,8 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
     santamaria:m('biblioteca.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
-    fridel:m('patio.salvo')?'Arriba, atrás de la bandera.':'Rizo dijo «amén» once veces. Ninguna fue igual.'}[q]};
+    fridel:m('patio.salvo')?'Arriba, atrás de la bandera.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
+    marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
   const[k]=await j.elegir([['estan','¿Cómo están todos?'],!j.marca('laboratorio.libre')&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
   if(k==='nada')return j.yo('Contestó el eco. Dice que está bien.');

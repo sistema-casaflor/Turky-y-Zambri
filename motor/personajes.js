@@ -87,8 +87,8 @@ Juego.personaje('elisa',{nombre:'Elisa',color:'#ff9fa8',alto:62,dibujar(p,{t,hab
 // ---------- los alumnos ----------
 // Los alumnos, en orden. El final y los créditos se acomodan solos a esta lista.
 // Para sumar uno: agregarlo acá, dibujarlo abajo con pibe() y nombrarlo en los textos.
-Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel']];
-const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos'};
+Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel'],['marquevichi','Marquevichi']];
+const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos',marquevichi:'Pablo'};
 // Uniforme de camisa celeste y pantalón gris.
 // largo: de la cadera a los pies. torso: de la cadera al hombro. ancho: hombros. panza: cuánto se infla abajo.
 // atras y adelante: el pelo, antes y después de la cara. ropa: lo que lleva encima de la camisa.
@@ -133,4 +133,10 @@ pibe('torriani','#e6a8ff',{largo:21,torso:17,ancho:7.4,panza:.8,brazos:4.8,piel:
 pibe('fridel','#ff9a7a',{largo:23,torso:16.5,ancho:6.2,panza:.9,brazos:4.2,piel:'#fdd2b4',sombra:'#e09a8c',iris:'#38b0a0',k:5,ceja:'#c89430',pupila:1.05,cara:[[-6,-4.6],[-6.6,-10],[-4,-15.6],[1,-17],[6,-15.4],[7.6,-9.6],[7,-3.6],[3.6,.2],[-2.4,.2]],ojos:[.2,5.8,-9.8,2.7],nariz:0,
   atras:p=>p.f([[-7,-6],[-7.6,-12],[-4,-17],[0,-14],[-3,-6]],'#e0b04c'),
   adelante:p=>{p.fs([[-6.6,-7,1],[-7.8,-13],[-5.6,-17],[-4.4,-20,1],[-2.4,-18],[-.4,-21,1],[1.4,-18.4],[4,-20.4,1],[5,-17.6],[8,-17.4,1],[7.4,-13,1],[3,-14.8],[-2,-14],[-4.4,-11],[-4.8,-7,1]],'#fce484','#e0a840',.9,-.9);p.e(-1.6,-5.4,1.5,1,'#ffb0a0');p.e(-6.6,-1.4,2.6,3.2,'#c02048');p.e(-6,-1.6,1.9,2.6,'#ff5060');p.v([[-5.6,.8],[0,3],[6.6,1]],1.8,'#38345c');p.e(7.4,-.4,1.8,2.8,'#c02048')}});
+// Pablo: aspecto provisorio. Castaño con raya al costado, anteojos y buzo verde sobre los hombros.
+pibe('marquevichi','#8fe8c8',{largo:23,torso:15.5,ancho:5,brazos:3.6,piel:'#f8c49c',sombra:'#cc8874',iris:'#4c8c3c',k:6,ceja:'#5c3020',cara:[[-4.6,-4],[-5.6,-10],[-4.6,-16],[1,-17.6],[6,-16],[6.6,-10],[5,-3],[2.4,.6],[-1.4,-.2]],ojos:[.2,5.8,-9.8,2.3],nariz:.9,
+  atras:p=>p.f([[-6.4,-4],[-7,-11],[-4,-16],[0,-13],[-3,-5]],'#6c3828'),
+  adelante:p=>{p.fs([[-5.8,-5.4,1],[-7.6,-11],[-6.6,-17],[-2.6,-20.4],[2,-19.4,1],[6.6,-20],[9,-16.4],[7.4,-13.2,1],[5,-15.8],[.6,-16.4],[-2.8,-13.8],[-4,-9],[-4,-5.4,1]],'#a0583c','#6c3828',1,-.7);p.v([[1.8,-19],[-1.4,-17],[-3.6,-13]],.9,'#d88c5c');p.v([[2.6,-18.4],[6,-18.4],[7.8,-16.6]],.9,'#d88c5c');
+    const x=p.x;x.strokeStyle='#1c1030';x.lineWidth=1.1;for(const[a,w]of[[6,2.7],[.3,3.3]]){x.beginPath();x.roundRect(a-w,-13,w*2,6.2,1.6);x.stroke()}p.v([[-3,-10.6],[-5.4,-10]],1,'#1c1030')},
+  ropa:(p,H,C,A)=>{p.f([[-A-1,H+2],[0,H-1.2],[A+1,H+2],[A,H+5.4],[1.6,H+5],[-A-.8,H+6.6]],'#2c9c64');p.v([[-A,H+5.8],[0,H+4.4]],.9,'#186c54');p.v([[1,H+5],[-.4,H+12]],2.8,'#186c54');p.v([[2.4,H+5],[3.4,H+11.4]],2.8,'#38b878');p.v([[-A+.6,H+1.8],[0,H],[A-.4,H+1.8]],.9,'#7ce0a0')}});
 }
