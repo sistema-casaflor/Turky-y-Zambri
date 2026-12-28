@@ -8,7 +8,7 @@ const LEPRUS={
   taller:{nombre:'TALLER',pasa:'En el taller, la máquina del pañol contesta «una cosa es una cosa». Tuky le dijo «y otra cosa es otra cosa». Van a estar un rato.'},
   preceptoria:{nombre:'PRECEPTORIA',pasa:'En preceptoría, la cuota de equipamiento figura en cero pesos. Joan la está corrigiendo a mano, alumno por alumno.'},
   patio:{nombre:'PATIO',pasa:'En el patio, el parlante dice «amén» cada cuatro segundos. Rizo le contesta siempre.'},
-  gimnasio:{nombre:'GIMNASIO',pasa:'En la obra, un cartel luminoso avisa que el gimnasio se inaugura mañana. Rizo está dando las gracias.'}};
+  tercero:{nombre:'TERCER PISO',pasa:'En la obra, un cartel luminoso avisa que el tercer piso se inaugura mañana. Rizo está dando las gracias.'}};
 // una computadora de 1998: monitor de tubo y teclado
 const Puesto=(g,x,y,k)=>{const {pieza,TINTA}=A,P=l=>l.map(([a,b,c])=>[x+a*k,y+b*k,c]);pieza(g,P([[8,24],[20,24],[23,31],[5,31]]),'#b8ac9c',1.2);pieza(g,P([[0,1],[27,0],[27.6,24],[.6,25]]),'#e8e0d0',1.5);g.poli(P([[23,.6],[27,.2],[27.4,23.6],[23.4,24]]),'#b8ac9c');
   const v=P([[3,4],[21.6,3.4],[21.6,19],[3.4,19.6]]).map(p=>[p[0],p[1],1]);pieza(g,v,'#1c3468',1.2);g.en(v,()=>g.poli(P([[13,2],[18,2],[9,21],[4,21]]),'#34549c'));g.e(x+24.6*k,y+21*k,.9,.9,'#2cd070')};

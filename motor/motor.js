@@ -119,7 +119,9 @@ const j={
     const t=toque(1500+texto.length*62);ayuda();await t;d.hidden=true;habla=null;await espera(90)},
   // Lista de respuestas. Devuelve la clave elegida.
   elegir(ops){return new Promise((r,no)=>{if(apurado())return no(CORTE);const o=$('opciones'),cierra=()=>{o.hidden=true;$('panel').hidden=false;opciones=null;medir()};o.replaceChildren();ops.filter(Boolean).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{cierra();r([k,t])};o.append(b)});opciones=()=>{cierra();no(CORTE)};$('panel').hidden=true;o.hidden=false;$('frase').textContent='Elegí qué decir';medir()})},
-  async caminar(x,y){if(apurado()&&!llegando){E.dir=x<E.x?-1:x>E.x?1:E.dir;E.x=x;E.y=y;return}caminando={x,y};await new Promise(r=>{caminando.fin=r})},
+  async caminar(x,y,corre=false){if(apurado()&&!llegando){E.dir=x<E.x?-1:x>E.x?1:E.dir;E.x=x;E.y=y;return}caminando={x,y,corre};await new Promise(r=>{caminando.fin=r})},
+  // lo mismo, pero a la carrera
+  correr:(x,y)=>j.caminar(x,y,true),
   // Tarjeta de papel en primer plano
   async tarjeta(clase,html){if(apurado())return;Sonido.fx('papel');const d=$('tarjeta');d.className=clase;d.innerHTML=html;d.hidden=false;await espera(350);await toque();d.hidden=true},
   // Dibujo en primer plano, sobre la sala
@@ -223,14 +225,16 @@ J.volverAlTitulo=()=>{E=nuevo();modo='titulo';borrarPartida();location.reload()}
 
 // ---------- dibujo ----------
 let ant=0,npaso=0;
-function andar(dt){if(!caminando)return;const c=caminando,dx=c.x-E.x,dy=c.y-E.y,d=Math.hypot(dx,dy),v=dt*.062;if(Math.abs(dx)>1)E.dir=dx>0?1:-1;if(d<=v){E.x=c.x;E.y=c.y;caminando=null;c.fin?.();return}E.x+=dx/d*v;E.y+=dy/d*v;const n=Math.floor(reloj/300);if(n!==npaso){npaso=n;Sonido.fx('paso')}}
+function andar(dt){if(!caminando)return;const c=caminando,dx=c.x-E.x,dy=c.y-E.y,d=Math.hypot(dx,dy),v=dt*(c.corre?.13:.062);if(Math.abs(dx)>1)E.dir=dx>0?1:-1;if(d<=v){E.x=c.x;E.y=c.y;caminando=null;c.fin?.();return}E.x+=dx/d*v;E.y+=dy/d*v;const n=Math.floor(reloj/(c.corre?180:300));if(n!==npaso){npaso=n;Sonido.fx('paso')}}
 function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);ant=ahora;if(congelado()){requestAnimationFrame(cuadro);return}
   reloj+=real;const t=reloj;for(const a of alarmas.filter(a=>a.fin<=t)){cancelar(a);a.f()}g.limpiar();
   if(modo==='titulo'&&presenta!==null){if(t-presenta>J.duraPresentacion)saltear();else J.dibujarPresentacion(g,t-presenta)}else if(modo==='titulo')J.dibujarTitulo(g,t,t-corte);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
     const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,j});g.pegar(p,q.x-Dibujo.PX,q.y-Dibujo.PY,(q.dir??1)<0)}
+    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,corre:q.id===E.quien?!!caminando?.corre:!!q.corre,j});
+      // escala: [ancho, alto], para el que está lejos o agachado. marco: el hueco por el que se lo ve
+      const poner=()=>q.escala?g.parar(p,q.x,q.y,(q.dir??1)<0,...q.escala):g.pegar(p,q.x-Dibujo.PX,q.y-Dibujo.PY,(q.dir??1)<0);if(q.marco)g.porEl(q.marco,poner);else poner()}
     s.encima?.(g,t,j);if(cerca)cerca(g,t-corte);
     if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien===E.quien)ubicarVoz()}
   cx.drawImage(g.c,0,0);requestAnimationFrame(cuadro)}

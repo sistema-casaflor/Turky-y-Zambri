@@ -46,11 +46,15 @@ class Pincel{
   // bordes netos y contorno de medio punto, para que la figura se recorte del fondo
   contorno(c){const C=rgb(c);return this.puntos(0,0,this.w,this.h,(d,X,Y,W,H)=>{const n=W*H,lleno=new Uint8Array(n);for(let i=0;i<n;i++)lleno[i]=d[i*4+3]>110?1:0;
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,q=i*4;if(lleno[i]){d[q+3]=255;continue}if((x&&lleno[i-1])||(x<W-1&&lleno[i+1])||(y&&lleno[i-W])||(y<H-1&&lleno[i+W])){d[q]=C[0];d[q+1]=C[1];d[q+2]=C[2];d[q+3]=255}else d[q+3]=0}})}
+  // lo que se ve por un hueco: marco es [x,y,ancho,alto]
+  porEl(marco,f){const x=this.x;x.save();x.beginPath();x.rect(...marco);x.clip();f(this);x.restore();return this}
+  // una figura parada en x,y, más chica o agachada
+  parar(p,x,y,espejo,ex=1,ey=ex){const c=this.x;c.save();c.imageSmoothingEnabled=false;c.translate(x,y);c.scale(espejo?-ex:ex,ey);c.drawImage(p.c,-PX,-PY,p.w,p.h);c.restore();return this}
   pegar(p,x=0,y=0,espejo=false){const M=v=>Math.round(v*K)/K;this.x.imageSmoothingEnabled=false;if(!espejo)this.x.drawImage(p.c,M(x),M(y),p.w,p.h);else{this.x.save();this.x.translate(M(x)+p.w,M(y));this.x.scale(-1,1);this.x.drawImage(p.c,0,0,p.w,p.h);this.x.restore()}return this}
 }
-// La figura de un personaje, con los pies en (PX,PY) de su lienzo. Mira a la derecha.
-const AN=72,AL=84,PX=36,PY=80;
-const figura=(id,estado={})=>{const p=new Pincel(AN,AL);p.x.save();p.x.translate(PX,PY);Juego.personajes[id].dibujar(p,{t:0,...estado});p.x.restore();return p.contorno('#1a1030')};
+// La figura de un personaje, con los pies en (PX,PY) de su lienzo. Mira a la derecha. Con corre:true va corriendo.
+const AN=88,AL=100,PX=44,PY=94;
+const figura=(id,estado={})=>{const p=new Pincel(AN,AL);p.x.save();p.x.translate(PX,PY);const e={t:0,...estado};Cuerpo.correr(p,e,()=>Juego.personajes[id].dibujar(p,e));p.x.restore();return p.contorno('#1a1030')};
 // azar repetible, para que el fondo salga siempre igual
 const azar=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s^s>>>14)>>>0)/4294967296);
 window.Dibujo={Pincel,azar,rgb,bay,K,figura,AN,AL,PX,PY};

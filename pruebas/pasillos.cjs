@@ -2,7 +2,7 @@
 const {abrir}=require('./ver.cjs');
 (async()=>{const{p,fin}=await abrir({width:960,height:680});await p.addInitScript(()=>addEventListener('pagehide',e=>e.stopImmediatePropagation(),true));
 const eq=(n,c)=>{console.log(c?'ok ':'MAL',n);if(!c)process.exitCode=1};
-const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio',marquevichi:'gimnasio'},G=Object.keys(CASA);
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio',marquevichi:'tercero'},G=Object.keys(CASA);
 const st=()=>p.evaluate(()=>({...Juego._(),op:!document.getElementById('opciones').hidden}));
 const libre=async(pick=[])=>{for(let a=Date.now();Date.now()-a<40000;){const s=await st();if(s.op){if(!pick.length)throw'opciones de más';await p.click(`#opciones button[data-k=${pick.shift()}]`)}else if(s.avanzar)await p.keyboard.press('.');else if(!s.ocupado)return s;await p.waitForTimeout(50)}throw'colgado'};
 const cosa=async(v,id,...pick)=>{await p.click(`[data-v=${v}]`);const r=await p.evaluate(id=>{const c=Juego.salas[Juego._().E.sala].cosas[id].zona,b=document.getElementById('escena').getBoundingClientRect();return[b.left+(c[0]+c[2]/2)/320*b.width,b.top+(c[1]+c[3]/2)/160*b.height]},id);await p.mouse.click(...r);await p.waitForTimeout(100);return(await libre(pick)).E};
