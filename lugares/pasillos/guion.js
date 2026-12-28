@@ -83,7 +83,7 @@ Juego.sala('segundo',{
     fondo:{nombre:'escalera del fondo',zona:[283,44,30,74],pie:[284,134],salida:true,mirar:'Hasta acá llega. Dos pisos, cuatro descansos. Descansa más que nosotros.',abrir:Juego.escaleraFondo.segundo,usar:Juego.escaleraFondo.segundo}
   }});
 Ronda.armar('segundo',{puerta:'computacion',oye:'Alguien da vuelta una página, muy fuerte. Es Zambri, al lado de la puerta. Me está dando tiempo para que lo piense.',docentes:['elisa'],
-  entrada:[52,131,1],vidrio:[6,49,28,46],busto:36,luz:[262,78],pieLuz:[262,132],luzNombre:'luz del pasillo',
+  entrada:[52,131,1],vidrio:[6,49,28,68],busto:60,luz:[262,78],pieLuz:[262,132],luzNombre:'luz del pasillo',
   escondite:{nombre:'atrás del matafuegos',zona:[193,83,13,31],pie:[200,134],mirar:'Un matafuegos mide sesenta centímetros. Yo, un poco más. Pero es de noche y estoy desesperado.'},
   dibujaConducto:[113,8],conducto:{zona:[113,8,26,16],pie:[126,130]}});
 
@@ -114,7 +114,7 @@ Juego.sala('talleres',{
   }});
 async function salir(j){j.sonar('puerta');await j.irA('patio',104,136)}
 Ronda.armar('talleres',{puerta:'carpinteria',oye:'Tuky vuelve cada dos minutos a esta puerta. Dice que es la dos. Si abro, me lo cruzo.',
-  entrada:[262,131,-1],vidrio:[290,49,26,46],busto:36,luz:[208,78],pieLuz:[208,132],luzNombre:'luz del pasillo',
+  entrada:[262,131,-1],vidrio:[290,49,26,68],busto:60,luz:[208,78],pieLuz:[208,132],luzNombre:'luz del pasillo',
   escondite:{nombre:'atrás de las chapas',zona:[261,84,22,38],pie:[262,134],mirar:'Unas chapas apoyadas en la pared. Si no respiro, no hacen ruido. Si respiro, truena.'},
   dibujaConducto:[139,12],conducto:{zona:[139,12,26,16],pie:[152,130]}});
 }
