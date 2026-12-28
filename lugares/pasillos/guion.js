@@ -18,7 +18,7 @@ const caracol=(g,x)=>vano(g,x,28,g=>{const t=(a,b,c,d)=>{for(let i=0;i<5;i++){co
   t(x+24,74,x+4,54);t(x+2,96,x+24,74);t(x+27,118,x+3,96);g.poli([[x-2,96],[x+5,96],[x+5,100],[x-2,100]],'#e8a880');g.poli([[x+22,74],[x+30,74],[x+30,78],[x+22,78]],'#e8a880')});
 const tacho=(g,x,c,s)=>{A.pieza(g,[[x,99],[x+16,98.6],[x+14.6,122],[x+1.6,122]],c,1.3);g.poli([[x+11,99.4],[x+15.4,99.2],[x+14,121.4],[x+10.6,121.4]],s);A.pieza(g,[[x-1,96.6],[x+17,96],[x+17,100],[x-1,100.4]],c,1.2);g.f([[x+2,97,1],[x+4,92.6],[x+8,95],[x+11,91.6],[x+14,96.6,1]],'#fffae0')};
 const subir=(...ops)=>async j=>{const[k]=await j.elegir([...ops.map(([id,t])=>[id,t]),['nada','Me quedo acá.']]);const o=ops.find(o=>o[0]===k);if(!o)return;j.sonar('paso');await j.irA(...o[2])};
-const PATIO=['patio',180,136],PRIMERO=['primero',282,136,-1],SEGUNDO=['segundo',268,136,-1];
+const PATIO=['patio',545,138],PRIMERO=['primero',282,136,-1],SEGUNDO=['segundo',268,136,-1];
 Juego.escaleraFondo={primero:subir(['patio','Bajar al patio.',PATIO],['segundo','Subir al segundo piso.',SEGUNDO]),segundo:subir(['primero','Bajar al primer piso.',PRIMERO],['patio','Bajar hasta el patio.',PATIO]),patio:subir(['primero','Subir al primer piso.',PRIMERO],['segundo','Subir hasta el segundo.',SEGUNDO])};
 
 // ---------- primer piso ----------
@@ -48,7 +48,7 @@ Juego.sala('primero',{
     preceptoria:{nombre:'preceptoría',zona:[254,21,30,97],pie:[256,132],salida:true,mirar:'La preceptoría, al fondo de todo. Para llegar tarde hay que caminar bastante.',abrir:async j=>{j.sonar('agarrar');if(j.quien==='cieri')return j.yo('Es mi puerta, del lado de afuera. Está igual de cerrada.');await j.yo('Golpeo dos veces.');if(!j.esta('cieri','preceptoria'))return j.yo('No contesta nadie. O contesta muy bajito.');await j.decir('cieri','Ventanilla cerrada. Vuelva el lunes, con estampillado.');await j.yo('Es Lean. Está bien.')},hablar:'Permiso. …Me salió solo. Son años.'},
     fondo:{nombre:'escalera del fondo',zona:[288,29,30,89],pie:[290,134],salida:true,mirar:'La de los descansos. Para abajo, el patio. Para arriba, el segundo piso.',abrir:Juego.escaleraFondo.primero,usar:Juego.escaleraFondo.primero}
   }});
-async function bajar(j){j.sonar('paso');await j.irA('patio',96,140)}
+async function bajar(j){j.sonar('paso');await j.irA('patio',112,140)}
 Ronda.armar('primero',{puerta:'central',oye:'Se escucha a Joan contar escalones. Los cobra por separado. Si bajo, me lo cruzo.',
   entrada:[140,130,1],vidrio:[122,33,35,57],busto:40,luz:[247,78],pieLuz:[246,132],luzNombre:'luz del pasillo',
   escondite:{nombre:'atrás del tacho',zona:[100,92,18,30],pie:[116,134],mirar:'Un tacho grande. Dice «papel». Atrás entra uno, si se lo toma en serio.'},
@@ -114,7 +114,7 @@ Juego.sala('talleres',{
     soldadura:{nombre:'soldadura',zona:[217,21,38,97],pie:[237,132],mirar:'Soldadura. No hay que mirar la luz sin máscara. Ahora no hay luz, así que miro tranquilo.',abrir:'Cerrada. Alguien soldó la cerradura. Un trabajo prolijo. Un diez.'},
     vuelta:{nombre:'fondo del pasillo',zona:[288,31,30,87],pie:[266,136],mirar:'El pasillo sigue. Tuky va, vuelve y se saluda.',usar:'Por ahí anda Tuky. Si me ve, me explica por qué me vio.'}
   }});
-async function salir(j){j.sonar('puerta');await j.irA('patio',104,136)}
+async function salir(j){j.sonar('puerta');await j.irA('patio',266,136)}
 Ronda.armar('talleres',{puerta:'carpinteria',oye:'Tuky vuelve cada dos minutos a esta puerta. Dice que es la dos. Si abro, me lo cruzo.',
   entrada:[262,131,-1],vidrio:[290,34,26,83],busto:60,luz:[208,78],pieLuz:[208,132],luzNombre:'luz del pasillo',
   escondite:{nombre:'atrás de las chapas',zona:[261,84,22,38],pie:[262,134],mirar:'Unas chapas apoyadas en la pared. Si no respiro, no hacen ruido. Si respiro, truena.'},

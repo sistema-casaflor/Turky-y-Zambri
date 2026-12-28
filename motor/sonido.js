@@ -36,9 +36,16 @@ const FX={
   auto:t=>{for(let i=0;i<5;i++)punteo(48,t+i*.11,.1,.16,master,'sawtooth');soplo(t+.6,2,.4,260);for(let i=0;i<12;i++)punteo(46+i*4,t+.6+i*.13,.18,.12,master,'sawtooth')},
   torno:t=>{for(let i=0;i<40;i++)punteo(70+Math.min(i,14)*7+(i%2)*9,t+i*.06,.1,.09,master,'sawtooth');soplo(t+.4,2.2,.22,2400,'bandpass')},
   papel:t=>soplo(t,.14,.25,3500,'highpass'),
-  paso:t=>soplo(t,.05,.07,700)
+  paso:t=>soplo(t,.05,.07,700),
+  // lo que se escucha del otro lado de una puerta
+  pasos:t=>{for(let i=0;i<4;i++){soplo(t+i*.34,.11,.5,190);soplo(t+i*.34+.07,.05,.12,900)}},
+  llaves:t=>{for(let i=0;i<7;i++)punteo(2300+(i*613)%900,t+i*.07+(i%3)*.02,.16,.035,master,'triangle')},
+  tos:t=>{for(const d of[0,.3])soplo(t+d,.17,.6,620,'bandpass')},
+  murmullo:t=>{for(let i=0;i<7;i++)punteo(118+(i*37)%46,t+i*.15,.17,.09,master,'sawtooth')},
+  choque:t=>{soplo(t,.4,.6,420);for(let i=0;i<5;i++)punteo(420+i*97,t+.03+i*.05,.3,.05,master,'square')}
 };
-S.fx=n=>{if(A&&FX[n])FX[n](A.currentTime+.02)};
+// v: el volumen, para lo que suena lejos
+S.fx=(n,v=1)=>{if(!A||!FX[n])return;const m=master;if(v!==1){master=A.createGain();master.gain.value=v;master.connect(m)}try{FX[n](A.currentTime+.02)}finally{master=m}};
 document.addEventListener('visibilitychange',()=>{if(A)document.hidden||S.pausado?A.suspend():A.resume()});
 window.Sonido=S;
 }

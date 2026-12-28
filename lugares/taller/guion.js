@@ -39,7 +39,7 @@ A.agrandar(g,212,1.15,1.15,()=>{    g.v([[202,102],[203,121.6]],2.8,TINTA);g.v([
     if(!gira(j))return j.yo('Ya hay corriente. Pero los remaches hacen ruido. Si algo hiciera más ruido que yo… Algo grande, que gire.');
     return j.yo('Tuky está embobado con el torno. Prendo la luz y cierro el agujero, tranquilo.')},
   cosas:{
-    tuky:{nombre:'Tuky, del otro lado',zona:[287,37,20,28],pie:[262,136],mirar:j=>j.yo(gira(j)?'Tiene la oreja pegada al vidrio. Hace como diez minutos que no pestañea.':'Una sombra con saco de corderoy. Camina y se contesta solo. Es Tuky.'),empujar:'Peso muerto. Lo digo en el sentido técnico.',agarrar:'No tiene de dónde.',usar:'No viene con manual.'},
+    tuky:{nombre:'ruidos del otro lado',zona:[287,37,20,28],pie:[262,136],mirar:j=>j.yo(gira(j)?'Silencio. Tiene la oreja pegada a la puerta. Está escuchando el torno.':'No se ve a nadie. Se escuchan pasos largos y una voz que se contesta sola. Es Tuky.'),empujar:'Empujar un ruido es trabajo al vicio.',agarrar:'No tiene de dónde.',usar:'No viene con manual.'},
     puerta:{nombre:'puerta del taller',zona:[278,26,40,92],pie:[258,136],salida:true,mirar:'La puerta. Cierra casi siempre.'},
     conducto:{zona:[26,24,26,16],pie:[40,130]},
     tablero:{nombre:'tablero eléctrico',zona:[142,26,30,38],pie:[156,130],mirar:j=>j.yo(j.marca('taller.fusible')?'Los tres fusibles en su lugar. Trescientos ochenta volts. Se siente en los dientes.':'Faltan fusibles: uno. Sin ese, el torno es una mesa carísima.'),
