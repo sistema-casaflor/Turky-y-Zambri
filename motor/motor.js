@@ -34,7 +34,7 @@ let menu=null;                       // null, o el nombre de la página abierta
 let presenta=null;
 const saltear=()=>{if(presenta===null)return false;presenta=null;corte=reloj;vista();return true};
 for(const n of['pointerdown','keydown'])addEventListener(n,e=>{if(e.target.closest?.('nav')||menu||!saltear())return;e.stopImmediatePropagation();if(n==='keydown')e.preventDefault()},true);
-const congelado=()=>pausa||!!menu;
+const congelado=()=>pausa||!!menu||Pantalla.girar;
 const pausar=p=>{if(p===pausa||(p&&modo==='titulo'))return;pausa=p;$('pausa').hidden=!p;if(p)ubicarPausa();Sonido.pausar(congelado())};
 
 // La barra de pausa va al medio, o donde no tape un diálogo ni un papel.
@@ -48,19 +48,25 @@ const ubicarPausa=()=>{const b=$('pausa'),H=$('teatro').clientHeight,h=b.offsetH
 
 // ---------- menú (ESC) ----------
 // Para sumar algo (sonido, guardar partida…) alcanza con agregar un renglón a MENU:
-//   ['Texto del botón', () => { lo que hace }]
+//   ['Texto del botón', () => { lo que hace }]      el texto puede ser una función; si no devuelve nada, el botón no aparece
 // y si necesita una página propia, sumarla a PAGINAS y abrirla con abrirMenu('nombre').
 const MENU=[
   ['Continuar',()=>{abrirMenu(null);if(modo==='titulo'&&leer())$('seguir').click()}],
   ['Atajos',()=>abrirMenu('atajos')],
+  [()=>Pantalla.puede?Pantalla.activa?'Salir de pantalla completa':'Pantalla completa':Pantalla.faltaIcono&&'Pantalla completa',()=>{if(Pantalla.faltaIcono)abrirMenu('icono');else{abrirMenu(null);Pantalla.alternar()}}],
+  [()=>modo!=='titulo'&&'Poner en pausa',()=>{abrirMenu(null);pausar(true)}],
+  [()=>Sonido.activo?'Sonido: sí':'Sonido: no',b=>{$('sonido').click();b.textContent=$('sonido').textContent}],
+  [()=>modo!=='titulo'&&'Reiniciar',()=>abrirMenu('reiniciar')],
 ];
-const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 6','Cambiar de personaje, cuando se pueda']];
+const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú. En pantalla completa, primero sale de ahí'],['F','Entrar y salir de pantalla completa'],['Clic derecho','Mirar algo directamente'],['1 a 6','Cambiar de personaje, cuando se pueda']];
 const PAGINAS={
   principal:()=>['Menú',[],MENU],
+  icono:()=>['En el iPhone',['Safari no deja que un juego ocupe toda la pantalla. Desde el inicio, sí:','1. Tocá Compartir, el cuadrado con la flecha para arriba.','2. Elegí «Agregar a inicio».','3. Abrilo desde el ícono, con el teléfono acostado.','La partida guardada en Safari queda en Safari: ahí se empieza de nuevo.'].map(t=>{const p=document.createElement('p');p.className='texto';p.textContent=t;return p}),[['Entendido',()=>abrirMenu(null)]]],
+  reiniciar:()=>['¿Reiniciar?',[Object.assign(document.createElement('p'),{className:'texto',textContent:'Se borra la partida y se vuelve al comienzo.'})],[['No, seguir jugando',()=>abrirMenu(null)],['Sí, borrar todo',()=>J.volverAlTitulo()]]],
   atajos:()=>['Atajos',ATAJOS.map(([k,t])=>{const d=document.createElement('p'),b=document.createElement('kbd');b.textContent=k;d.append(b,t);return d}),[['Volver',()=>abrirMenu('principal')]]],
 };
 let focoAntes=null;
-function abrirMenu(p){if(!menu&&p)focoAntes=document.activeElement;menu=p;const m=$('menu');m.hidden=!p;if(p){if(pausa)pausar(false);const[t,cuerpo,ops]=PAGINAS[p](),h=document.createElement('h2');h.textContent=t;m.firstElementChild.replaceChildren(h,...cuerpo,...ops.map(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=f;return b}));m.querySelector('button').focus()}else focoAntes?.focus?.();Sonido.pausar(congelado())}
+function abrirMenu(p){if(!menu&&p)focoAntes=document.activeElement;menu=p;const m=$('menu');m.hidden=!p;if(p){if(pausa)pausar(false);const[t,cuerpo,ops]=PAGINAS[p](),h=document.createElement('h2');h.textContent=t;m.firstElementChild.replaceChildren(h,...cuerpo,...ops.map(([n,f])=>[typeof n==='function'?n():n,f]).filter(([n])=>n).map(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>f(b);return b}));m.querySelector('button').focus()}else focoAntes?.focus?.();Sonido.pausar(congelado())}
 const enMenu=e=>menu&&e.target.closest?.('#menu>div');
 
 addEventListener('keydown',e=>{const frena=()=>{e.preventDefault();e.stopImmediatePropagation()};
@@ -69,9 +75,13 @@ addEventListener('keydown',e=>{const frena=()=>{e.preventDefault();e.stopImmedia
   if(e.key===' '&&modo!=='titulo'){frena();if(!e.repeat)pausar(!pausa)}
   else if(pausa&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^F\d/.test(e.key))frena()},true);
 addEventListener('keyup',e=>{if(e.key===' '&&!menu&&modo!=='titulo')e.preventDefault()},true);
-for(const n of['click','pointerdown','pointermove','contextmenu'])addEventListener(n,e=>{if(!congelado()||enMenu(e))return;e.stopImmediatePropagation();e.preventDefault();if(n==='click'){if(menu)abrirMenu(null);else pausar(false)}},true);
+for(const n of['click','pointerdown','pointermove','contextmenu'])addEventListener(n,e=>{if(!congelado()||enMenu(e)||e.target.closest?.('#girar'))return;e.stopImmediatePropagation();e.preventDefault();if(n==='click'){if(menu)abrirMenu(null);else pausar(false)}},true);
 $('pausar').onclick=()=>pausar(true);
 $('abrir-menu').onclick=()=>abrirMenu('principal');
+$('como-icono').onclick=()=>abrirMenu('icono');
+$('completa').onclick=()=>Pantalla.alternar();
+Pantalla.alCambiar=()=>{Sonido.pausar(congelado());vista()};
+addEventListener('keydown',e=>{if(/^f$/i.test(e.key)&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&Pantalla.puede)Pantalla.alternar()});
 // La partida se guarda sola: en cada cambio, mientras camina y al irse de la página.
 let guardado='',ultimo=0;
 const enPartida=()=>(modo==='juego'||modo==='creditos')&&!!E.sala;
@@ -198,8 +208,16 @@ function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habl
 function cabezas(){if(modo!=='juego')return[];const s=sala(),l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>[id,q.x,q.y]);
   if(!s.sinTuky?.(j)){l.push([E.quien,E.x,E.y]);for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push([q,E.otros[q].x,E.otros[q].y])}
   return l.map(([q,x,y])=>[x-cam,y-J.personajes[q].alto])}
-function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t||presenta!==null;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
-function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:Math.max(w<600?270:172,$('opciones').hidden?0:$('frase').offsetHeight+$('opciones').scrollHeight+$('ver').offsetHeight+16)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t||presenta!==null;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;$('completa').hidden=!Pantalla.puede;$('completa').textContent=Pantalla.activa?'Salir de pantalla completa':'Pantalla completa';$('como-icono').hidden=!Pantalla.faltaIcono;document.body.dataset.modo=modo;pintarCaras();$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
+// El tamaño de la escena. Con el teléfono acostado (clase «lado») va al medio, con los verbos a la izquierda, los objetos a la derecha
+// y las caras abajo; en el título ocupa todo. En los demás casos los controles van abajo y crecen con la pantalla (--u).
+function medir(){const c=getComputedStyle($('teatro').parentElement),n=k=>parseFloat(c[k])||0,w0=document.documentElement.clientWidth,h0=innerHeight*w0/innerWidth,w=w0-n('paddingLeft')-n('paddingRight'),h=h0-n('paddingTop')-n('paddingBottom'),lado=h0<520&&w>h;
+  const caras=!$('caras').hidden,u=lado?1:Math.max(1,Math.min(w/1150,h/780,1.7)),raiz=document.documentElement.style;
+  document.body.classList.toggle('lado',lado);raiz.setProperty('--u',u);
+  $('pista').textContent=lado?'Pista':E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';
+  const abajo=lado?0:Math.max(w<600?270:172*u,$('opciones').hidden?0:$('frase').offsetHeight+$('opciones').scrollHeight+$('ver').offsetHeight+16)+(caras?62*u:0)+($('volver').hidden?0:50);
+  const W=lado?modo==='titulo'?Math.min(w,h*2):modo==='creditos'?Math.min(w*.56,h*2):Math.min(w-196,(h-(caras?66:26))*2):Math.min(w,(h-abajo)*2);
+  raiz.setProperty('--w',Math.floor(Math.max(300,W))+'px');ubicarVoz()}
 // Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
 const cambiarA=q=>{if(puede()&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;pedir(()=>j.cambiar(q),true)}};
 function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=Dibujo.figura(q,{t:200}),c=new Pincel(28,24);c.pegar(p,14-Dibujo.PX-1,d.alto-Dibujo.PY+1);b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
@@ -247,7 +265,7 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
 
 const seguir=async d=>{J.alSeguir?.(d);E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
 J.arrancar=()=>{const g0=leer();$('seguir').hidden=!g0;$('no-guarda').hidden=sePuedeGuardar();const be=$('empezar');if(g0)be.textContent='Empezar de cero';
-  be.onclick=()=>{if(leer()&&!be.dataset.ok){be.dataset.ok=1;be.textContent='¿Borrar la partida?';setTimeout(()=>{delete be.dataset.ok;be.textContent='Empezar de cero'},3000);return}Sonido.prender();borrarPartida();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();seguir(leer())};
+  be.onclick=()=>{if(leer()&&!be.dataset.ok){be.dataset.ok=1;be.textContent='¿Borrar la partida?';setTimeout(()=>{delete be.dataset.ok;be.textContent='Empezar de cero'},3000);return}Sonido.prender();if(!navigator.webdriver)Pantalla.entrar();borrarPartida();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();if(!navigator.webdriver)Pantalla.entrar();seguir(leer())};
   if(J.dibujarPresentacion&&(!navigator.webdriver||location.hash==='#presentacion'))presenta=0;
   vista();requestAnimationFrame(cuadro);
   const h=window.claude?.hot;h?.snapshot?.(()=>enPartida()?E:null);const vuelve=d=>{d=completar(d);if(d)seguir(d)};h?.ready?h.ready(vuelve):vuelve(h?.data)};

@@ -1,0 +1,17 @@
+{
+  "name": "Tuky y Zambri",
+  "short_name": "Tuky y Zambri",
+  "description": "Ramos Mejía, 1998. Un profesor entra de noche al colegio a buscar unas pruebas. Dos minutos, dijo.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07050f",
+  "theme_color": "#07050f",
+  "icons": [
+    { "src": "iconos/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

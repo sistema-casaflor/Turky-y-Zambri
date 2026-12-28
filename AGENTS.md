@@ -15,6 +15,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 ## Dónde está cada cosa
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
+- `motor/pantalla.js`: pantalla completa, el cartel para girar el teléfono y el aviso para el iPhone, que no le da pantalla completa a una página: ahí se agrega al inicio (`manifest.webmanifest`, `iconos/`).
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los seis hasta que llegan los profesores.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
@@ -23,7 +24,11 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 ## Teclas
 
-`.` pasa el diálogo. Mientras hablan se puede hacer cualquier cosa: con un verbo o un objeto elegido, el toque corta la charla. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa. `await j.caminar(x, y)` lleva al personaje caminando y `await j.correr(x, y)`, corriendo: son cuatro cuadros exagerados que ya sirven para todos.
+`.` pasa el diálogo. Mientras hablan se puede hacer cualquier cosa: con un verbo o un objeto elegido, el toque corta la charla. `Espacio` pausa y sigue. `F` entra y sale de pantalla completa. `Esc` sale de pantalla completa y, si no, abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa. `await j.caminar(x, y)` lleva al personaje caminando y `await j.correr(x, y)`, corriendo: son cuatro cuadros exagerados que ya sirven para todos.
+
+## En el teléfono
+
+Se juega acostado: la escena al medio, los verbos a la izquierda, los objetos y el menú a la derecha, y las caras abajo. Es la clase `lado` de `estilo.css`, y las medidas salen de `medir()`, en `motor/motor.js`. Un lugar nuevo no tiene que hacer nada. Lo que se toca con el dedo mide 40 puntos o más; las capturas y el control están en `pruebas/pantalla.cjs`. En las pruebas, «Empezar» no pide pantalla completa.
 
 ## Cómo sumar un lugar
 
