@@ -19,8 +19,8 @@ const Aula=window.Aula={
     pieza(g,[[x-5,y+h+2.6],[x+w+5,y+h+2],[x+w+4,y+h+6.4],[x-4,y+h+6.4]],'#ffe4b0',1.2)},
   mesa(g,x,y,w,h=18,c='#d06c40',s='#7c2c44'){for(const X of[x+4,x+w-7])pieza(g,[[X,y+3],[X+4,y+3],[X+3,y+5+h],[X+.6,y+5+h]],s,1.1);pieza(g,[[x+2,y+3],[x+w-2,y+3],[x+w-3.4,y+8],[x+3.4,y+8]],s,1.1);pieza(g,[[x-1,y-.4],[x+w+1,y-1.2],[x+w+.4,y+3.8],[x-.4,y+4]],c,1.3);g.v([[x+1,y+.7],[x+w-1,y]],.9,'#ffa864')},
   conducto(g,x,y){pieza(g,[[x-.6,y+.6],[x+26.4,y-.6],[x+26,y+16],[x+.2,y+16]],'#a8a4d4',1.4);g.v([[x+1,y+1.8],[x+25,y+.8]],.8,'#e4e0ff');g.poli([[x+2.4,y+3],[x+23.8,y+2.2],[x+23.6,y+13.8],[x+2.6,y+13.8]],'#180c30');for(let i=0;i<4;i++)g.v([[x+3.4,y+4.8+i*2.6],[x+22.8,y+4.2+i*2.6]],1.1,'#7c74b4');for(const[a,b]of[[1.2,1.8],[24.8,1],[1.4,14.8],[24.8,14.8]])g.e(x+a,y+b,.6,.6,TINTA)},
-  // el paquete de revistas, para dibujarlo donde esté escondido
-  paquete(g,x,y){for(let i=2;i>=0;i--)pieza(g,[[x-.4+i*.5,y+6-i*2.4],[x+16-i*.4,y+5.4-i*2.4],[x+16.2-i*.4,y+10-i*2.4],[x-.2+i*.5,y+10-i*2.4]],i?'#e0d4e8':'#fffae0',1);g.poli([[x+.8,y+.4],[x+15,y],[x+15.2,y+4.4],[x+.6,y+4.6]],'#fffae0');g.v([[x+2.6,y+2],[x+11,y+1.7]],1.5,'#403058');g.v([[x+8.4,y],[x+8.4,y+10]],1.7,'#e8304c');g.v([[x+8.4,y],[x+6,y-2.4],[x+8.4,y-.4],[x+11,y-2.2],[x+8.4,y]],.9,'#e8304c')},
+  // la Hechos de cada uno, acostada, para dibujarla donde esté escondida
+  paquete(g,x,y){pieza(g,[[x+1.6,y+4.4],[x+15,y+3.8],[x+17,y+9.4],[x-.6,y+10]],'#fffae0',1.1);g.poli([[x+2.4,y+5.2],[x+14.4,y+4.7],[x+15,y+6.6],[x+1.8,y+7.1]],'#5c4490');g.v([[x+2.2,y+8.5],[x+12.6,y+8.2]],.8,'#7c6ca0')},
   silla(g,x,y,c,s){pieza(g,[[x,y],[x+22,y-1],[x+24,y+34],[x-2,y+34]],c,1.4,true);g.f([[x+15,y+1],[x+22,y],[x+23.4,y+33],[x+16,y+33]],s);for(const[a,b]of[[6,9],[14,8.6],[10,18]])g.e(x+a,y+b,.9,.9,s)},
   // de noche. Con la luz del lugar prendida (Aula.clara, lo pone Ronda), se ve todo
   noche(g,luces){if(Aula.clara)return;g.x.globalCompositeOperation='multiply';g.r(0,0,g.w,160,'#a49ce8');g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,8)},
@@ -84,21 +84,22 @@ Juego.respuestas('torriani',{mirar:['Bien hecho no está. Pero está hecho.','To
 Juego.respuestas('marquevichi',{mirar:['Lo miro. Se mantiene en pie. Viniendo de donde vengo, es un montón.','Nada raro. Yo ya estaba acá y nadie me lo preguntó.'],agarrar:['Mejor no. En este colegio, cuando se saca algo, se cae otra cosa.'],usar:['No le encuentro la manija.'],abrir:['Cerrado. Por una vez, algo terminado.'],hablar:['No me registra. Estoy acostumbrado.'],empujar:['No empujo nada que esté apoyado en este edificio.'],con:['No va. Pero probarlo no costaba nada. Ni un peso, digamos.']});
 
 // ---------- los seis escondites ----------
-// Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
+// Cada uno ya había escondido una copia de la número 3 en un lugar. Tiene que recuperarla y hacerla desaparecer, para no dejar huellas.
+// Es UNA revista por lugar, nunca un montón, y siempre atrás de un acertijo. Por dentro se sigue llamando 'paquete', por las partidas guardadas.
 // Nadie pierde por tardar. Con los seis a salvo termina lo hecho hasta ahora.
 const LUGARES=['laboratorio','taller','preceptoria','computacion','patio','tercero'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
-Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.x.save();p.x.translate(.8,5);p.x.scale(1.36,1.36);Aula.paquete(p,0,1);p.x.restore()},
-  mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
+Juego.objeto('paquete',{nombre:'Hechos n.º 3',icono:p=>Juego.objetos.hechos3.icono(p),
+  mirar:()=>Hechos.leer(3),abrir:()=>Hechos.leer(3),usar:()=>Hechos.leer(3),conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
 // Donde estaba la biblioteca ahora está computación, y lo que era el gimnasio es el tercer piso: las partidas guardadas se pasan solas.
 Juego.migrar=d=>{if(!d)return d;const ANTES={biblioteca:'computacion',gimnasio:'tercero'},n=s=>typeof s==='string'?s.replace(/^(biblioteca|gimnasio)(?=\.|$)/,l=>ANTES[l]):s;d.sala=n(d.sala);for(const o of Object.values(d.otros||{}))o.sala=n(o.sala);
   if(d.marcas)d.marcas=Object.fromEntries(Object.entries(d.marcas).map(([k,v])=>[n(k),n(v)]));return d};
-Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
+Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t);if(j.cuenta('hechos.tres')===1){await j.yo('La abro un segundo. Es la número 3.');await Hechos.leer(3)}};
 Juego.salvar=async(j,lugar,...textos)=>{
   const van=LUGARES.filter(l=>l===lugar||j.marca(l+'.salvo')).length;
   j.sonar('hallazgo');for(const t of textos)await j.yo(t);
   const n=LUGARES.length;
-  if(van<n){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?`Un paquete a salvo. Faltan ${CUENTA[n-1]}.`:n-van===1?`Van ${CUENTA[van]} paquetes a salvo. Falta uno solo.`:`Van ${CUENTA[van]} paquetes a salvo. Faltan ${CUENTA[n-van]}.`)}
-  j.historia();await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
+  if(van<n){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?`Una Hechos a salvo. Faltan ${CUENTA[n-1]}.`:n-van===1?`Van ${CUENTA[van]} a salvo. Falta una sola.`:`Van ${CUENTA[van]} a salvo. Faltan ${CUENTA[n-van]}.`)}
+  j.historia();await j.narrar('Seis revistas, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
   await j.narrar('Faltan las que les sacó Tuky. Están en la sala de profesores, bajo llave.');
   j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
 

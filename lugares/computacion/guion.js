@@ -39,13 +39,13 @@ A.agrandar(g,254,1.1,1.1,()=>{    Aula.mesa(g,238,97,33,18,'#e8a058','#7c3c58');
   async alEntrar(j){
     if(!j.marca('laboratorio.salio')&&j.esta('larralde')&&j.esta('santamaria'))return encuentro(j);
     if(j.quien!=='santamaria'||!await Juego.expediente(j,'computacion',10,'el aula de computación','Santamaría'))return;
-    await j.decir('santamaria','Las copias de acá las dejé en el armario, atrás del manual de LOGO. Después alguien le puso llave. Y Zambri está del otro lado de la puerta.');
+    await j.decir('santamaria','La Hechos de acá la dejé en el armario, atrás del manual de LOGO. Después alguien le puso llave. Y Zambri está del otro lado de la puerta.');
     await j.decir('elisa','No hay nadie. Lo digo en voz alta, por si alguien pregunta.')},
-  pista:async j=>j.yo(j.quien==='larralde'?(j.marca('laboratorio.salvo')?'Mi paquete está fichado. Más oficial que eso, no hay.':'El fichero de disquetes no lo abre nadie. Mi paquete va ahí, pero con luz: hay que leer las letras.'):pistaBato(j)),
+  pista:async j=>j.yo(j.quien==='larralde'?(j.marca('laboratorio.salvo')?'Mi revista está fichada. Más oficial que eso, no hay.':'El fichero de disquetes no lo abre nadie. La mía va ahí, pero con luz: hay que leer las letras.'):pistaBato(j)),
   cosas:{
     elisa:{nombre:'ruidos del otro lado',zona:[9,37,20,28],pie:[62,134],mirar:'No se ve a nadie. Se escucha pasar una página, y después una tos muy educada. Es Zambri.',con:{paquete:dejar},empujar:'Ni en un cuento fantástico.',agarrar:'Un ruido no se agarra. Se escucha.',usar:'Zambri no se usa. Se cita, con fecha.'},
     puerta:{nombre:'puerta de computación',zona:[0,26,38,92],pie:[72,132],salida:true,mirar:'La puerta principal. Del otro lado hay una profesora de historia. O sea, siglos de vigilancia.',con:{paquete:dejar}},
-    regalo:{si:falta,nombre:'el regalo',zona:[36,102,22,20],pie:[70,132],mirar:'Un paquete contra la puerta, con tapa en griego. Si fuera Zambri, no me podría resistir.',agarrar:async j=>{if(j.quien!=='santamaria')return j.yo('Es la trampa de Bato. No la toco.');j.marcar('computacion.regalo',false);j.dar('paquete');await j.yo('Me lo llevo de vuelta. Un narrador también se arrepiente.')}},
+    regalo:{si:falta,nombre:'el regalo',zona:[36,102,22,20],pie:[70,132],mirar:'Una revista contra la puerta, con tapa en griego. Si fuera Zambri, no me podría resistir.',agarrar:async j=>{if(j.quien!=='santamaria')return j.yo('Es la trampa de Bato. No la toco.');j.marcar('computacion.regalo',false);j.dar('paquete');await j.yo('Me la llevo de vuelta. Un narrador también se arrepiente.')}},
     pasillo:{nombre:'puerta al laboratorio',zona:[284,26,34,92],pie:[288,134],salida:true,mirar:'Comunica con el laboratorio, por adentro. Compartían un cable.',abrir:async j=>{if(!j.marca('laboratorio.libre'))return j.yo('Por ahí anda Ferrando, contando en voz alta. Va por once mil. En binario, es menos.');if(j.quien!=='larralde'&&!j.marca('laboratorio.salio'))return j.yo('Ferrando se fue. Espero acá: el que tiene que llegar es Larry. Es lo que pide el capítulo.');j.sonar('puerta');await j.irA('laboratorio',258,134,-1)}},
     estante:{nombre:'estante de programas',zona:[50,14,54,72],pie:[84,130],mirar:'Tercer estante: Atlas, Atlas, un curso de mecanografía, Atlas y la Ilíada multimedia, en cuarenta disquetes. En el treinta y nueve recién llegan a Troya.',agarrar:libro,abrir:libro,usar:libro},
     armario:{nombre:'armario',zona:[198,16,37,102],pie:[218,130],mirar:['Un armario de chapa. Arriba está el manual de LOGO. Es el libro más moderno del aula.','Adentro del manual había un papel con dibujitos: una mano, una vela, una cruz. Estoy seguro de que significa algo. Las instrucciones dicen «pasar a otra letra», pero no dicen a cuál.'],agarrar:armario,abrir:armario,con:{tarjeta},usar:'Capítulo uno: la tortuga. Capítulo dos: la tortuga gira.'},
@@ -53,7 +53,7 @@ A.agrandar(g,254,1.1,1.1,()=>{    Aula.mesa(g,238,97,33,18,'#e8a058','#7c3c58');
     pc:{nombre:'computadora',zona:[139,55,54,43],pie:[164,132],mirar:j=>j.yo(j.marca('computacion.arranco')?'Arrancó. El único documento es el de la Hechos 2, el que está todo en dibujitos.':j.marca('computacion.teclado')?'Una 486, ahora con teclado. En el gabinete dice «turbo». Nadie se animó a averiguar qué hace.':'Una 486 sin teclado. En la mesa quedó la marca, y un papel: «secuestrado, preguntar en preceptoría».'),
       usar:compu,abrir:compu,agarrar:'Pesa como un compañero. Se queda.',con:{teclado,leprus}},
     puestos:{nombre:'computadora del fondo',zona:[237,62,36,54],pie:[250,132],mirar:'La del fondo. Tiene pegado un cartel: «No anda». Abajo, otro: «Anda, pero no quiere».',usar:'Pide un disquete de arranque. Se lo pide a cualquiera que pase.',con:{leprus:'Esta ya tiene algo peor.'}},
-    fichero:{nombre:'fichero de disquetes',zona:[272,84,15,34],pie:[270,134],mirar:'Buscar un disquete lleva veinte minutos. Que después ande, no se sabe.',abrir:'Letra H: «Hechos». La ficha dice «autor: Los Profetas». Abajo, en lápiz: «averiguar quiénes». La doy vuelta.',con:{paquete:async j=>{if(j.quien!=='larralde')return j.yo('Ahí va el de Larry. Dos paquetes en un fichero ya es una colección.');if(!await Ronda.hayLuz(j,'La letra H y la letra N, con linterna, son la misma. Hace falta luz.'))return;await Juego.salvar(j,'laboratorio','Letra H, «Hechos». Cuarenta fichas nuevas. Nadie busca algo en el lugar que le corresponde.')}}},
+    fichero:{nombre:'fichero de disquetes',zona:[272,84,15,34],pie:[270,134],mirar:'Buscar un disquete lleva veinte minutos. Que después ande, no se sabe.',abrir:'Letra H: «Hechos». La ficha dice «autor: Los Profetas». Abajo, en lápiz: «averiguar quiénes». La doy vuelta.',con:{paquete:async j=>{if(j.quien!=='larralde')return j.yo('Ahí va la de Larry. Dos revistas en un fichero ya es una colección.');if(!await Ronda.hayLuz(j,'La letra H y la letra N, con linterna, son la misma. Hace falta luz.'))return;await Juego.salvar(j,'laboratorio','Letra H, «Hechos». Una ficha nueva. Nadie busca algo en el lugar que le corresponde.')}}},
     ventana:{nombre:'ventana',zona:[139,19,42,46],pie:[160,130],mirar:'Se ve la luna. El patio no, porque es techado, pero se escucha. Marquitos le habla a la puerta. La puerta contesta siempre lo mismo.'},
     companero:{si:j=>j.esta('larralde')&&j.esta('santamaria'),nombre:j=>j.quien==='santamaria'?'Larry':'Bato',zona:j=>{const o=Juego._().E.otros[j.quien==='santamaria'?'larralde':'santamaria'];return o?[o.x-9,o.y-60,18,60]:[0,0,1,1]},pie:j=>{const o=Juego._().E.otros[j.quien==='santamaria'?'larralde':'santamaria'];return[o.x+(o.x>170?-24:24),o.y]},
       mirar:j=>j.yo(j.quien==='santamaria'?'Larry. Llegó por la puerta. En esta historia, eso ya es raro.':'Bato. Cuarenta minutos entre computadoras y ya habla con sangría.'),
@@ -62,9 +62,9 @@ A.agrandar(g,254,1.1,1.1,()=>{    Aula.mesa(g,238,97,33,18,'#e8a058','#7c3c58');
 const pistaBato=j=>{const m=k=>j.marca('computacion.'+k);
   if(m('salvo'))return j.tiene('leprus')?'Lo mío está a salvo. Me queda el Leprus: desde la PC puedo tener ocupado a un docente. A uno por vez.':'Lo mío está a salvo. Por el conducto se puede saber qué le falta a cada uno.';
   if(m('regalo'))return'El regalo está contra la puerta. Falta que Zambri entre y a mí no me vea: prendo la luz, para que se acerque, y me escondo.';
-  if(!m('paquete'))return j.tiene('tarjeta')?'La tarjeta Juan 23. En la Hechos 2, página 2, dice para qué sirve de verdad.':'El armario tiene llave. En la Hechos 2, página 2, dice con qué tarjeta se abren los armarios. Marquitos está al lado del kiosco: ahí dejan de todo en garantía.';
+  if(!m('paquete'))return j.tiene('tarjeta')?'La tarjeta Juan 23. En la Hechos 2 dice para qué sirve de verdad.'+Juego.dos(j):'El armario tiene llave. En el «Mensaje en clave», de la Hechos 2, dice con qué tarjeta se abren los armarios. Marquitos está al lado del kiosco: ahí dejan de todo en garantía.'+Juego.dos(j);
   if(m('disfraz'))return'Ya parece un clásico griego. Se lo dejo a Zambri contra la puerta.';
-  if(j.tiene('tapa'))return'Tengo la hoja en griego. Falta ponérsela de tapa al paquete.';
+  if(j.tiene('tapa'))return'Tengo la hoja en griego. Falta ponérsela de tapa a la revista.';
   if(m('teclado'))return'El mensaje en clave de la Hechos 2 está en esta PC. Con otra letra, capaz que parece griego.';
   return j.tiene('teclado')?'Tengo el teclado. Lo enchufo en la PC grande.':'Zambri se lleva cualquier cosa que esté en griego. Se la puedo imprimir, pero la PC no tiene teclado. Lo secuestraron en preceptoría, y por el conducto no entra. Lean me lo tiene que dar en mano. En dirección siempre hay lugar.'};
 // La PC: sin teclado no arranca. Con el teclado sale el Leprus y se imprime la hoja en griego.
@@ -83,25 +83,24 @@ async function leprus(j){if(!j.marca('computacion.arranco'))return j.yo('Con el 
 // Un regalo griego: se deja contra la puerta y Elisa se lo lleva sola. Bato mira, escondido.
 async function dejar(j){
   if(j.quien!=='santamaria')return j.yo('Lo de Zambri es cosa de Bato. Yo tengo otro lugar en mente.');
-  if(!j.marca('computacion.disfraz'))return j.yo('Así se ve que son revistas. Zambri solo levanta cosas griegas.');
-  j.marcar('computacion.regalo');j.quitar('paquete');j.sonar('papel');await j.yo('Lo dejo contra la puerta, bien a la vista.');await j.yo('Ahora falta que Zambri entre. Y que a mí no me encuentre.')}
+  if(!j.marca('computacion.disfraz'))return j.yo('Así se ve que es una Hechos. Zambri solo levanta cosas griegas.');
+  j.marcar('computacion.regalo');j.quitar('paquete');j.sonar('papel');await j.yo('La dejo contra la puerta, bien a la vista.');await j.yo('Ahora falta que Zambri entre. Y que a mí no me encuentre.')}
 async function visita(j,d){if(d!=='elisa'||!falta(j))return;
   await j.decir('elisa','¿Y esto? …Está en griego.');await j.decir('elisa','«Soy tan repe…». Qué dialecto raro. Debe ser del norte.');await j.decir('elisa','Un regalo griego. Sé perfectamente cómo termina esto. Me lo llevo igual.');
   return()=>Juego.salvar(j,'computacion','La guardó en la cartera. Es la única que nadie va a revisar.')}
 const tapar=(o,texto)=>async j=>{if(j.quien!=='santamaria')return j.yo('Esa idea es de Bato. Yo no me meto.');j.marcar('computacion.disfraz');j.quitar(o);j.sonar('papel');await j.yo(texto)};
-Juego.objetos.paquete.con={tapa:tapar('tapa','La hoja en griego queda de tapa. De afuera, un clásico. De adentro, nosotros.'),iliada:tapar('iliada','Meto el paquete en la caja de la Ilíada multimedia. De afuera, Homero. De adentro, nosotros.')};   // la caja: solo en partidas viejas
+Juego.objetos.paquete.con={tapa:tapar('tapa','La hoja en griego queda de tapa. De afuera, un clásico. De adentro, nosotros.'),iliada:tapar('iliada','Meto la revista en la caja de la Ilíada multimedia. De afuera, Homero. De adentro, nosotros.')};   // la caja: solo en partidas viejas
 function libro(j){return j.yo(j.quien==='santamaria'?'La Ilíada multimedia. Zambri ya la tiene: le tocó revisar los cuarenta disquetes. Tiene que ser un griego que no haya visto nunca.':'Los programas son cosa de Bato. Yo leo planos.')}
-async function armario(j){if(j.marca('computacion.paquete'))return j.yo('El manual de LOGO se queda. Es patrimonio.');return j.yo(j.quien==='santamaria'?'Con llave. Cuando dejé el paquete, estaba abierto. Alguien ordenó.':'Con llave. Adentro está lo de Bato.')}
+async function armario(j){if(j.marca('computacion.paquete'))return j.yo('El manual de LOGO se queda. Es patrimonio.');return j.yo(j.quien==='santamaria'?'Con llave. Cuando dejé la revista, estaba abierto. Alguien ordenó.':'Con llave. Adentro está la de Bato.')}
 async function tarjeta(j){if(j.quien!=='santamaria')return j.yo('El armario es de Bato. Que lo abra Bato, que tiene experiencia.');if(j.marca('computacion.paquete'))return j.yo('Ya está abierto. La tarjeta quedó un poco doblada.');
   j.sonar('tornillo');await j.yo('La paso por la ranura y hago fuerza. Hay cosas que el dinero no puede comprar. Para los armarios, está Juan 23.');j.quitar('tarjeta');await Juego.sacarPaquete(j,'computacion','Acá está. Atrás del manual de LOGO, sin un solo rasguño. Ni el manual.')}
-Juego.revista('computacion',2,{x:248,y:44,pie:[250,132],nombre:'una Hechos en la pared',mirar:'Una Hechos número 2, pegada en la pared, abierta en el mensaje en clave. Alguien lo quiso descifrar y se cansó en la segunda manito.',hallar:'La despego. El mensaje en clave está en la página 2.'});
 // La primera reunión: Larralde salió gracias a Torriani.
 async function encuentro(j){
   await j.caminar(212,136);j.mirarA(-1);
   await j.decir('larralde','Bato. Soy el 00000101.');
   await j.decir('santamaria','¿Cómo saliste?');
   await j.decir('larralde','Gritaron «¡Ferrando!» entre todos. Salió a buscar a alguien. Nunca se acuerda de a quién.');
-  await j.decir('santamaria','Primer pasillo libre. ¿Y tu paquete?');
+  await j.decir('santamaria','Primer pasillo libre. ¿Y tu Hechos?');
   await j.decir('larralde','Acá. Va al fichero, en la letra H.');
   await j.decir('elisa','Qué noche silenciosa. Casi demasiado.');
   j.marcar('laboratorio.salio')}

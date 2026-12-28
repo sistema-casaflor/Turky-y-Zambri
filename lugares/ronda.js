@@ -99,7 +99,7 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
   return{larralde:m('laboratorio.salvo')?'Lo mío, fichado.':m('laboratorio.libre')?'Ferrando se fue. Tengo la puerta libre.':'Ferrando no se mueve de mi puerta. A Ferrando siempre lo sacamos de la misma manera: gritando.',
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
-    santamaria:m('computacion.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
+    santamaria:m('computacion.salvo')?'La revista viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
     fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizzo pasó once veces. Las conté por la sotana.',
     marquevichi:m('tercero.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
@@ -131,7 +131,7 @@ async function gritar(j){
 Ronda.entregar=async(j,o,ops,donde)=>{
   const[q]=ops.length===1&&donde==='mano'?[ops[0][0]]:await j.elegir([...ops,['nadie','Mejor me lo quedo.']]);if(q==='nadie')return;
   const s=Object.keys(Juego.salas).find(s=>j.esta(q,s));if(Juego._().E.otros[q].inv.includes(o))return j.decir(q,'De eso ya tengo.');return j.pasar(o,q,s)?q:null};
-async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')return j.yo('No. Cada uno cuida el suyo. En paralelo.');if(Juego.objetos[o].grande)return j.yo(Juego.objetos[o].grande);
+async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')return j.yo('No. Cada uno cuida la suya. En paralelo.');if(Juego.objetos[o].grande)return j.yo(Juego.objetos[o].grande);
   const ops=j.todos.filter(q=>q!==j.quien).map(q=>[q,'Para '+Juego.personajes[q].apodo+(j.esta(q,'direccion')?', que está en dirección.':'.')]);
   const q=await Ronda.entregar(j,o,ops);if(!q)return;
   j.sonar('tela');await j.yo(`Va por el conducto: ${n}.`);await j.decir(q,'¡Recibido!')}
