@@ -16,14 +16,14 @@ Juego.sala('laboratorio',{
     // la pecera de vidrio de los docentes
     pieza(g,[[194,39],[260,37],[258.6,119],[196,119]],'#ffe4b0',1.6);const v=[[199,43,1],[255.4,41.6,1],[254.6,89,1],[200,89.6,1]];pieza(g,v,'#3c90c0',1.2);g.en(v,()=>{g.f([[196,76],[226,73],[258,76],[258,92],[196,92]],'#2c70a8');g.v([[211,89],[211,79]],3,'#1c4c84');g.f([[205,68],[217,67],[218,79],[204,79]],'#1c4c84');pieza(g,[[240,69],[245,69],[245.6,78],[239.6,78]],'#e8304c',.9);if(hay(j))Aula.paquete(g,232,78);g.poli([[208,40],[218,40],[205,92],[195,92]],'#84d0f0');g.poli([[222,40],[225,40],[212,92],[209,92]],'#84d0f0')});g.v([[227.6,42],[227.6,89]],3.6,TINTA);g.v([[227.6,42],[227.6,89]],2.2,'#ffe4b0');pieza(g,[[200,93],[254.4,92.6],[254,116],[200.6,116]],'#b87cb0',1.1);
     // mesada con instrumentos
-    pieza(g,[[78,96],[183,96],[181,118.6],[80,118.6]],'#5058a8',1.3);for(const x of[82,132])pieza(g,[[x,99.6],[x+46,99.4],[x+45,115.6],[x+1,115.6]],'#6c78c8',1);g.v([[104,107],[109,107]],1.5,'#ffd45c');g.v([[152,107],[157,107]],1.5,'#ffd45c');pieza(g,[[73,92.4],[187,91.4],[186.4,96.6],[74,97]],'#fff0cc',1.3);
+A.agrandar(g,130,1.11,1.11,()=>{    pieza(g,[[78,96],[183,96],[181,118.6],[80,118.6]],'#5058a8',1.3);for(const x of[82,132])pieza(g,[[x,99.6],[x+46,99.4],[x+45,115.6],[x+1,115.6]],'#6c78c8',1);g.v([[104,107],[109,107]],1.5,'#ffd45c');g.v([[152,107],[157,107]],1.5,'#ffd45c');pieza(g,[[73,92.4],[187,91.4],[186.4,96.6],[74,97]],'#fff0cc',1.3);
     caja(g,82,72,32,20,'#c8c0f0',{s:'#9488cc',l:'#fff',i:1,lado:.1});pieza(g,[[85,74.6],[103.4,74],[103,89],[85.4,89]],'#0c4438',1.1);for(let i=0;i<3;i++)g.e(108,77.4+i*4.6,1.7,1.7,TINTA),g.e(108,77.2+i*4.6,1.1,1.1,['#e8304c','#ffd45c','#fff'][i]);
     pieza(g,[[121.4,87],[148.6,86.2],[149,91.8],[121,92]],'#2cae70',1.1);for(let i=0;i<8;i++)g.e(125+i*3,88.4,1.2,1.2,'#7c1840');g.v([[148,90],[153,93],[158,88]],1.1,'#e8304c');caja(g,158,79.6,20,12,'#4c3c88',{s:'#34286c',l:'#8c78d0',i:.6,b:1.2});pieza(g,[[161,82.6],[169.6,82.2],[169.6,87.4],[161,87.8]],'#a81c3c',.9);A.letras(g,'12',162,82.6,'#ff9080');g.e(174,85,1.6,1.6,'#ffd45c');
     // el segundo osciloscopio, arriba de la fuente
-    caja(g,154,60,27,19,'#ffd45c',{s:'#d89838',l:'#fff6b8',i:.8,lado:.1});pieza(g,[[156.6,62.4],[171.6,62],[171.4,76],[157,76.4]],'#0c4438',1);g.v([[158.6,74],[163,73],[168,69],[169.6,64.6],[165,64.6],[161.6,67],[160,70.4]],1,'#8fffa8');for(let i=0;i<2;i++)g.e(176,66+i*6,1.9,1.9,TINTA),g.e(176,65.8+i*6,1.2,1.2,'#fffae0');
+    caja(g,154,60,27,19,'#ffd45c',{s:'#d89838',l:'#fff6b8',i:.8,lado:.1});pieza(g,[[156.6,62.4],[171.6,62],[171.4,76],[157,76.4]],'#0c4438',1);g.v([[158.6,74],[163,73],[168,69],[169.6,64.6],[165,64.6],[161.6,67],[160,70.4]],1,'#8fffa8');for(let i=0;i<2;i++)g.e(176,66+i*6,1.9,1.9,TINTA),g.e(176,65.8+i*6,1.2,1.2,'#fffae0');},118.4);
     Aula.noche(g,[[98,82,60,'#8fffb0',.4],[136,30,70,'#ffe9b0',.4]])},
-  vivo(g,t,j){for(let x=0;x<18;x++)g.p(84+x,81+Math.round(Math.sin((x+t/60)*.7)*4),'#8fffa8');
-    if(j.marca('laboratorio.leds'))for(let i=0;i<8;i++)if(Math.floor(t/130)%9>i)g.r(124+i*3,87,2,2,'#ff5a4a')},
+  vivo(g,t,j){A.agrandar(g,130,1.11,1.11,()=>{for(let x=0;x<18;x++)g.p(84+x,81+Math.round(Math.sin((x+t/60)*.7)*4),'#8fffa8');
+    if(j.marca('laboratorio.leds'))for(let i=0;i<8;i++)if(Math.floor(t/130)%9>i)g.r(124+i*3,87,2,2,'#ff5a4a')})},
   async alEntrar(j){if(!await Juego.expediente(j,'laboratorio',8,'el laboratorio','Larralde'))return;
     await j.decir('larralde','Estado de situación: las copias de acá las dejé en la pecera de vidrio. Transparente. No fue mi mejor cálculo.');
     await j.decir('ferrando','Uno, diez, once, cien… ¡Ay! Estoy bien. Era el matafuegos.');
@@ -37,20 +37,20 @@ Juego.sala('laboratorio',{
     if(j.tiene('fusible'))return j.yo('Tengo el fusible. El conducto de ventilación llega al taller. Es una función, y esta vez va para adelante.');
     j.marcar('laboratorio.tapado');return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
   cosas:{
-    ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[288,53,18,22],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',
+    ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[287,37,20,28],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',
       hablar:async j=>{await j.yo('(con voz de fuente de alimentación) Mmmmmmm.');await j.decir('ferrando','Cincuenta hertz. Todo normal.');await j.decir('ferrando','Y el que me vuelva a gritar en el pasillo, que se prepare. Lo voy a buscar. Siempre voy.')},
       empujar:'Se cae solo.',agarrar:'No.',usar:'Es de solo lectura.',abrir:'Se abre solo, en los recreos.'},
-    puerta:{nombre:'puerta del laboratorio',zona:[282,46,34,72],pie:[262,132],salida:true,mirar:j=>j.yo(libre(j)?'Despejada. Por acá se pasa a computación.':'La única salida. Del otro lado se escuchan unas zapatillas.'),
+    puerta:{nombre:'puerta del laboratorio',zona:[278,26,40,92],pie:[262,132],salida:true,mirar:j=>j.yo(libre(j)?'Despejada. Por acá se pasa a computación.':'La única salida. Del otro lado se escuchan unas zapatillas.'),
       abrir:async j=>{if(!j.marca('laboratorio.paquete'))return j.yo('No me voy sin el paquete. Sigue en la pecera.');j.sonar('puerta');await j.irA('computacion',284,136,-1)}},
     conducto:{zona:[20,26,26,16],pie:[34,130]},
     cajonera:{nombre:'cajonera de componentes',zona:[14,70,46,48],pie:[66,130],mirar:'Doce cajones, clasificados. Resistencias, capacitores, transistores y «otros». En «otros» está todo.',
       abrir:cajon,agarrar:cajon,usar:cajon,hablar:'¿Alguna resistencia? …Ninguna. Se entregan.'},
-    osciloscopio:{nombre:'osciloscopio',zona:[82,72,32,20],pie:[100,130],mirar:['La señal va de izquierda a derecha. Hacia el futuro, como corresponde.','Acá repetimos el gráfico de Tuky, nueve veces. En ninguna la curva volvió para atrás. Eso le pasó solamente a Tuky.'],usar:'Ya mide. Lo que mide no lo sabe nadie, pero lo mide muy bien.'},
-    osciloscopio2:{nombre:'osciloscopio amarillo',zona:[153,59,29,20],pie:[168,130],mirar:'En modo XY, la curva vuelve para atrás tranquila, porque ningún eje es el tiempo. A Tuky le sobró un cartelito.',usar:'Giro una perilla. La curva se hace un ocho. Lissajous estaría orgulloso. Tuky, celoso.'},
-    leds:{nombre:'plaqueta con ocho leds',zona:[121,84,28,9],pie:[136,130],mirar:'Ocho leds rojos en fila. Hay una leyenda sobre esta plaqueta. No la cuento de noche.',
+    osciloscopio:{nombre:'osciloscopio',zona:[77,67,35,22],pie:[100,130],mirar:['La señal va de izquierda a derecha. Hacia el futuro, como corresponde.','Acá repetimos el gráfico de Tuky, nueve veces. En ninguna la curva volvió para atrás. Eso le pasó solamente a Tuky.'],usar:'Ya mide. Lo que mide no lo sabe nadie, pero lo mide muy bien.'},
+    osciloscopio2:{nombre:'osciloscopio amarillo',zona:[156,52,32,22],pie:[168,130],mirar:'En modo XY, la curva vuelve para atrás tranquila, porque ningún eje es el tiempo. A Tuky le sobró un cartelito.',usar:'Giro una perilla. La curva se hace un ocho. Lissajous estaría orgulloso. Tuky, celoso.'},
+    leds:{nombre:'plaqueta con ocho leds',zona:[120,80,31,10],pie:[136,130],mirar:'Ocho leds rojos en fila. Hay una leyenda sobre esta plaqueta. No la cuento de noche.',
       usar:async j=>{if(j.cuenta('laboratorio.prueba')%2){j.marcar('laboratorio.leds');await j.yo('Les doy doce volts, directo. Este anda. Este anda. Este también. Este anda…');return j.yo('Brillan demasiado. Como si supieran algo.')}
         j.marcar('laboratorio.leds',false);await j.yo('Pruebo de nuevo. Este no anda. Este no anda. Este tampoco…');return j.yo('Leds vudú. Expediente secreto número 4. Salió en la revista y nadie lo pudo desmentir.')},agarrar:'No me los llevo. Me elegirían ellos a mí.'},
-    fuente:{nombre:'fuente de alimentación',zona:[157,80,22,13],pie:[166,130],mirar:'Doce volts. Un led aguanta dos. Lo digo sin acusar a nadie.',usar:'Si le subo un poco, se entera Edesur.'},
+    fuente:{nombre:'fuente de alimentación',zona:[160,76,25,14],pie:[166,130],mirar:'Doce volts. Un led aguanta dos. Lo digo sin acusar a nadie.',usar:'Si le subo un poco, se entera Edesur.'},
     pecera:{nombre:'pecera de vidrio',zona:[196,40,62,78],pie:[222,130],agarrar:pecera,abrir:pecera,mirar:j=>j.yo(!j.marca('laboratorio.paquete')?'La pecera de los docentes. Adentro hay una silla, un termo y cuarenta Hechos. Se ve todo. Es de vidrio.':'Nido transparente de docentes. Existen cinco en todo el colegio. Esta está vacía: Ferrando prefiere el pasillo.'),usar:'Desde ahí se ve todo y no se hace nada. Es el modelo educativo.'},
     pizarron:{nombre:'pizarrón',zona:[92,18,84,36],pie:[134,130],mirar:'V igual a I por R. Abajo dice «no tocar». No aclara si el pizarrón o la fórmula.'}
   }});
@@ -59,6 +59,6 @@ async function cajon(j){if(j.marca('laboratorio.cajon'))return j.yo('Saqué lo q
   if(!await Ronda.hayLuz(j,'Con la linterna, todos los cajones dicen «otros». Para encontrar algo acá, hay que prender la luz.'))return;
   await j.yo('Resistencias. Resistencias. Una factura de la cuota de equipamiento. Resistencias…');j.marcar('laboratorio.cajon');j.dar('fusible');await j.yo('Un fusible. Entonces algo se equipó.')}
 Ronda.armar('laboratorio',{puerta:'puerta',libre,oye:'Se escuchan unas zapatillas, y un golpe contra un armario. Ferrando está ahí nomás. No abro.',
-  entrada:[266,131,-1],vidrio:[288,53,18,22],abierta:g=>Aula.puerta(g,284,true),luz:[270,78],pieLuz:[264,132],
-  escondite:{nombre:'abajo de la mesada',zona:[84,98,92,20],pie:[130,132],mirar:'Entre los cables de abajo de la mesada entra uno. Doblado como resistencia.'},conducto:{mirar:'Va a todos lados. Es lo único del edificio que figura en un plano.',usar:'Entra una mano con algo adentro. Una persona, no. Ya lo calculé.'}});
+  entrada:[266,131,-1],vidrio:[287,37,20,28],abierta:g=>Aula.puerta(g,284,true),luz:[265,78],pieLuz:[264,132],
+  escondite:{nombre:'abajo de la mesada',zona:[79,96,102,22],pie:[130,132],mirar:'Entre los cables de abajo de la mesada entra uno. Doblado como resistencia.'},conducto:{mirar:'Va a todos lados. Es lo único del edificio que figura en un plano.',usar:'Entra una mano con algo adentro. Una persona, no. Ya lo calculé.'}});
 }

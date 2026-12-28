@@ -122,5 +122,5 @@ function sombra(g,t,j,id){const c=CFG[id];if(!c.vidrio)return;const q=j.marca(id
   const[x,y,w,h]=c.vidrio,p=num(id+'.pasos'),fijo=p>1||(!vigila(j,id)&&!p),f=(t/(p?5200:11000))%1,k=fijo?.5:f<.5?f*2:2-f*2,X=Math.round(x+w/2+(k-.5)*(w+70)+(fijo?Math.sin(t/300):0)),dir=f<.5?1:-1;
   if(!fijo&&(X<x-26||X>x+w+26))return;
   const P=Dibujo.figura(q,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,P.w,P.h,'rgba(24,12,64,.66)');P.x.globalCompositeOperation='source-over';
-  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#ffc45c');cx.globalAlpha=1;g.pegar(P,X-Dibujo.PX,y+h-(c.busto||26)-(Dibujo.PY-Juego.personajes[q].alto)+4,dir<0);cx.restore()}
+  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#ffc45c');cx.globalAlpha=1;g.pegar(P,X-Dibujo.PX,y+h-(c.busto||32)-(Dibujo.PY-Juego.personajes[q].alto)+4,dir<0);cx.restore()}
 }
