@@ -173,6 +173,9 @@ async function llegada(j){
   await G(j,'No recuerdo quiénes estaban, estoy nervioso.');
   await G(j,'Torriani y Santamaría estaban seguro. Y Leandro Cieri…');
   await G(j,'Y creo que Carabota, o esos chicos nuevos que les dicen «los papis». No recuerdo.');
+  await j.decir('joan','Le creemos, Gerardo. Usted sería incapaz de mentir.');
+  await L(j,'Sí, es incapaz.');await j.esperar(1100);
+  await L(j,'Es cierto…');
   await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
   await j.decir('joan','Si se ve una luz, se entra. Y al que se encuentre, a dirección.');
   await L(j,'¿Presos? ¡Qué barbaridad! ¿Y hasta cuándo?');
