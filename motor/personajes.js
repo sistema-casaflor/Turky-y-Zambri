@@ -54,7 +54,7 @@ Juego.personaje('elisa',{nombre:'Elisa',color:'#ff9fa8',alto:49,dibujar(p,{t,hab
 
 // Los alumnos, en orden. El final y los créditos se acomodan solos a esta lista.
 // Para sumar uno: agregarlo acá, dibujarlo abajo con pibe() y nombrarlo en los textos.
-Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel']];
+Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel'],['marquevichi','Marquevichi']];
 // Uniforme de camisa celeste y pantalón gris.
 // Rasgos: h, cuánto más alto; ancho, cuánto más relleno; ojos, el color; extra, lo que cambia en cada uno.
 const pibe=(n,color,rasgos)=>{const {h=0,ancho=0,pelo='#2a1c1c',piel='#e2a880',sombra='#b87e5c',ojos='#4a2c1a',camisa='#74a5dc',mangas=['#5c8bc8','#86b4e6'],extra}=rasgos;Juego.personaje(n,{nombre:n,color,alto:42+h,dibujar(p,{t,habla,anda}){
@@ -67,7 +67,7 @@ const pibe=(n,color,rasgos)=>{const {h=0,ancho=0,pelo='#2a1c1c',piel='#e2a880',s
   p.r(20,Y,10,3,pelo);p.r(19,Y+1,2,7,pelo);
   for(const x of[23,27]){p.r(x,Y+5,3,2,'#f7f6ea');p.r(x+1,Y+5,1,2,ojos);p.r(x,Y+4,3,1,'#3a261c')}
   extra?.(p,Y,pelo,piel);p.r(25,Y+10,4,habla?2:1,'#7c2f35');contorno(p,'#0c0a18')}});Juego.personajes[n].apodo=APODOS[n]};
-const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos'};
+const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos',marquevichi:'Pablo'};
 const CELESTE='#2f8fe0';
 // Lean: el más alto, rubio, pelo hasta los hombros.
 pibe('cieri','#9fe0ff',{h:7,pelo:'#d9b04e',piel:'#ecbb94',ojos:CELESTE,extra:(p,Y,c)=>{p.r(18,Y+1,4,15,c);p.r(17,Y+8,2,7,c);p.r(20,Y-1,9,2,c);p.r(21,Y,6,1,'#f2d684');p.r(19,Y+4,1,11,'#b08a34');p.r(28,Y+1,3,2,c)}});
@@ -79,4 +79,8 @@ pibe('larralde','#ffc36b',{h:6,ancho:-1,pelo:'#2a1a18',piel:'#e6b088',ojos:CELES
 pibe('torriani','#e6a8ff',{h:4,ancho:2,pelo:'#b5873a',piel:'#e6b088',extra:(p,Y,c)=>{p.r(17,Y+14,6,33-Y+1,'#2f4270');p.r(28,Y+14,5,33-Y+1,'#3d5590');p.r(29,Y+19,3,1,'#e8c65a');p.r(19,Y-2,11,4,'#a8323a');p.r(15,Y+1,6,2,'#7d2230');p.r(21,Y-2,5,1,'#d25a50');p.r(27,Y+2,3,1,c)}});
 // Marquitos: rubio claro de pelo corto. Auriculares al cuello.
 pibe('fridel','#ff9a7a',{h:6,ancho:1,pelo:'#ecd07e',piel:'#f6d3b8',sombra:'#d2a184',ojos:'#4fa39a',extra:(p,Y,c)=>{p.r(20,Y-1,10,2,c);for(const x of[21,24,27])p.p(x,Y-2,c);p.r(21,Y,6,1,'#fff0b4');p.r(17,Y+11,15,2,'#2b2f42');p.r(15,Y+10,3,5,'#c23b3b');p.r(31,Y+10,3,5,'#c23b3b')}});
+// Pablo: aspecto provisorio. Castaño con raya al costado, anteojos y buzo verde sobre los hombros.
+pibe('marquevichi','#8fe8c8',{h:3,pelo:'#6a4028',piel:'#ecbe98',ojos:'#3a5a3a',extra:(p,Y,c)=>{p.r(19,Y-1,11,3,c);p.r(18,Y+1,3,8,c);p.r(27,Y+1,4,3,c);p.r(22,Y-2,7,1,c);p.l(22,Y-1,20,Y+2,'#a06a44');
+  p.r(22,Y+4,5,1,'#1a1420');p.r(26,Y+4,5,1,'#1a1420');p.r(22,Y+5,1,2,'#1a1420');p.r(30,Y+5,1,2,'#1a1420');p.r(20,Y+5,2,1,'#1a1420');
+  p.r(17,Y+12,15,5,'#3f8a5c');p.r(17,Y+12,15,1,'#63b080');p.r(22,Y+16,3,8,'#2f6e48');p.r(26,Y+16,3,7,'#3f8a5c')}});
 }

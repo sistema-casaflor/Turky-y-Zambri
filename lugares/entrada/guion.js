@@ -108,7 +108,7 @@ async function charla(j){
     if(k==='chicle'){await L(j,'No voy a preguntar para qué. Es una forma de respetarte.');await L(j,'Tomá, chicle de frutilla. No es para el bigote.');j.marcar('entrada.chicle');j.dar('chicle')}
     if(k==='luz'){await L(j,'Hay linterna. Las pilas las usaste vos, para la señora que te dice que sos una pradera.');j.marcar('entrada.pidioLuz');j.dar('linterna');await G(j,'Me hace muy bien.');await L(j,'Se te nota, Tuky. Estás muy… verde.')}
     if(k==='historia'){await L(j,'Esperá que apago la radio. Eso no se contesta con ruido.');j.marcar('entrada.radioOff');j.sonar('papel');await L(j,'Diez años golpeando la puerta. Y una noche los de adentro abrieron solos, para entrar un caballo de madera.');await G(j,'Qué lindo gesto, regalar un caballo.');await L(j,'Al que abrió la puerta, no sé por qué, siempre me lo imagino con bigotes.')}
-    if(k==='cuatro'&&!m('cuatro')){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde, Torriani y Fridel? Un desastre. Irrecuperables. Les puse un uno a cada uno y me quedé corta.');await L(j,'El otro día destrozaron un banco. En mil pedazos. Fui a buscar al preceptor, volvimos a los pocos minutos y el banco estaba entero.');await G(j,'¿Lo arreglaron?');await L(j,'Magistralmente. No se notaba ni una marca.');await G(j,'¿Te estás riendo?');await L(j,'Es alergia.')}
+    if(k==='cuatro'&&!m('cuatro')){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi? Un desastre. Irrecuperables. Les puse un uno a cada uno y me quedé corta.');await L(j,'El otro día destrozaron un banco. En mil pedazos. Fui a buscar al preceptor, volvimos a los pocos minutos y el banco estaba entero.');await G(j,'¿Lo arreglaron?');await L(j,'Magistralmente. No se notaba ni una marca.');await G(j,'¿Te estás riendo?');await L(j,'Es alergia.')}
     else if(k==='cuatro'){await L(j,'Es evidencia.');await G(j,'¿Del banco? ¿Pero el banco no estaba entero?');await L(j,'Por eso es evidencia. Y si les contás que me hacen reír, lo niego y les tomo la Ilíada, verso por verso.')}
     if(k==='sombrero'){await L(j,'Mío. Es para el sol.');await G(j,'Son las doce de la noche.');await L(j,'Por eso está guardado.');await L(j,'Algún día un templo griego, Tuky. Un avión a hélice. Un mapa. Lejos de Ramos Mejía.');await G(j,'¡Qué lindo! ¿Y yo qué hago?');await L(j,'Vos cuidás el campamento. Desde Ramos Mejía.')}
     if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto año.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Torriani.')}
@@ -127,7 +127,7 @@ async function abrir(j){
 const P=Juego.alumnos.map(a=>a[0]),M=(j,k)=>j.marca('entrada.'+k);
 Juego.sala('hall',{
   inicio:[44,132],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
-  // Los cinco salen de abajo de la escalera. Cómo corren está en revistas.js.
+  // Los seis salen de abajo de la escalera. Cómo corren está en revistas.js.
   gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(240+i*62/(P.length-1)),y:i%2?133:128,dir:-1,si:j=>M(j,'salieron')}]))},
   fondo:(g,j)=>A.hall(g,M(j,'copas')),
   encima(g,t,j){

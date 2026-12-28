@@ -104,9 +104,9 @@ A.hall=(g,cayeron)=>{const R=azar(11);
   g.luz(20,120,60,'#ffb060',.5,.5,6)};
 // Oscuridad con linterna. luz=[x,y] o null.
 const N=new Pincel();
-A.noche=(g,desde,luz,r=30)=>{const x=N.x;N.limpiar();x.globalCompositeOperation='source-over';x.fillStyle='rgba(6,8,26,.9)';x.fillRect(0,0,320,160);x.globalCompositeOperation='destination-out';
+A.noche=(g,desde,luz,r=30,{calle=true,color='rgba(6,8,26,.9)'}={})=>{const x=N.x;N.limpiar();x.globalCompositeOperation='source-over';x.fillStyle=color;x.fillRect(0,0,320,160);x.globalCompositeOperation='destination-out';
   if(luz){const[a,b]=luz,[c,d]=desde,an=Math.atan2(b-d,a-c)+Math.PI/2;x.globalAlpha=.22;N.poli([[c,d],[a+Math.cos(an)*r*.8,b+Math.sin(an)*r*.8],[a-Math.cos(an)*r*.8,b-Math.sin(an)*r*.8]],'#000');[[1.25,.25],[1,.55],[.8,.7],[.6,.9]].forEach(([k,f])=>{x.globalAlpha=f;N.o(Math.round(a),Math.round(b),Math.round(r*k),Math.round(r*k*.92),'#000')})}
-  x.globalAlpha=.35;N.o(desde[0],desde[1]+4,26,32,'#000');x.globalAlpha=.3;N.poli([[36,50],[96,160],[8,160],[4,50]],'#000');x.globalAlpha=1;x.globalCompositeOperation='source-over';g.pegar(N);if(luz)g.luz(luz[0]|0,luz[1]|0,r+4|0,'#ffe08a',.35,.92,5)};
+  x.globalAlpha=.35;N.o(desde[0],desde[1]+4,26,32,'#000');if(calle){x.globalAlpha=.3;N.poli([[36,50],[96,160],[8,160],[4,50]],'#000')}x.globalAlpha=1;x.globalCompositeOperation='source-over';g.pegar(N);if(luz)g.luz(luz[0]|0,luz[1]|0,r+4|0,'#ffe08a',.35,.92,5)};
 
 // ---------- título: la cuadra entera ----------
 let T,TA;

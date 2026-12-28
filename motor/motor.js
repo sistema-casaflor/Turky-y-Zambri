@@ -37,7 +37,7 @@ const MENU=[
   ['Continuar',()=>{abrirMenu(null);if(modo==='titulo'&&leer())$('seguir').click()}],
   ['Atajos',()=>abrirMenu('atajos')],
 ];
-const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 5','Cambiar de personaje, cuando se pueda']];
+const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 6','Cambiar de personaje, cuando se pueda']];
 const PAGINAS={
   principal:()=>['Menú',[],MENU],
   atajos:()=>['Atajos',ATAJOS.map(([k,t])=>{const d=document.createElement('p'),b=document.createElement('kbd');b.textContent=k;d.append(b,t);return d}),[['Volver',()=>abrirMenu('principal')]]],
@@ -83,8 +83,11 @@ const j={
   pasar:(o,a,s)=>{if(!E.inv.includes(o)||!j.esta(a,s))return false;E.otros[a].inv.push(o);j.quitar(o);return true},
   // arma el grupo que se puede elegir: {id:{sala,x,y,dir,inv}}
   grupo:g=>{E.otros={...E.otros,...g};E.grupo=Object.keys(g);guardar()},
+  // los que se pueden elegir, y mudar a otro sin manejarlo: j.llevar('cieri',{sala,x,y})
+  get todos(){return E.grupo||[]},
+  llevar:(q,d)=>{if(E.otros[q]){Object.assign(E.otros[q],d);guardar()}},
   // pasa a manejar a otro
-  async cambiar(a){if(a===E.quien||!J.salas[E.otros[a]?.sala])return;await j.fundido(()=>{const{sala,x,y,dir,inv}=E,o=E.otros[a];delete E.otros[a];E.otros[E.quien]={sala,x,y,dir,inv};Object.assign(E,{dir:1,inv:[]},o,{quien:a});modo='juego';caminando=null;sobre=null;Sonido.ambiente(val(J.salas[E.sala].ambiente)||{});pintarInv();guardar();vista()});await sala().alEntrar?.(j)},
+  async cambiar(a){if(a===E.quien||!J.salas[E.otros[a]?.sala])return;await j.fundido(()=>{sala().alSalir?.(j);const{sala:s0,x,y,dir,inv}=E,o=E.otros[a];delete E.otros[a];E.otros[E.quien]={sala:s0,x,y,dir,inv};Object.assign(E,{dir:1,inv:[]},o,{quien:a});modo='juego';caminando=null;sobre=null;Sonido.ambiente(val(J.salas[E.sala].ambiente)||{});pintarInv();guardar();vista()});await sala().alEntrar?.(j)},
   marca:m=>!!E.marcas[m],
   marcar:(m,v=true)=>{E.marcas[m]=v;guardar()},
   // suma uno y devuelve cuántas veces pasó
@@ -109,7 +112,7 @@ const j={
   async primerPlano(dibujar,texto){cerca=dibujar;corte=reloj;if(texto)await j.narrar(texto);else{await espera(400);await new Promise(r=>avanzar=r);avanzar=null}cerca=null},
   async narrar(texto){const d=$('voz');d.textContent=texto;d.style.color='#f3ead2';d.className='narra';d.hidden=false;ayuda();await new Promise(r=>{let ok=0;const f=()=>{if(!ok){ok=1;cancelar(t);avanzar=null;r()}};const t=tras(2200+texto.length*62,f);avanzar=f});d.hidden=true;d.className=''},
   async fundido(f){$('telon').classList.add('baja');await espera(quieto?30:450);await f?.();await espera(80);$('telon').classList.remove('baja');await espera(quieto?0:300)},
-  async irA(id,x,y,dir=1){await j.fundido(()=>{const s=J.salas[id];E.sala=id;[E.x,E.y]=[x??s.inicio[0],y??s.inicio[1]];E.dir=dir;modo='juego';Sonido.ambiente(val(s.ambiente)||{});guardar();vista()});await sala().alEntrar?.(j)},
+  async irA(id,x,y,dir=1){await j.fundido(()=>{sala()?.alSalir?.(j);const s=J.salas[id];E.sala=id;[E.x,E.y]=[x??s.inicio[0],y??s.inicio[1]];E.dir=dir;modo='juego';Sonido.ambiente(val(s.ambiente)||{});guardar();vista()});await sala().alEntrar?.(j)},
   async creditos(){await j.fundido(()=>{modo='creditos';corte=reloj;habla=null;Sonido.ambiente({musica:'calle'});E.fin=true;guardar();vista()})},
 };
 J.api=j;
@@ -134,10 +137,11 @@ const correr=async f=>{if(ocupado)return;ocupado=true;document.body.classList.ad
 J.correr=correr;
 const cosas=()=>Object.entries(sala().cosas).filter(([,c])=>!c.si||c.si(j));
 async function actuar(id){const c=sala().cosas[id],v=verbo||(c.salida?'abrir':'mirar'),it=item;verbo=null;item=null;pintarVerbos();
-  await correr(async()=>{const [px,py]=val(c.pie);await j.caminar(px,py);const z=val(c.zona);if(Math.abs(z[0]+z[2]/2-E.x)>3)E.dir=z[0]+z[2]/2>E.x?1:-1;
+  await correr(async()=>{const s0=E.sala,[px,py]=val(c.pie);await j.caminar(px,py);const z=val(c.zona);if(Math.abs(z[0]+z[2]/2-E.x)>3)E.dir=z[0]+z[2]/2>E.x?1:-1;
     if(await sala().antes?.(j,id,v,it))return;
     if(it&&c.conTodo&&!c.con?.[it])await c.conTodo(j,it);else if(it)await responder(id+it,c.con?.[it]||J.objetos[it].con?.[id]||J.objetos[it].conNada||nada('con'));
-    else await responder(id+v,c[v]||nada(v))})}
+    else await responder(id+v,c[v]||nada(v));
+    if(modo==='juego'&&s0===E.sala)await sala().despues?.(j,id,v,it)})}
 function tocarItem(id){if(ocupado)return;const o=J.objetos[id];
   if(item&&item!==id){const a=item;item=null;verbo=null;pintarVerbos();correr(()=>responder(a+id,J.objetos[a].con?.[id]||o.con?.[a]||nada('con')));return}
   if(verbo&&verbo!=='usar'){const v=verbo;verbo=null;pintarVerbos();correr(()=>responder(id+v,o[v]||(v==='abrir'?o.mirar:v==='agarrar'?'Ya lo tengo.':nada(v))));return}
@@ -153,8 +157,8 @@ function pintarInv(){const n=$('inv');n.replaceChildren();E.inv.forEach(id=>{con
 function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habla.quien];let x,y;if(habla.quien===E.quien){x=E.x;y=E.y-p.alto}else{const o=E.otros[habla.quien],q=o?.sala===E.sala?o:sala().gente?.[habla.quien];x=q?q.x:160;y=q?q.y-p.alto:40}
   const W=cv.clientWidth,H=cv.clientHeight,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(6,Math.min(W-w-6,x/320*W-w/2))+'px';d.style.top=Math.max(4,y/160*H-h-4)+'px'}
 function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
-function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?250:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
-// Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 5.
+function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?270:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+// Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
 const cambiarA=q=>{if(!ocupado&&modo==='juego'&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;correr(()=>j.cambiar(q))}};
 function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=new Pincel(48,64),c=new Pincel(24,20);d.dibujar(p,{t:200});c.x.drawImage(p.c,-12,-(62-d.alto-1));b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
 $('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};
@@ -186,7 +190,7 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
   if(modo==='titulo')J.dibujarTitulo(g,t);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
-    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j))l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q});l.sort((a,b)=>a.y-b.y);
+    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
     for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
     s.encima?.(g,t,j);if(cerca)cerca(g,t-corte);
     if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien===E.quien)ubicarVoz()}
