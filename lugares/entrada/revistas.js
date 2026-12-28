@@ -101,7 +101,7 @@ async function avisar(j){
   await L(j,'¿Ya volviste? Te había calculado cinco horas. Estoy impresionada.');
   await G(j,'Te tengo que decir la verdad. No vine a buscar las pruebas.');
   await L(j,'No me digas. ¿Ahora pongo la cara?');
-  await G(j,'Vine a sacar una revista. «Hechos», se llama. Los de sexto la iban a dejar abajo de los pupitres.');
+  await G(j,'Vine a sacar una revista. «Hechos», se llama. Los de sexto B la iban a dejar abajo de los pupitres.');
   await L(j,'¿Una revista? ¿En este colegio? Primera noticia.');
   await G(j,'Tenés una adentro de la Odisea.');
   await L(j,'Es un señalador.');
