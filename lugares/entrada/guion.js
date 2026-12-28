@@ -62,6 +62,7 @@ Juego.sala('vereda',{
     if(j.tiene('cana'))return G(j,'Silogismo, como Aristóteles. Lo pegajoso agarra cosas. Mi antena es pegajosa. Luego, mi antena agarra la llave de la rejilla.');
     if(!m('chicle')&&!m('pegajoso'))return G(j,'Tales de Mileto caminaba mirando las estrellas y se cayó en un pozo. A mí se me cayó la llave. Voy a meter la mano en la rejilla, a ver hasta dónde llego.');
     if(!m('chicle'))return G(j,'Sócrates solo sabía que no sabía nada. Yo tampoco, pero tengo a Elisa. Le pregunto a ella si tiene algo pegajoso.');
+    if(!m('radioOff')&&!m('antenaNo'))return G(j,'Aristóteles decía que todos los hombres, por naturaleza, desean saber. Yo, por naturaleza, deseo la antena del auto. Es larga y es fina.');
     if(!m('radioOff'))return G(j,'Santo Tomás buscaba la causa primera. La causa de que yo no tenga esa antena es la radio. Si le pregunto a Elisa por los griegos, seguro la apaga.');
     if(!m('antena'))return G(j,'San Agustín escuchó una voz que le decía «toma y lee». Con la radio apagada, yo escucho «toma la antena».');
     return G(j,'Aristóteles: todas las cosas son materia y forma. El chicle es la materia, la antena es la forma. Hay que juntarlos.')},
@@ -84,7 +85,7 @@ Juego.sala('vereda',{
     afiche:{nombre:'afiche',zona:[195,51,28,39],pie:[186,124],mirar:'«Bariloche 98. Viaje de egresados.» Fui una vez de coordinador. Volvieron todos menos yo; me encontraron el jueves.',agarrar:'No tengo edad. Ni rodillas.'},
     arbol:{nombre:'plátano',zona:[122,58,22,78],pie:[112,130],mirar:['Un plátano que no da plátanos. Se llama igual que Platón y tampoco contesta.','Para Aristóteles, una semilla es un árbol en potencia. Yo soy un hombre puntual en potencia.'],empujar:'No se mueve. Tiene raíces muy profundas, como todos.',hablar:'Este árbol escuchó más confesiones que la parroquia.',agarrar:'Me llevo una hoja. Me hace estornudar. La devuelvo.'},
     antenaAuto:{si:j=>!j.marca('entrada.antena'),nombre:'antena del auto',zona:[232,102,14,20],pie:[192,131],mirar:'La antena. Larga, fina y desmontable. Lo sé porque ya la desmonté dos veces sin querer.',
-      agarrar:async j=>{if(!j.marca('entrada.radioOff')){await L(j,'Ni se te ocurra. Estoy escuchando la radio.');return L(j,'Están hablando de los griegos y quiero saber en qué se equivocan.')}
+      agarrar:async j=>{if(!j.marca('entrada.radioOff')){await L(j,'Ni se te ocurra. Estoy escuchando la radio.');await L(j,'Están hablando de los griegos y quiero saber en qué se equivocan.');j.marcar('entrada.antenaNo');return G(j,'Cuando ella habla de los griegos, apaga lo que sea. Una vez apagó el horno.')}
         j.marcar('entrada.antena');j.dar('antena');await L(j,'Querías la antena, ¿no? Me di cuenta enseguida. Tu estrategia fue muy… visible.');await G(j,'¿Y por qué me contestaste?');await L(j,'Porque nadie me pregunta por los griegos. Olvidate de que te ponga un positivo por esto.');await L(j,'Llevala, y devolvela en la menor cantidad de partes posible.')},usar:'Primero la tengo que agarrar.',empujar:'Hace «boing». Muy lindo. Pero no me acerca a la llave.'},
     auto:{nombre:'auto',zona:[222,104,96,46],pie:[192,131],mirar:['Nuestro auto. Arranca en bajada y con fe.','San Agustín pedía ser bueno, «pero todavía no». Este auto pide lo mismo cada vez que le doy arranque.'],abrir:async j=>{await L(j,'¿Qué buscás?');await G(j,'Todavía no sé.');await L(j,'Tomate tu tiempo. Yo también miro cosas sin entenderlas. En los museos.')},empujar:'Ya lo empujé hoy. Desde Haedo.',usar:'Maneja Elisa. Lo decidimos entre los tres, con el seguro.'},
     elisa:{nombre:'Elisa',zona:[206,74,20,61],pie:[190,131],mirar:['Elisa, mi mujer. Profesora de historia. Le puso un cuatro a un mapa de Grecia, por impreciso. En los pasillos le dicen Zambri, pero bajito.','Lee la Odisea. Una edición rara: es finita y está remachada.','No sospecha nada. Si me pregunta otra vez qué pruebas, me desmayo.'],agarrar:'Un año de casados y todavía le pido permiso para darle la mano.',empujar:'No. Aprecio mi vida.',usar:'Elisa no se usa. Se consulta, con turno.',hablar:charla,abrir:'Es muy reservada. Lo digo como filósofo: hay cosas que no se pueden conocer.'}
@@ -101,7 +102,7 @@ async function charla(j){
     const [k,t]=await j.elegir([
       m('pegajoso')&&!m('chicle')&&['chicle','¿Tenés algo pegajoso?'],
       m('oscuro')&&!m('pidioLuz')&&['luz','¿Hay una linterna en la guantera?'],
-      !m('radioOff')&&['historia','¿Cómo entraron los griegos en Troya?'],
+      m('antenaNo')&&!m('radioOff')&&['historia','¿Cómo entraron los griegos en Troya?'],
       !m('calzoncillo')&&['calzoncillo','¿Y ese calzoncillo que tenés en la cartera?'],
       !m('cuatro')&&['cuatro','¿Qué opinás de los de sexto B?'],
       m('pidioLuz')&&['sombrero','¿De quién es el sombrero de la guantera?'],
@@ -113,7 +114,7 @@ async function charla(j){
     if(k==='chicle'){await L(j,'¿Algo pegajoso cómo qué? Mejor no digo nada, es una forma de respetarte.');await j.esperar(1100);await L(j,'Esperá… Tengo un chicle. De frutilla. Tomá.');await L(j,'Ojo con el bigote, Gerardo.');j.marcar('entrada.chicle');j.dar('chicle')}
     if(k==='luz'){await L(j,'Hay linterna. Las pilas las sacaste vos: te las pidió el kiosquero de la esquina de casa.');j.marcar('entrada.pidioLuz');j.dar('linterna');}
     if(k==='historia'){await L(j,'Esperá que apago la radio. Eso no se contesta con ruido.');j.marcar('entrada.radioOff');j.sonar('papel');await L(j,'Diez años golpeando la puerta. Y una noche los de adentro abrieron solos, para entrar un caballo de madera.');await G(j,'Qué lindo gesto, regalar un caballo.');await L(j,'Al que abrió la puerta, no sé por qué, siempre me lo imagino con bigotes.')}
-    if(k==='cuatro'){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi? Un desastre. Irrecuperables. Les puse tres negativos a cada uno esta semana y me quedé corta.')}
+    if(k==='cuatro'){j.marcar('entrada.cuatro');await L(j,'¿Los de sexto B? Un desastre. Irrecuperables. Les puse tres negativos a cada uno esta semana y me quedé corta.')}
     if(k==='calzoncillo'){j.marcar('entrada.calzoncillo');await L(j,'Es tuyo, Gerardo. Lo traje por si te asustás.');await G(j,'No recuerdo ese calzoncillo.')}
     if(k==='sombrero'){await L(j,'Mío. Es para el sol.');await G(j,'Son las doce de la noche.');await L(j,'Por eso está guardado.');await L(j,'Algún día un templo griego, Gerardo. Un avión a hélice. Un mapa. Lejos de Ramos Mejía.');await G(j,'¡Qué lindo! ¿Y yo qué hago?');await L(j,'Vos cuidás el campamento. Desde Ramos Mejía.')}
     if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto B.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Santamaría.')}

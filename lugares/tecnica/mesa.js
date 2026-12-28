@@ -23,7 +23,7 @@ function cuadro(){const a=actual;if(!a)return;const{reloj,pausa,menu}=Juego._();
 dejar.onclick=()=>{if(!actual?.ocupada)actual?.m.fin(null)};
 
 window.Mesa={
-  abrir(d){return new Promise(r=>{if(!g){g=new Dibujo.Pincel();lienzo.append(g.c)}
+  abrir(d){Juego.cortar();return new Promise(r=>{if(!g){g=new Dibujo.Pincel();lienzo.append(g.c)}
     const antes=document.activeElement;
     const a=actual={...d,e:d.estado||{},firma:'',ocupada:false,m:{di:t=>{pie.textContent=t},esperar:ms=>Juego.api.esperar(ms),
       fin:v=>{if(actual!==a)return;actual=null;caja.hidden=true;caja.classList.remove('espera');antes?.focus?.({preventScroll:true});r(v)}}};
