@@ -29,7 +29,8 @@ kbd{font:600 16px/1.2 var(--px);text-align:center;padding:5px 8px;background:#ec
 #marcas button:hover{background:var(--oro);color:var(--noche)}
 #titulo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:5cqw}
 h1{font:400 clamp(38px,12cqw,150px)/1 Limelight,var(--px);margin:0;color:#f6e7bd;text-shadow:0 .05em 0 #8a3b3f,0 .1em 0 #07050f}
-#titulo p{margin:1.4cqw 0 0;font-size:clamp(15px,2.8cqw,30px);text-shadow:2px 2px #07050f}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#titulo p{margin:18.6cqw 0 0;font-size:clamp(15px,2.8cqw,30px);text-shadow:2px 2px #07050f}
 #titulo div{margin-top:auto;margin-bottom:4cqw;display:flex;gap:12px}
 #titulo button{background:#a8323a;color:#fff3d6;font-weight:600;font-size:clamp(17px,2.8cqw,28px);padding:.2em 1.1em;box-shadow:inset -3px -3px #6d1c2c,inset 3px 3px #d25a50}
 #titulo small{font-size:max(13px,1.7cqw);text-shadow:1px 1px #07050f;margin:-3cqw 0 1cqw}
@@ -49,6 +50,7 @@ h1{font:400 clamp(38px,12cqw,150px)/1 Limelight,var(--px);margin:0;color:#f6e7bd
 #inv canvas{width:min(100%,60px);aspect-ratio:1}
 #opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding:0 8px}
 #opciones button{text-align:left;color:#c9bdf0;font-size:18px;min-height:0;padding:3px 10px}
+@media(pointer:fine){#opciones button{padding-block:1px}}
 #opciones button:hover,#opciones button:focus-visible{color:var(--oro);background:var(--violeta)}
 #final{padding:0 16px;text-align:center;max-width:50em;margin:auto}
 #final h2{font:400 27px/1.1 Limelight,var(--px);margin:0 0 6px;color:var(--oro)}

@@ -18,11 +18,12 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los seis hasta que llegan los profesores.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
+- `lugares/entrada/presentacion.js`: el logo de Los Profetas de TecniMan y las letras del título. Se saltea con un toque; las pruebas automáticas la ven con `#presentacion`.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
 ## Teclas
 
-`.` pasa el diálogo. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa.
+`.` pasa el diálogo. Mientras hablan se puede hacer cualquier cosa: con un verbo o un objeto elegido, el toque corta la charla. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa.
 
 ## Cómo sumar un lugar
 
@@ -102,13 +103,19 @@ Todo pasa a oscuras. Está en `lugares/ronda.js`, y cada lugar se suma al final 
 - `quieto:j=>…` dice cuándo el docente está distraído, y `libre:j=>…` cuándo ya no está y se puede salir.
 - Al que ven lo mandan a `lugares/direccion/`. La llave cuelga alta: uno solo no llega, con otro que haga patita sí, y salen todos. Para rescatar a uno solo hay que dejarse atrapar (abrir la puerta igual) o mandarle la llave por el conducto. Si cae el que la lleva, la vuelven a colgar. Siempre tiene que haber una forma de salir.
 
+## Las charlas se pueden cortar
+
+Si el jugador hace algo mientras hablan, lo que falta de la escena pasa de golpe (igual marca, da y quita todo) y se hace lo que pidió. Si llega a un `j.elegir`, se corta ahí. No hay que hacer nada especial: alcanza con usar `j.decir`, `j.narrar`, `j.esperar` y `j.caminar`.
+Para una escena de la historia que se tiene que ver entera, empezar con `j.historia()`; `j.historia(false)` la vuelve a soltar. Usarlo poco.
+Las respuestas que adelantan un acertijo aparecen recién cuando el personaje ya dijo en voz alta que le hace falta eso.
+
 ## La partida guardada
 
 Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena, sacar un objeto (`j.quitar`) recién cuando ya no haga falta: si alguien cierra en el medio, vuelve a ese punto. `pruebas/guardado.cjs` lo controla.
 
 ## Reglas de la casa
 
-- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizo), nunca otros nombres ni apellidos.
+- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizo), nunca otros nombres ni apellidos. La única excepción la pidió Bat: Elisa le dice a Tuky «Gerardo», «Gerardito» o «amor», nunca «Tuky».
 - El curso es siempre «sexto B».
 - El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de sexto B.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
@@ -121,7 +128,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el gimnasio que se cae". Se escapan al patio.
 - Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
-- La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
+- La anécdota del banco es real y está guardada: Bat la quiere usar en otro momento, así que por ahora el juego no la nombra. Destrozaron un banco en mil pedazos, Elisa fue a buscar al preceptor y a los pocos minutos estaba entero, porque lo cambiaron por otro («Magistralmente. No se notaba ni una marca.» «¿Te estás riendo?» «Es alergia.»). No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
 - El primer piso (`primero`) es un pasillo con seis aulas; al fondo, cerca de la escalera de los descansos, está la preceptoría. Se llega por la escalera grande del hall (ahí está Joan), por la recta del patio y por la del fondo. En el segundo (`segundo`) están el laboratorio y computación. El taller tiene cuatro aulas: carpintería (donde está Torriani), hojalatería, electricidad y soldadura, sobre un pasillo (`talleres`). Los tres pasillos están en `lugares/pasillos/`. Las aulas cerradas están libres para el que quiera escribirlas.
 - El patio es techado y cerrado, un rectángulo largo como una cancha de básquet. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, un poco a la derecha, el kiosco. Nada más.

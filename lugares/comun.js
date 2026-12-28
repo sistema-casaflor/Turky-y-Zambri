@@ -98,12 +98,13 @@ Juego.salvar=async(j,lugar,...textos)=>{
   j.sonar('hallazgo');for(const t of textos)await j.yo(t);
   const n=LUGARES.length;
   if(van<n){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?`Un paquete a salvo. Faltan ${CUENTA[n-1]}.`:n-van===1?`Van ${CUENTA[van]} paquetes a salvo. Falta uno solo.`:`Van ${CUENTA[van]} paquetes a salvo. Faltan ${CUENTA[n-van]}.`)}
-  await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
+  j.historia();await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
   await j.narrar('Faltan las que les sacó Tuky. Están en la sala de profesores, bajo llave.');
   j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
 
 // ---------- después de la fuga: cada uno a su lugar ----------
 Juego.repartir=async j=>{
+  j.historia();
   const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'computacion',x:170,y:136},fridel:{sala:'patio',x:130,y:138},marquevichi:{sala:'gimnasio',x:176,y:138}};
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
