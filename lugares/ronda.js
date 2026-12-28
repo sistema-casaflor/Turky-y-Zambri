@@ -1,0 +1,123 @@
+// La ronda: los docentes caminan por afuera de cada lugar y los chicos no se tienen que dejar ver.
+//   - Está todo oscuro y cada uno tiene su linterna, que apunta a donde se toca.
+//   - Hay cosas que piden prender la luz: await Ronda.hayLuz(j,'por qué hace falta').
+//   - Con la luz prendida, cada cosa que se hace acerca al docente. A la segunda, entra.
+//   - Un ruido, Ronda.ruido(j), lo trae enseguida: queda una sola cosa por hacer, esconderse.
+//   - Si entra y ve a alguien, lo manda a dirección (lugares/direccion).
+// No corre ningún reloj: solo cuenta lo que se hace. Mirar no cuenta. Nadie pierde por tardar.
+// Cada lugar se suma al final de su guión con Ronda.armar('patio',{...}).
+{
+const A=Arte,{Pincel}=Dibujo;
+const DOCENTE={laboratorio:'ferrando',taller:'tuky',biblioteca:'elisa',patio:'rizo',preceptoria:'joan'};
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio'};
+const CFG={},FRASES={
+  ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
+  tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
+  elisa:{luz:'¡Me parece que veo una luz! ¡Lo digo fuerte, por si alguien la quiere apagar!',voy:'¡Voy a entrar! ¡Estoy por entrar! ¡Tengo la mano en el picaporte!',nada:['Entré. Qué lástima, no hay nadie.','Y debajo de esa mesa no miro, porque me duele la cintura.'],preso:['Yo no quería verte. Avisé tres veces.','Ahora te tengo que llevar. A dirección. Caminá despacio, que quizás te me escapás.']},
+  rizo:{luz:'¿Amén?',voy:'Amén, amén, amén…',nada:['¿Amén?','Amén.'],preso:['¡Amén!']},
+  joan:{luz:'¿Quién está gastando luz?',voy:'Voy a entrar. Con la factura en la mano.',nada:['Nadie. Pero la luz la paga alguien.','Lo cargo en la cuota.'],preso:['Muy bien. A dirección.','Es acá al lado. Es mi oficina. La conocés.']}};
+const num=k=>+Juego._().E.marcas[k]||0;
+let entra=null,oculto=false;
+const vigila=(j,s)=>!CFG[s].libre?.(j)&&!CFG[s].quieto?.(j);   // libre: se puede salir. quieto: está, pero distraído
+// quién vendría si pasara algo en este lugar
+const docente=(j,s)=>j.marca(s+'.ferrando')?'ferrando':vigila(j,s)?DOCENTE[s]:null;
+const calma=(j,s)=>{for(const m of['luz','pasos','ferrando'])if(j.marca(s+'.'+m))j.marcar(s+'.'+m,false)};
+const donde=()=>Juego._().E.sala;
+
+const Ronda=window.Ronda={CASA,
+  // ¿está prendida la luz? Si no, dice por qué hace falta.
+  async hayLuz(j,texto){if(j.marca(donde()+'.luz'))return true;await j.yo(texto);return false},
+  async ruido(j,quien){const s=donde();if(quien)j.marcar(s+'.'+quien);const d=docente(j,s);if(!d)return;j.marcar(s+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Viene para acá. Hay que esconderse.')},
+  // las cosas que comparten todos los lugares, y los avisos
+  armar(id,c){CFG[id]=c;const s=Juego.salas[id],fondo=s.fondo,encima=s.encima,vivo=s.vivo,pista=s.pista,[dx,dy,dir]=c.entrada;
+    s.gente={};for(const q of['ferrando',DOCENTE[id]])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
+    s.sinTuky=()=>oculto;
+    s.fondo=(g,j)=>{Aula.clara=j.marca(id+'.luz');try{fondo(g,j)}finally{Aula.clara=false}
+      const[x,y]=c.luz;g.r(x,y,7,10,'#e8e6da');g.r(x,y,7,1,'#fff');g.r(x+2,y+(j.marca(id+'.luz')?2:5),3,3,'#a8323a')};
+    s.vivo=(g,t,j)=>{vivo?.(g,t,j);if(entra&&c.abierta)c.abierta(g)};
+    s.encima=(g,t,j)=>{encima?.(g,t,j);oscuridad(g,t,j,id);if(!entra)sombra(g,t,j,id)};
+    s.alSalir=j=>{entra=null;calma(j,id)};
+    s.pista=async j=>num(id+'.pasos')?j.yo(j.marca(id+'.luz')?'Se acerca alguien. O apago la luz, o me escondo.':'Viene alguien. Hay que esconderse, ya.'):pista(j);
+    s.antes=async(j,cosa,v,it)=>{previo=num(id+'.pasos');if(cosa!==c.puerta||v!=='abrir'||it||c.libre?.(j))return false;
+      await j.yo(c.oye);const[k]=await j.elegir([['no','Mejor no abrir.'],['si','Abrir igual, y que me lleven a dirección.']]);
+      if(k==='si')await atrapar(j);else await j.yo('Me quedo adentro. A oscuras se vive bien.');return true};
+    s.despues=async(j,cosa,v)=>{const p=num(id+'.pasos');if(!p||p!==previo||v==='mirar'||cosa==='luz'||cosa==='escondite')return;const d=docente(j,id);if(!d)return calma(j,id);
+      if(p>1)return atrapar(j);j.marcar(id+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Está en la puerta. Apago o me escondo.')};
+    const[lx,ly]=c.luz;
+    s.cosas={luz:{nombre:c.luzNombre||'llave de luz',zona:[lx-3,ly-3,13,16],pie:c.pieLuz,salida:true,mirar:j=>j.yo(j.marca(id+'.luz')?'Prendida. Se ve todo. Nosotros también.':'La luz grande. Desde el pasillo se ve. Prenderla es avisar.'),abrir:luz,usar:luz,empujar:luz,agarrar:'Si me la llevo, sigue sin haber luz. Pero en otro lado.'},
+      escondite:{nombre:c.escondite.nombre,zona:c.escondite.zona,pie:c.escondite.pie,salida:true,mirar:c.escondite.mirar,abrir:esconder,usar:esconder,empujar:esconder,agarrar:esconder},
+      ...s.cosas,
+      conducto:{nombre:'conducto de ventilación',mirar:'Hojalata y humedad. Une todos los lugares del colegio. Es lo único que los une.',usar:hablarPor,abrir:'Ya está abierto. Lo abrió la humedad.',empujar:'No cede. Entra una mano, no una persona.',...s.cosas.conducto,...c.conducto,hablar:hablarPor,conTodo:mandar}};
+    const doc=s.cosas[DOCENTE[id]];if(doc){const si=doc.si;doc.si=j=>(!si||si(j))&&!oculto}
+    if(c.dibujaConducto){const f=s.fondo;s.fondo=(g,j)=>{const n=Aula.noche;Aula.noche=(...a)=>{Aula.conducto(a[0],...c.dibujaConducto);n(...a)};try{f(g,j)}finally{Aula.noche=n}}}
+  },
+  esconder,hablarPor,mandar,linternas:(g,t,j,id)=>oscuridad(g,t,j,id),
+  // libera a todos los que estén en dirección. El que se maneja sale último.
+  async liberar(j){for(const q of j.todos)if(q!==j.quien&&j.esta(q,'direccion'))j.llevar(q,vuelta(j,q));
+    j.sonar('puerta');await j.narrar('Salen agachados, sin hacer ruido. Cada uno vuelve a lo suyo.');const v=vuelta(j,j.quien);await j.irA(v.sala,v.x,v.y)}
+};
+let previo=0;
+const vuelta=(j,q)=>{const m=Juego._().E.marcas['volver.'+q],sala=Juego.salas[m]?m:CASA[q],[x,y]=Juego.salas[sala].inicio;return{sala,x:x+(CASA[q]===sala?0:44),y}};
+
+// ---------- prender, esconderse, caer ----------
+async function luz(j){const s=donde(),d=docente(j,s);
+  if(j.marca(s+'.luz')){j.sonar('agarrar');const f=j.marca(s+'.ferrando');j.marcar(s+'.luz',false);if(f)return j.yo('Apagada. Pero los pasos siguen viniendo.');calma(j,s);if(d)await j.decir(d,{rizo:'Amén.',elisa:'¡Se apagó! ¡Qué suerte! Digo, qué lástima.',tuky:'Se fue la luz. Vuelvo a la caverna.',ferrando:'Cero. Me habré equivocado.',joan:'Así me gusta. Gasto cero.'}[d]);return}
+  const no=CFG[s].luzNo?.(j);if(no)return j.yo(no);
+  j.sonar('agarrar');j.marcar(s+'.luz');if(!d)return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);if(j.cuenta('ronda.luces')===1)await j.yo('Me ven desde el pasillo. Hago una cosa, y apago o me escondo.')}
+async function esconder(j){const s=donde(),d=docente(j,s);
+  if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
+  oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
+  for(const f of FRASES[d].nada)await j.decir(d,f);
+  j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;await j.yo('Se fue. No respiré en todo ese tiempo.')}
+async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
+  entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
+  if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
+  if(j.tiene('llaveDireccion')){j.quitar('llaveDireccion');j.marcar('direccion.llave',false);await j.narrar('Le sacan la llave y la vuelven a colgar en dirección. Bien alta.')}
+  j.marcar('volver.'+j.quien,s);await j.irA('direccion')}
+
+// ---------- el conducto une todos los lugares ----------
+const comoEsta=(j,q)=>{const m=k=>j.marca(k);
+  if(j.esta(q,'direccion'))return m('direccion.llave')?'Sigo en dirección. ¿Quién tiene la llave? Por acá pasa.':'Estoy en dirección. La llave está colgada altísima. Solo no llego. Con otro que me haga patita, sí.';
+  return{larralde:m('laboratorio.salvo')?'Lo mío, fichado.':m('laboratorio.libre')?'Ferrando se fue. Tengo la puerta libre.':'Ferrando no se mueve de mi puerta. A Ferrando siempre lo sacamos de la misma manera: gritando.',
+    torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
+    cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
+    santamaria:m('biblioteca.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
+    fridel:m('patio.salvo')?'Arriba, atrás de la bandera.':'Rizo dijo «amén» once veces. Ninguna fue igual.'}[q]};
+async function hablarPor(j){const s=donde();
+  const[k]=await j.elegir([['estan','¿Cómo están todos?'],!j.marca('laboratorio.libre')&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
+  if(k==='nada')return j.yo('Contestó el eco. Dice que está bien.');
+  if(k==='estan'){for(const q of j.todos)if(q!==j.quien)await j.decir(q,comoEsta(j,q));return}
+  if(s==='laboratorio')return j.yo('Si gritamos desde acá, viene para acá. Ya está acá. Que arranque otro, desde otro lado.');
+  if(s==='direccion')return j.yo('Desde acá no. Vendría a buscarnos, y ya nos encontró. Que arranque alguien que esté libre.');
+  await j.yo('A la cuenta de tres. Uno. Dos…');
+  for(const q of j.todos)if(q!==j.quien)await j.decir(q,'¡Ferrandooo!');
+  await j.yo('¡FERRANDOOOO!');
+  await j.decir('ferrando','¿Quién fue? ¡Ya van a ver! ¡Ya los encuentro!');j.sonar('trueno');
+  await j.narrar('Se escucha un balde. Después, una escalera entera.');
+  await j.decir('ferrando','¡Estoy bien!');
+  j.marcar('laboratorio.libre');await j.decir('larralde','Se fue corriendo de mi puerta. Con una sola zapatilla.');
+  await Ronda.ruido(j,'ferrando')}
+async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')return j.yo('No. Cada uno cuida el suyo. En paralelo.');
+  const ops=j.todos.filter(q=>q!==j.quien).map(q=>[q,'Para '+Juego.personajes[q].apodo+(j.esta(q,'direccion')?', que está en dirección.':'.')]);
+  const[q]=await j.elegir([...ops,['nadie','Mejor me lo quedo.']]);if(q==='nadie')return;
+  const s=Object.keys(Juego.salas).find(s=>j.esta(q,s));if(!j.pasar(o,q,s))return;
+  j.sonar('tela');await j.yo(`Va por el conducto: ${n}.`);await j.decir(q,'¡Recibido!')}
+
+// ---------- dibujo ----------
+const P=new Pincel(48,64),S=new Pincel();
+function oscuridad(g,t,j,id){const E=Juego._().E,dir=E.dir,x=E.x+dir*9,y=E.y-24;
+  if(!j.marca(id+'.luz')){
+    const q=entra&&Juego.salas[id].gente?.[entra],color=Juego.salas[id].penumbra||'rgba(6,8,26,.81)';
+    A.noche(g,q?[q.x,q.y-24]:[x,y],q?[160+Math.sin(t/700)*(q.x>160?100:110),96+Math.sin(t/430)*20]:oculto?null:Juego.raton,q?36:32,{calle:false,color});
+    for(const b of Juego.salas[id].brillos?.(j)||[])g.luz(...b)}
+  if(oculto){for(const[k,o]of[[-4,0],[4,0]])if(t%2600>180)g.r(E.x+k-1,E.y-14,3,2,'#fff');return}
+  if(entra)return;
+  linterna(g,x,y,dir);for(const q of j.todos){const o=E.otros[q];if(o?.sala===id){const d=o.dir||1;linterna(g,o.x+d*9,o.y-24,d)}}}
+function linterna(g,x,y,d){g.r(d>0?x-3:x-2,y,5,2,'#d8d24a');g.r(d>0?x+2:x-3,y-1,2,4,'#fff6c0')}
+// El docente pasa por atrás del vidrio, con su linterna. Cuando se acerca, se queda.
+function sombra(g,t,j,id){const c=CFG[id];if(!c.vidrio)return;const q=j.marca(id+'.ferrando')?'ferrando':vigila(j,id)?DOCENTE[id]:c.quieto?.(j)?DOCENTE[id]:null;if(!q)return;
+  const[x,y,w,h]=c.vidrio,p=num(id+'.pasos'),fijo=p>1||(!vigila(j,id)&&!p),f=(t/(p?5200:11000))%1,k=fijo?.5:f<.5?f*2:2-f*2,X=Math.round(x+w/2+(k-.5)*(w+70)+(fijo?Math.sin(t/300):0)),dir=f<.5?1:-1;
+  if(!fijo&&(X<x-26||X>x+w+26))return;
+  P.limpiar();Juego.personajes[q].dibujar(P,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,48,64,'rgba(14,16,40,.72)');P.x.globalCompositeOperation='source-over';
+  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#c9a85a');cx.globalAlpha=1;g.pegar(P,X-24,y+h-(c.busto||26),dir<0);cx.restore()}
+}

@@ -84,13 +84,22 @@ Desde la fuga se maneja a los cinco: abajo aparecen las caras (`#caras`), y con 
 
 El ejemplo para copiar: `lugares/laboratorio/guion.js` y `lugares/taller/guion.js`.
 
+## La ronda, la linterna y la dirección
+
+Todo pasa a oscuras. Está en `lugares/ronda.js`, y cada lugar se suma al final de su guión con `Ronda.armar('patio', {...})`: qué puerta tiene, dónde está la llave de luz, dónde esconderse y dónde sale el conducto.
+
+- Si algo pide luz: `if(!await Ronda.hayLuz(j,'No se lee nada.'))return;`. Con la luz prendida, la segunda cosa que se hace trae al docente. Mirar no cuenta, y no corre ningún reloj.
+- Si algo hace ruido: `await Ronda.ruido(j)`. El docente viene enseguida y hay que esconderse.
+- `quieto:j=>…` dice cuándo el docente está distraído, y `libre:j=>…` cuándo ya no está y se puede salir.
+- Al que ven lo mandan a `lugares/direccion/`. La llave cuelga alta: uno solo no llega, con otro que haga patita sí, y salen todos. Para rescatar a uno solo hay que dejarse atrapar (abrir la puerta igual) o mandarle la llave por el conducto. Si cae el que la lleva, la vuelven a colgar. Siempre tiene que haber una forma de salir.
+
 ## La partida guardada
 
 Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena, sacar un objeto (`j.quitar`) recién cuando ya no haga falta: si alguien cierra en el medio, vuelve a ese punto. `pruebas/guardado.cjs` lo controla.
 
 ## Reglas de la casa
 
-- Los profesores son personajes de ficción: se usan solo los apodos y nombres del juego, nunca apellidos reales.
+- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizo), nunca otros nombres ni apellidos.
 - El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de 6to.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
 
@@ -100,21 +109,21 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
 - Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los cinco, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
 - Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca y la preceptoría". Se escapan al patio.
-- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar al Dire (alto y pelado), a Bit (técnicas digitales, más gordo, de traje y corbata, pelo negro corto) y a Amén (catequesis, bajito, regordete, piel colorada, pelo negro). Esos apodos son provisorios.
+- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los cinco. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la preceptoría, dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
-- Hay un paquete de copias en cada lugar, con un profesor cuidando la puerta "de frente". En principio nadie pasa. Nadie pierde por tardar.
+- Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
 
-| Lugar | Lo continúa | Cuida | El paquete termina en |
+| Lugar | Lo continúa | Merodea | El paquete termina en |
 |---|---|---|---|
-| preceptoría | Cieri | el Dire | trámites pendientes, con sello |
-| patio | Fridel | Amén | el mástil |
-| laboratorio | Larralde | Bit | el fichero de la biblioteca |
+| preceptoría | Cieri | Joan | trámites pendientes, con sello |
+| patio | Fridel | Rizo | el mástil |
+| laboratorio | Larralde | Ferrando | el fichero de la biblioteca |
 | biblioteca | Santamaría | Elisa | la cartera de Elisa |
 | taller | Torriani | Tuky | la pared de cartón |
 
-- La ayuda entre dos, ya hecha: Larralde manda un fusible por el conducto, Torriani prende el torno, Bit va a ver y Larralde sale a la biblioteca.
+- La ayuda entre varios, ya hecha: Larralde manda un fusible por el conducto y el taller tiene luz y torno. El torno deja embobado a Tuky. Y si gritan «¡Ferrando!» entre todos, Ferrando sale a buscarlos y el laboratorio queda libre (esto último es una anécdota real).
 - Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
 - Las que sacó Tuky están bajo llave en la sala de profesores, que todavía no existe.
 - Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).

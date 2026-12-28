@@ -42,7 +42,7 @@ async function correr(j){corre=ahora();for(let i=0;i<9;i++){j.sonar('paso');awai
 // ---------- quién se ve en cada escena ----------
 const llegaron=j=>m(j,'planearon')&&!m(j,'escaparon');
 const e=hall.gente.elisa;Object.defineProperties(e,{x:{enumerable:true,get:()=>llegaron(Juego.api)?76:30},y:{enumerable:true,get:()=>llegaron(Juego.api)?129:104}});e.dir=1;e.si=llegaron;
-[['dire',104,133],['amen',130,128],['bit',160,133]].forEach(([n,x,y])=>hall.gente[n]={x,y,dir:1,si:llegaron});
+[['joan',104,133],['rizo',130,128],['ferrando',160,133]].forEach(([n,x,y])=>hall.gente[n]={x,y,dir:1,si:llegaron});
 hall.sinTuky=j=>m(j,'seFue')&&!llegaron(j);
 vereda.sinTuky=()=>subio;
 vereda.gente.elisa.si=j=>!m(j,'seFue');
@@ -110,8 +110,8 @@ async function avisar(j){
   await G(j,'El de ellos, sí.');
   await G(j,'San Agustín necesitó trece libros para sus Confesiones. A mí me salió en un minuto.');
   await L(j,'Él tenía más para contar.');
-  await G(j,'¡Y hay más copias, por todo el colegio! Hay que buscar al Dire. Y a Bit, el de técnicas digitales. Y a Amén, el de catequesis.');
-  await L(j,'Es medianoche, Tuky. Amén está rezando y Bit está apagado.');
+  await G(j,'¡Y hay más copias, por todo el colegio! Hay que buscar a Joan, el director. Y a Ferrando, el de técnicas digitales. Y al cura, a Rizo.');
+  await L(j,'Es medianoche, Tuky. Rizo está rezando y Ferrando está apagado.');
   await G(j,'¡Que lo reinicien!');
   await L(j,'Vamos por el camino corto: Haedo, Morón y Troya.');
   await G(j,'¿Eso no es dar una vuelta?');
@@ -137,8 +137,8 @@ async function plan(j){
   await j.decir('larralde','Balance: nos sacó las que teníamos. Quedan las que ya repartimos. Taller, patio, laboratorio, biblioteca y preceptoría.');
   await j.decir('torriani','Gracias, Marquitos.');
   await j.decir('fridel','Dije «menos».');
-  await j.decir('cieri','Vuelve con el Dire. Si encuentran una sola, repetimos hasta el 2005. Hay que juntarlas todas y no dejar ni una huella.');
-  await j.decir('torriani','Cada uno a un lugar. En paralelo. Si se quema uno, los otros siguen andando.');
+  await j.decir('cieri','Vuelve con Joan. Si encuentran una sola, repetimos hasta el 2005. Hay que juntarlas todas y no dejar ni una huella.');
+  await j.decir('torriani','Cada uno a un lugar, con su linterna. En paralelo. Si se quema uno, los otros siguen andando.');
   await j.decir('fridel','¿Y si vamos todos juntos?');
   await j.decir('torriani','Eso es en serie, Marquitos. Ya sabés cómo termina.');
   await correr(j);
@@ -148,16 +148,18 @@ async function plan(j){
 // Entran los profesores, a oscuras. Después de esto se elige personaje.
 async function llegada(j){
   await j.narrar('Veinte minutos después.');j.sonar('puerta');await j.esperar(400);
-  await j.decir('dire','¿Quién apagó la luz?');
-  await j.decir('bit','Está en cero.');
-  await j.decir('amen','Amén.');
+  await j.decir('joan','¿Quién apagó la luz?');
+  await j.decir('ferrando','Está en cero.');
+  await j.decir('rizo','Amén.');
   await G(j,'Son cinco. Tienen revistas en el taller, el patio, el laboratorio, la biblioteca y la preceptoría.');
-  await j.decir('dire','¿Y usted cómo lo sabe?');
+  await j.decir('joan','¿Y usted cómo lo sabe?');
   await G(j,'Lo negaron con muchísimo detalle.');
-  await L(j,'Entonces, uno en cada lugar, cuidando la puerta. De frente. Y no se den vuelta por nada, aunque escuchen ruidos.');
-  await j.decir('dire','¿Y si los tenemos atrás?');
-  await L(j,'Mejor. Así no pueden salir.');
-  await j.decir('amen','Amén.');
+  await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
+  await j.decir('joan','Si se ve una luz, se entra. Y al que se encuentre, a dirección.');
+  await L(j,'¿Presos? ¡Qué barbaridad! ¿Y hasta cuándo?');
+  await j.decir('joan','Hasta que venga un padre.');
+  await L(j,'Entonces aviso en voz alta: ¡ojalá que nadie prenda la luz!');
+  await j.decir('rizo','Amén.');
   j.marcar('entrada.escaparon');await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
