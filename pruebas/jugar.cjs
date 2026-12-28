@@ -20,7 +20,7 @@ await cosa(null,'puerta');
 let s=await st();console.log(s.E.sala);
 const b=await p.evaluate(()=>{const b=document.getElementById('escena').getBoundingClientRect();return[b.left,b.top,b.width]});
 await p.mouse.move(b[0]+b[2]*.42,b[1]+b[2]*.2);await p.waitForTimeout(200);await foto('h1');
-await cosa(null,'salida');await cosa(null,'copas');for(const c of['cartelera','preceptoria','patio','escalera','escalera2','fondo'])await cosa('mirar',c);await p.click('#pista');await libre();
+await cosa(null,'salida');await cosa(null,'copas');for(const c of['cartelera','direccion','patio','escalera','escalera2','fondo'])await cosa('mirar',c);await p.click('#pista');await libre();
 await cosa('agarrar','copas');s=await st();if(!s.E.marcas['entrada.ruido']){process.exitCode=1;console.log('MAL no hubo ruido')}
 await p.mouse.move(b[0]+b[2]*.6,b[1]+b[2]*.3);await p.waitForTimeout(200);await foto('h3');await p.click('#pista');await libre();
 // el encuentro y todo lo que sigue, con una foto en las escenas principales
@@ -35,8 +35,8 @@ await pasarA('fridel');
 const usa=async(o,c)=>{await item(o);await cosa(null,c)},junta=async(a,b)=>{await item(a);await item(b);await p.waitForTimeout(80);await libre()},salvo=async n=>{s=await st();ver('a salvo: '+n,s.E.marcas[n+'.salvo']&&!s.E.inv.includes('paquete'));await foto('s_'+n)};
 const m=async k=>(await st()).E.marcas[k],luz=()=>cosa(null,'luz'),escondo=()=>cosa(null,'escondite');
 // patio: sin luz no hay nudo; con luz viene Rizo, y escondido no te ve
-await cosa('agarrar','banco');await usa('paquete','rizo');await cosa('agarrar','pelota');await usa('pelota','mastil');await usa('paquete','mastil');await usa('pelota','mastil');ver('a oscuras no se hace el nudo',!await m('patio.salvo'));
-await luz();ver('prender la luz acerca al docente',await m('patio.pasos')===1);await foto('luz');await cosa('mirar','aro');ver('mirar no cuenta',await m('patio.pasos')===1);await usa('pelota','mastil');await salvo('patio');ver('ya está en la puerta',await m('patio.pasos')===2);await foto('puerta');
+await cosa('agarrar','hueco');await usa('paquete','rizo');await cosa('agarrar','pelota');await usa('pelota','soga');await usa('paquete','soga');await usa('pelota','soga');ver('a oscuras no se hace el nudo',!await m('patio.salvo'));
+await luz();ver('prender la luz acerca al docente',await m('patio.pasos')===1);await foto('luz');await cosa('mirar','aro');ver('mirar no cuenta',await m('patio.pasos')===1);await usa('pelota','soga');await salvo('patio');ver('ya está en la puerta',await m('patio.pasos')===2);await foto('puerta');
 await escondo();s=await st();ver('escondido no te ven y apagan la luz',s.E.sala==='patio'&&!s.E.marcas['patio.luz']&&!s.E.marcas['patio.pasos']);
 // preceptoría: apagar a tiempo también sirve
 await pasarA('cieri');await cosa('agarrar','archivo');await usa('paquete','archivo');await cosa('agarrar','sello');await junta('sello','paquete');await usa('paquete','archivo');ver('a oscuras no se archiva',!await m('preceptoria.salvo'));await luz();await usa('paquete','archivo');await salvo('preceptoria');await luz();ver('apagada, se va',!await m('preceptoria.pasos'));
