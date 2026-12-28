@@ -80,7 +80,7 @@ const vuelta=(j,q)=>{const m=Juego._().E.marcas['volver.'+q],sala=Juego.salas[m]
 async function luz(j){const s=donde(),d=docente(j,s);
   if(j.marca(s+'.luz')){j.sonar('agarrar');const f=j.marca(s+'.ferrando');j.marcar(s+'.luz',false);if(f)return j.yo('Apagada. Pero los pasos siguen viniendo.');calma(j,s);if(d)await j.decir(d,{rizo:'Se apagó sola. Será una señal.',elisa:'¡Se apagó! ¡Qué suerte! Digo, qué lástima.',tuky:'Se fue la luz. Vuelvo a la caverna.',ferrando:'Cero. Me habré equivocado.',joan:'Así me gusta. Gasto cero.'}[d]);return}
   const no=CFG[s].luzNo?.(j);if(no)return j.yo(no);
-  j.sonar('agarrar');j.marcar(s+'.luz');if(!docente(j,s))return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);if(j.cuenta('ronda.luces')===1)await j.yo('Me ven desde el pasillo. Hago una cosa, y apago o me escondo.')}
+  j.sonar('agarrar');j.marcar(s+'.luz');if(!docente(j,s))return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);}
 async function esconder(j){const s=donde(),d=docente(j,s);
   if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
   j.historia();oculto=true;await j.esperar(500);llega(d);j.sonar('puerta');await j.esperar(600);

@@ -19,7 +19,7 @@ await p.click('[data-v=abrir]');await item('walkman');await libre();
 await item('chicle');await item('antena');await libre();
 await p.click('#pista');await libre();
 await item('cana');await cosa(null,'rejilla');await cosa(null,'luz');await foto('j2');
-await p.click('#ver');await foto('j3');await p.click('#ver');
+await foto('j3');
 await cosa(null,'puerta');await cosa('hablar','elisa',['luz','sombrero','chau']);await item('pilas');await item('linterna');await libre();
 await cosa(null,'puerta');
 s=await st();console.log(s.E.sala);

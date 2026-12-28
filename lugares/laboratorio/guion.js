@@ -27,9 +27,7 @@ A.agrandar(g,130,1.11,1.11,()=>{    pieza(g,[[78,96],[183,96],[181,118.6],[80,11
   async alEntrar(j){if(!await Juego.expediente(j,'laboratorio',8,'el laboratorio','Larralde'))return;
     await j.decir('larralde','Estado de situación: las copias de acá las dejé en la pecera de vidrio. Transparente. No fue mi mejor cálculo.');
     await j.decir('ferrando','Uno, diez, once, cien… ¡Ay! Estoy bien. Era el matafuegos.');
-    await j.decir('larralde','Es Ferrando. Da vueltas del otro lado de la puerta. Si ve una luz, entra. Y si me ve, a dirección. Linterna, y nada más.');
-    await j.narrar('La luz grande se ve desde el pasillo. Prendela solo para lo que haga falta. Después, apagala o escondete.');
-    await j.narrar('Ahora podés elegir a cualquiera de los seis: tocá su cara, abajo.')},
+    await j.decir('larralde','Es Ferrando. Si me ve, se va a vengar de tantos «¡Ferrandooooo!» gritados al viento.')},
   pista:async j=>{
     if(libre(j))return j.yo(j.marca('laboratorio.salvo')?'Lo mío ya está. Queda saber qué necesita cada uno de los otros.':j.tiene('paquete')?'Ferrando se fue. En computación hay un fichero de disquetes que no abre nadie.':'Ferrando se fue, pero no me voy sin el paquete. Sigue en la pecera.');
     if(!j.marca('laboratorio.paquete'))return j.yo(j.marca('laboratorio.led')?'La pecera ya está destrabada. Falta sacar el paquete.':j.marca('laboratorio.trabada')?'La pecera abre con un led que ande, y sin resistencia se queman. En la Hechos 2, página 2, está cómo los quemaron. Hacen falta unos 500 ohms: amarillo, violeta y… un cero solo.':'Primero, el paquete. Está en la pecera de vidrio, a la vista de cualquiera que entre.');

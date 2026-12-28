@@ -25,9 +25,6 @@ kbd{font:600 16px/1.2 var(--px);text-align:center;padding:5px 8px;background:#ec
 #menu .texto{display:block;font-size:18px;line-height:1.25}
 #menu p+button{margin-top:8px}
 #menu button:hover,#menu button:focus{background:var(--oro);color:var(--noche);box-shadow:inset 0 3px #ffe09a,inset 0 -3px #a8752a;outline:none}
-#marcas{position:absolute;inset:0;background:#07050f66}
-#marcas button{position:absolute;transform:translate(-50%,-50%);min-height:26px;padding:1px 7px;background:var(--noche);border:1px solid var(--lila);font-size:clamp(13px,1.9cqw,18px);white-space:nowrap}
-#marcas button:hover{background:var(--oro);color:var(--noche)}
 #titulo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:5cqw}
 h1{font:400 clamp(38px,12cqw,150px)/1 Limelight,var(--px);margin:0;color:#f6e7bd;text-shadow:0 .05em 0 #8a3b3f,0 .1em 0 #07050f}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -91,14 +88,13 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .lado #abajo,.lado #panel{display:contents}
 .lado #verbos{grid-area:1/1/3/2;grid-template:repeat(6,minmax(0,1fr))/minmax(0,1fr);gap:4px;padding:4px}
 .lado #verbos button{font-size:17px;min-height:0;padding:0 2px}
-.lado #inv{grid-area:1/3/3/4;align-self:start;max-height:calc(100% - 136px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:50px;gap:4px;margin:4px;background:none}
+.lado #inv{grid-area:1/3/3/4;align-self:start;max-height:calc(100% - 92px);overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:50px;gap:4px;margin:4px;background:none}
 .lado #inv canvas{width:min(100%,44px)}
 .lado nav{grid-area:1/3/3/4;align-self:end;display:grid;justify-content:stretch;gap:4px;padding:4px}
 .lado nav button{font-size:15px;white-space:nowrap;min-height:40px;padding:0 2px;background:#1a2142;color:var(--tinta)}
 .lado :is(#pausar,#sonido,#reiniciar,#completa){display:none}
 .lado #frase{grid-area:2/2;align-self:start;min-height:0;height:24px;padding:1px 6px;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lado #caras{grid-area:2/2;align-self:stretch;margin-top:25px;padding:0 0 1px;gap:4px}
-.lado #marcas button{min-height:21px;padding:0 5px;line-height:19px}
 .lado #caras button{height:100%;min-height:0;font-size:0;gap:0}.lado #caras canvas{height:94%;align-self:end}
 .lado #opciones{grid-area:1/1/3/3;align-self:end;z-index:3;padding:6px;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;background:var(--noche);max-height:60dvh;overflow:auto}
 .lado #opciones button{min-height:44px;font-size:17px;line-height:1.1;background:var(--violeta);color:var(--tinta)}
