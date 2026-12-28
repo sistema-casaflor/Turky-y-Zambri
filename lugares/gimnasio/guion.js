@@ -1,7 +1,7 @@
 // El gimnasio del tercer piso, el que no terminaron porque se venía todo abajo. Empieza acá Marquevichi.
 // Rizo, el cura, sube a cada rato a rezar para que no se caiga.
 {
-const A=Arte,{azar}=Dibujo,falta=j=>!j.marca('gimnasio.paquete'),puente=j=>j.marca('gimnasio.puente');
+const A=Arte,{azar}=Dibujo,falta=j=>!j.marca('gimnasio.paquete'),suave=j=>Juego._().E.marcas['gimnasio.lampara']==='suave'&&j.marca('gimnasio.luz'),puente=j=>j.marca('gimnasio.puente');
 Juego.objeto('tablon',{nombre:'tablón',icono:p=>{A.pieza(p,[[1.6,16.6],[18.6,3],[22.4,7.6],[5.6,21.4]],'#e89848',1.6);p.v([[3.4,16.8],[18.4,4.8]],1.1,'#ffd080');p.v([[8,16],[16,9.6]],.9,'#a85c38');p.e(6,18,.9,.9,A.TINTA);p.e(18.6,7.4,.9,.9,A.TINTA)},mirar:'Un tablón de obra. Es lo más firme de todo el tercer piso.',conNada:'Lo apoyo. No sostiene nada. Se siente como en casa.'});
 Juego.objeto('bolsa',{nombre:'bolsa de cemento vacía',icono:p=>{A.pieza(p,[[4,5],[7,3],[12,4.4],[17,2.6],[20,4.6],[21,20],[12,21.6],[3,20.6]],'#e0d0c0',1.6);p.f([[16,4,1],[20,4.8,1],[20.6,20,1],[16,20.8,1]],'#b89cac');p.poli([[6,9],[17.4,8.6],[17.6,14.6],[6.2,15]],'#e8304c');p.v([[8,11.8],[15.6,11.6]],1.5,'#fffae0')},mirar:'Vacía. El cemento que tenía adentro nunca apareció. El gimnasio tampoco.',conNada:'Una bolsa vacía tapa muchas cosas. Esta, no.',
   con:{paquete:async j=>{j.marcar('gimnasio.embolsado');j.quitar('bolsa');j.sonar('papel');await j.yo('Cuarenta revistas en una bolsa de cemento. Ahora nadie la va a levantar.')}}});
@@ -34,13 +34,14 @@ Juego.sala('gimnasio',{
     bolsa(204,110);bolsa(228,110);bolsa(214,101);bolsa(238,101);if(j.marca('gimnasio.salvo'))bolsa(226,92);if(!j.marca('gimnasio.bolsa')){pieza(g,[[184,118.6],[187,111.6],[193,113],[200,110.6],[202.6,118.6]],'#e0d0c0',1.2);g.poli([[189,114],[197,113.4],[197.6,116.6],[189.4,117]],'#e8304c')}
     // cartel de obra
     for(const x of[29,71]){g.v([[x,72],[x+.4,118]],3.4,TINTA);g.v([[x,72],[x+.4,118]],2,'#d87838')}pieza(g,[[20.6,47],[79,44.4],[78,71.4],[22,73]],'#ffd45c',1.6);g.poli([[21.4,47.6],[78.4,45],[78.2,48.4],[21.6,51]],'#e8304c');A.letras(g,'OBRA 1996',25,54,'#4c2468');A.letras(g,'90 DIAS',32,63,'#c01c44');
+    for(const[x,y]of[[222,46],[241,48]]){g.v([[x+(x<230?4:-2),31],[x-1,38],[x,y-5]],1.3,TINTA);pieza(g,[[x-2.4,y-6],[x+2.4,y-6],[x+2,y-1],[x-2,y-1]],'#d8a040',.9);g.e(x,y+3,5,5.4,TINTA);g.e(x,y+3,4,4.4,j.marca('gimnasio.luz')?(suave(j)?'#ffa04c':'#fffbd0'):'#b8b8e0');g.v([[x-1.6,y+1.6],[x-.4,y]],1,'#fff')}
     Aula.noche(g,[])},
   vivo(g,t){const k=t%4200;if(k<900)for(let i=0;i<4;i++)g.p(112+i*2,20+k/900*(96+i*5),'#b8a8a8')},   // siempre cae un poco de revoque
   async alEntrar(j){if(j.quien!=='marquevichi'||!await Juego.expediente(j,'gimnasio',13,'el gimnasio del tercer piso','Marquevichi'))return;
     await j.decir('marquevichi','El gimnasio. Lo pagamos todos, y no lo terminaron porque se venía todo abajo. Se sigue viniendo.');
     await j.decir('marquevichi','Las copias están del otro lado del agujero. Cuando las dejé, el agujero no estaba.');
     await j.decir('rizo','Amén.');await j.decir('marquevichi','Es Rizo. Sube a rezar para que no se caiga. Hasta ahora viene funcionando.')},
-  pista:async j=>j.yo(j.marca('gimnasio.salvo')?'Lo mío está entre las bolsas. Por el conducto puedo preguntar quién necesita algo.':!puente(j)?(j.tiene('tablon')?'Tengo un tablón y hay un agujero. Es la primera obra que se termina acá.':'Hay que cruzar el agujero. Ese tablón contra la columna tiene el largo justo.'):falta(j)?'El puente está. Pero cruzar sin ver dónde piso es donar el cuerpo a la obra. Necesito luz.':!j.marca('gimnasio.embolsado')?(j.tiene('bolsa')?'Una bolsa vacía y un paquete. Se usa una cosa con la otra.':'¿Qué hay acá que nadie haya movido desde 1996? Las bolsas de cemento. Y una está vacía.'):'Ya parece una bolsa de cemento. Va con las otras.'),
+  pista:async j=>j.yo(j.marca('gimnasio.salvo')?'Lo mío está entre las bolsas. Por el conducto puedo preguntar quién necesita algo.':!puente(j)?(j.tiene('tablon')?'Tengo un tablón y hay un agujero. Es la primera obra que se termina acá.':'Hay que cruzar el agujero. Ese tablón contra la columna tiene el largo justo.'):falta(j)?(j.marca('gimnasio.lampara')?'El puente está. Pero cruzar sin ver dónde piso es donar el cuerpo a la obra. Necesito luz.':'Para cruzar hace falta luz, y las lamparitas de obra están sueltas. Si se conectan una atrás de la otra, en serie, alumbran poco y Rizo no se entera.'):!j.marca('gimnasio.embolsado')?(j.tiene('bolsa')?'Una bolsa vacía y un paquete. Se usa una cosa con la otra.':'¿Qué hay acá que nadie haya movido desde 1996? Las bolsas de cemento. Y una está vacía.'):'Ya parece una bolsa de cemento. Va con las otras.'),
   cosas:{
     rizo:{nombre:'Rizo, del otro lado',zona:[288,53,18,22],pie:[262,136],mirar:'Rizo, el cura. Tiene las manos juntas y mira para arriba. Donde tendría que estar el techo.',
       hablar:async j=>{if(j.cuenta('gimnasio.rizo')%2){await j.yo('(con voz de viga) Crrrrac.');await j.decir('rizo','¡Amén!');return j.yo('Ese fue con signos de admiración.')}
@@ -56,14 +57,19 @@ Juego.sala('gimnasio',{
     bolsas:{nombre:'bolsas de cemento',zona:[204,100,56,20],pie:[222,134],mirar:'Bolsas de cemento cerradas. Con la humedad se hicieron piedra. Nadie las mueve desde el 96, porque no se puede.',agarrar:'Pesan cincuenta kilos y ya son parte del edificio. La parte buena.',empujar:'Ni un milímetro. Son lo único firme de acá.',
       con:{paquete:async j=>j.marca('gimnasio.embolsado')?Juego.salvar(j,'gimnasio','Una bolsa más arriba de la pila. Mismo color, mismo polvo.','Para encontrarla tendrían que terminar el gimnasio. Estamos tranquilos hasta el 2050.'):j.yo('Así se ve que son revistas. Tendrían que parecer una bolsa más.')}},
     columna:{nombre:'columna',zona:[176,24,14,44],pie:[184,130],mirar:['Una columna que no sostiene nada. Los fierros de arriba esperan un techo desde hace dos años.','Santamaría dice que es una metáfora. Torriani dice que es una columna mal hecha.'],empujar:'No. No, no, no.'},
+    tendido:{nombre:'lamparitas de obra',zona:[212,32,40,26],pie:[232,130],mirar:j=>j.yo({fuerte:'Alumbran a pleno. Se ven desde cualquier lado. Se podrían conectar de otra manera.',suave:'En serie. Alumbran poquito, como el presupuesto.'}[Juego._().E.marcas['gimnasio.lampara']]||'Dos lamparitas sueltas y los cables colgando. La llave de luz no prende nada: falta conectarlas.'),usar:tendido,abrir:tendido,agarrar:tendido,empujar:'Se hamacan. Todo acá se hamaca.'},
     cartel:{nombre:'cartel de obra',zona:[22,46,56,26],pie:[118,132],mirar:'«Obra 1996. Plazo: 90 días». Alguien agregó con lápiz: «cada uno».'},
     techo:{nombre:'techo',zona:[96,2,150,14],pie:[150,132],mirar:'No hay. Cuando llueve, el gimnasio pasa a ser natatorio.',usar:'Si uno se tira al piso, es un planetario.'}
   }});
+async function tendido(j){if(j.marca('gimnasio.luz'))return j.yo('Con la luz prendida no toco los cables. Primero la apago.');
+  const r=await Tecnica.lamparas();if(!r)return j.yo('Lo dejo como estaba: sin terminar. Hace juego con el resto.');
+  j.marcar('gimnasio.lampara',r);await j.yo(r==='suave'?'Quedó en serie. Ahora la llave prende una luz bajita, que no le avisa a nadie.':'Quedó conectada. Prende fuerte: Rizo la va a ver.')}
 async function cruzar(j){
   if(!puente(j))return j.yo('Hay un agujero en el medio. Necesito algo para cruzar.');
   if(!await Ronda.hayLuz(j,'Con la linterna no veo si piso el tablón o la idea del tablón. Para cruzar, necesito luz.'))return;
   await j.caminar(46,137);j.sonar('agarrar');await Juego.sacarPaquete(j,'gimnasio','Lo tengo. El tablón hizo un ruido que prefiero no repetir.');await j.caminar(124,138)}
-Ronda.armar('gimnasio',{puerta:'puerta',oye:'Del otro lado hay alguien rezando bajito por las vigas. Es Rizo. No abro.',
+Juego.revista('gimnasio',1,{x:206,y:86,pie:[208,132],nombre:'una Hechos en el tablero',mirar:'Una Hechos número 1, apoyada en el tablero. La página tres pregunta por el tercer piso. Estoy parado en la respuesta.',hallar:'La número 1. Subió más que el presupuesto.'});
+Ronda.armar('gimnasio',{luzNo:j=>!j.marca('gimnasio.lampara')&&'No prende. Las lamparitas de obra están sueltas, con los cables colgando.',suave,quieto:suave,puerta:'puerta',oye:'Del otro lado hay alguien rezando bajito por las vigas. Es Rizo. No abro.',
   entrada:[266,131,-1],vidrio:[288,53,18,22],abierta:g=>Aula.puerta(g,284,true),luz:[270,78],pieLuz:[260,134],luzNombre:'llave de la lamparita de obra',
   escondite:{nombre:'atrás de la mezcladora',zona:[134,84,34,36],pie:[150,130],mirar:'La mezcladora. Entra uno atrás. Adentro también, pero hay que querer mucho a las revistas.'},
   dibujaConducto:[236,70]});
