@@ -168,9 +168,11 @@ async function llegada(j){
   await j.decir('joan','¿Quién apagó la luz?');
   await j.decir('ferrando','Está en cero.');
   await j.decir('rizo','Amén.');
-  await G(j,'Son seis. Tienen revistas en el taller, el patio, el laboratorio, computación, la preceptoría y el tercer piso.');
-  await j.decir('joan','¿Y usted cómo lo sabe?');
-  await G(j,'Lo negaron con muchísimo detalle.');
+  await G(j,'Juro que están por aquí.');
+  await G(j,'Yo vine a buscar unas evaluaciones y los encontré con unas revistas debajo de la escalera.');
+  await G(j,'No recuerdo quiénes estaban, estoy nervioso.');
+  await G(j,'Torriani y Santamaría estaban seguro. Y Leandro Cieri…');
+  await G(j,'Y creo que Carabota, o esos chicos nuevos que les dicen «los papis». No recuerdo.');
   await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
   await j.decir('joan','Si se ve una luz, se entra. Y al que se encuentre, a dirección.');
   await L(j,'¿Presos? ¡Qué barbaridad! ¿Y hasta cuándo?');
