@@ -59,6 +59,15 @@ Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotan
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
 
+## Cómo se dibuja
+
+El estilo es de dibujito animado de aventura gráfica de los noventa: contorno oscuro, formas torcidas, colores fuertes, sombras planas. Todo se dibuja con código propio, sin copiar gráficos de otros juegos.
+
+- Las medidas son siempre las de la escena, 320 × 160, y se pueden usar decimales: por dentro se pinta al doble (640 × 320).
+- El pincel (`motor/dibujo.js`): `g.f(puntos, color)` curva cerrada (`[x,y,1]` marca una esquina), `g.poli` con rectas, `g.v(puntos, grosor, color)` trazo, `g.e(cx, cy, rx, ry, color)` elipse, `g.r` rectángulo, `g.luz` y `g.grad`.
+- `Aula` (`lugares/comun.js`) tiene lo que se repite: `puerta`, `ventana`, `mesa`, `silla`, `conducto`, `cartel`, `paquete`. `Arte` (`lugares/entrada/arte.js`) tiene `pieza` (forma con contorno), `muro`, `damero`, `tablas`, `piedra` y `letras`.
+- Los personajes miden unos 60 puntos y están en `motor/personajes.js`. Todo se tiene que entender a oscuras, con la linterna y en un celular.
+
 ## Probar antes de subir
 
 El juego no tiene armado ni compilación: lo que está en la carpeta es lo que se publica.
@@ -127,4 +136,4 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - La ayuda entre varios, ya hecha: Larralde manda un fusible por el conducto y el taller tiene luz y torno. El torno deja embobado a Tuky. Y si gritan «¡Ferrando!» entre todos, Ferrando sale a buscarlos y el laboratorio queda libre (esto último es una anécdota real).
 - Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
 - Las que sacó Tuky están bajo llave en la sala de profesores, que todavía no existe.
-- Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) Marquitos (Fridel) y Pablo (Marquevichi, con aspecto provisorio).
+- Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) Marquitos (Fridel) y Pablo (Marquevichi, rubio, de ojos celestes y sin anteojos; el buzo verde es inventado).

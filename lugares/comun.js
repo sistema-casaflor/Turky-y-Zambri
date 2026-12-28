@@ -3,17 +3,27 @@
 const A=Arte,{Pincel,azar}=Dibujo;
 
 // ---------- dibujos para armar un aula ----------
+const {pieza,caja,TINTA}=A;
 const Aula=window.Aula={
-  // pared, zócalo pintado y piso
-  base(g,{pared=['#a8987c','#c3b18c'],franja=['#8aa6cc','#6f8bb6'],piso=['#70757c','#a2a5a6'],junta='#585e6a'}={}){g.grad(0,0,320,66,pared);g.grad(0,66,320,52,franja);g.r(0,64,320,3,'#e6e2d2');g.r(0,67,320,1,'#51658e');g.r(0,113,320,5,'#3f4868');A.baldosas(g,118,160,piso[0],piso[1],junta);const R=azar(9);for(let i=0;i<60;i++)g.r(R()*320,R()*62,2+R()*6,1,'#00000012')},
-  puerta(g,x,abierta,cartel){g.r(x-4,44,34,74,'#3c4662');g.r(x,48,26,70,abierta?'#0b0d20':'#7f5a3c');if(abierta){g.grad(x+2,50,22,68,['#141c40','#2c3a78']);g.poli([[x,48],[x+6,52],[x+6,118],[x,118]],'#8c6644')}else{g.r(x,48,1,70,'#ad8056');g.r(x+4,53,18,22,'#26334e');g.r(x+4,80,18,30,'#6b4930');g.r(x+21,84,3,2,'#e6c45c')}if(cartel){const w=cartel.length*6+5;g.r(x+13-w/2,34,w,9,'#e8e6da');A.letras(g,cartel,Math.round(x+16-w/2),36,'#28304e')}},
-  ventana(g,x,y,w=34,h=40){g.r(x-3,y-3,w+6,h+6,'#e9e7da');g.grad(x,y,w,h,['#141c48','#2c3a78','#40508c']);g.r(x+w/2,y,1,h,'#e9e7da');g.r(x,y+h/2,w,1,'#e9e7da');g.r(x-5,y+h+3,w+10,3,'#b5b3a8')},
-  mesa(g,x,y,w,h=18,c='#8c6644'){g.r(x,y,w,4,c);g.r(x,y,w,1,'#d8a870');g.r(x,y+4,w,1,'#3a2620');g.r(x+3,y+5,3,h,'#4b5060');g.r(x+w-6,y+5,3,h,'#4b5060')},
-  conducto(g,x,y){g.r(x,y,26,16,'#7f88a4');g.r(x+1,y+1,24,14,'#1a2040');for(let i=0;i<4;i++)g.r(x+2,y+3+i*3,22,1,'#9aa4c0');for(const[a,b]of[[1,1],[24,1],[1,14],[24,14]])g.p(x+a,y+b,'#e8e8ee')},
+  // abierta: true, o 'der' si la hoja abre para la derecha
+  puerta(g,x,abierta,cartel){pieza(g,[[x-5,45],[x+31,43.2],[x+29.6,119],[x-3,119]],'#5c4490',1.6);g.v([[x-3.4,46],[x+29.6,44.4]],.9,'#9c80d0');
+    if(abierta){g.poli([[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#24206c');g.poli([[x+6,60],[x+26,58],[x+25.4,118.4],[x+6,118.4]],'#3c3c9c');g.poli([[x+6,106],[x+25.8,105],[x+25.4,118.4],[x+6,118.4]],'#6c5cb8');const d=abierta==='der',E=v=>d?x*2+26-v:v;pieza(g,[[E(x-.6),48.6],[E(x+7),54],[E(x+7),122],[E(x+.4),118.4]],'#a84838',1.2);g.e(E(x+5.4),88,1.2,1.4,'#ffd45c');return}
+    pieza(g,[[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#d87838',1.2);g.poli([[x+22.6,47.6],[x+26.4,47.4],[x+25.4,118.4],[x+22,118.4]],'#a84838');
+    const v=[[x+3.6,53.6,1],[x+22,52.6,1],[x+21.6,75,1],[x+4,75.6,1]];pieza(g,v,'#2c4c8c',1.2);g.en(v,()=>{g.poli([[x+13,51],[x+18,51],[x+9,77],[x+4,77]],'#4c7cbc')});
+    g.poli([[x+4.6,82],[x+20.6,81.4],[x+20,112],[x+5.4,112]],'#a84838');g.poli([[x+6,83.6],[x+20.6,83],[x+20,112],[x+6.8,112]],'#c4643c');g.e(x+23,86.4,1.9,1.9,TINTA);g.e(x+23,86,1.4,1.4,'#ffd45c');
+    if(cartel)Aula.cartel(g,x+13,37,cartel)},
+  // cartel centrado en x, apenas torcido
+  cartel(g,x,y,t,c='#fffae0',tinta='#4c3880'){const w=t.length*5.6+7;pieza(g,[[x-w/2,y-3.6],[x+w/2,y-5],[x+w/2,y+5],[x-w/2+.4,y+6]],c,1.2);g.x.save();g.x.translate(x-w/2+4,y-2.4);g.x.rotate(-1/w);A.letras(g,t,0,0,tinta);g.x.restore()},
+  ventana(g,x,y,w=34,h=40,rejas){const q=[[x-.8,y+.6,1],[x+w+.6,y-.8,1],[x+w,y+h,1],[x,y+h,1]];g.v([...q,q[0]],7,TINTA);g.v([...q,q[0]],5,'#ffe4b0');g.f(q,'#24307c');g.en(q,()=>{g.f([[x-4,y+h*.62],[x+w*.4,y+h*.5],[x+w+4,y+h*.6],[x+w+4,y+h+4],[x-4,y+h+4]],'#3c50a8');A.luna(g,x+w*.7,y+h*.26,4.4,'#4c60b8');for(const[a,b]of[[.2,.2],[.42,.36],[.15,.45],[.5,.12]])g.e(x+w*a,y+h*b,.6,.6,'#e0e8ff')});
+    g.v([[x+w/2,y],[x+w/2+.4,y+h]],2,'#ffe4b0');g.v([[x,y+h/2],[x+w,y+h/2-.6]],2,'#ffe4b0');if(rejas)for(let i=0;i<=4;i++){const X=x+2+i*(w-4)/4;g.v([[X,y-3],[X+.4,y+h+3]],1.9,TINTA);g.v([[X-.3,y-3],[X+.1,y+h+3]],.8,'#7c68b8')}
+    pieza(g,[[x-5,y+h+2.6],[x+w+5,y+h+2],[x+w+4,y+h+6.4],[x-4,y+h+6.4]],'#ffe4b0',1.2)},
+  mesa(g,x,y,w,h=18,c='#d06c40',s='#7c2c44'){for(const X of[x+4,x+w-7])pieza(g,[[X,y+3],[X+4,y+3],[X+3,y+5+h],[X+.6,y+5+h]],s,1.1);pieza(g,[[x+2,y+3],[x+w-2,y+3],[x+w-3.4,y+8],[x+3.4,y+8]],s,1.1);pieza(g,[[x-1,y-.4],[x+w+1,y-1.2],[x+w+.4,y+3.8],[x-.4,y+4]],c,1.3);g.v([[x+1,y+.7],[x+w-1,y]],.9,'#ffa864')},
+  conducto(g,x,y){pieza(g,[[x-.6,y+.6],[x+26.4,y-.6],[x+26,y+16],[x+.2,y+16]],'#a8a4d4',1.4);g.v([[x+1,y+1.8],[x+25,y+.8]],.8,'#e4e0ff');g.poli([[x+2.4,y+3],[x+23.8,y+2.2],[x+23.6,y+13.8],[x+2.6,y+13.8]],'#180c30');for(let i=0;i<4;i++)g.v([[x+3.4,y+4.8+i*2.6],[x+22.8,y+4.2+i*2.6]],1.1,'#7c74b4');for(const[a,b]of[[1.2,1.8],[24.8,1],[1.4,14.8],[24.8,14.8]])g.e(x+a,y+b,.6,.6,TINTA)},
   // el paquete de revistas, para dibujarlo donde esté escondido
-  paquete(g,x,y){g.r(x,y,16,10,'#ececec');g.r(x,y,16,1,'#fff');g.r(x+1,y+2,14,2,'#4a4a55');g.r(x+1,y+6,14,1,'#9a9aa4');g.r(x,y+9,16,1,'#a8a69a');g.r(x+7,y,2,10,'#a8323a')},
+  paquete(g,x,y){for(let i=2;i>=0;i--)pieza(g,[[x-.4+i*.5,y+6-i*2.4],[x+16-i*.4,y+5.4-i*2.4],[x+16.2-i*.4,y+10-i*2.4],[x-.2+i*.5,y+10-i*2.4]],i?'#e0d4e8':'#fffae0',1);g.poli([[x+.8,y+.4],[x+15,y],[x+15.2,y+4.4],[x+.6,y+4.6]],'#fffae0');g.v([[x+2.6,y+2],[x+11,y+1.7]],1.5,'#403058');g.v([[x+8.4,y],[x+8.4,y+10]],1.7,'#e8304c');g.v([[x+8.4,y],[x+6,y-2.4],[x+8.4,y-.4],[x+11,y-2.2],[x+8.4,y]],.9,'#e8304c')},
+  silla(g,x,y,c,s){pieza(g,[[x,y],[x+22,y-1],[x+24,y+34],[x-2,y+34]],c,1.4,true);g.f([[x+15,y+1],[x+22,y],[x+23.4,y+33],[x+16,y+33]],s);for(const[a,b]of[[6,9],[14,8.6],[10,18]])g.e(x+a,y+b,.9,.9,s)},
   // de noche. Con la luz del lugar prendida (Aula.clara, lo pone Ronda), se ve todo
-  noche(g,luces,fuerza='#8d93c4'){if(Aula.clara){g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,'#efe6cc');g.x.globalCompositeOperation='source-over';g.luz(160,10,190,'#fff0c0',.35,.8,8);g.vineta(.15);return}g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,fuerza);g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,10);g.vineta(.38)},
+  noche(g,luces){if(Aula.clara)return;g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,'#a49ce8');g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,8)},
 };
 
 // ---------- los otros profesores (nombres de ficción) ----------
@@ -77,7 +87,7 @@ Juego.respuestas('marquevichi',{mirar:['Lo miro. Se mantiene en pie. Viniendo de
 // Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
 // Nadie pierde por tardar. Con los seis a salvo termina lo hecho hasta ahora.
 const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio','gimnasio'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
-Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.r(3,6,18,14,'#ececec');p.r(3,6,18,1,'#fff');p.r(5,8,14,3,'#4a4a55');for(let y=13;y<19;y+=2)p.r(6,y,11,1,'#8a8f9c');p.r(3,20,18,2,'#b5b3a8');p.r(11,6,2,16,'#a8323a')},
+Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.x.save();p.x.translate(.8,5);p.x.scale(1.36,1.36);Aula.paquete(p,0,1);p.x.restore()},
   mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
 Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
 Juego.salvar=async(j,lugar,...textos)=>{

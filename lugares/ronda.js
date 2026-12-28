@@ -33,7 +33,7 @@ const Ronda=window.Ronda={CASA,
     s.gente={};for(const q of['ferrando',DOCENTE[id]])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
     s.sinTuky=()=>oculto;
     s.fondo=(g,j)=>{Aula.clara=j.marca(id+'.luz');try{fondo(g,j)}finally{Aula.clara=false}
-      const[x,y]=c.luz;g.r(x,y,7,10,'#e8e6da');g.r(x,y,7,1,'#fff');g.r(x+2,y+(j.marca(id+'.luz')?2:5),3,3,'#a8323a')};
+      const[x,y]=c.luz,si=j.marca(id+'.luz');A.caja(g,x-.5,y-.5,8,11,'#fffae0',{s:'#d0c0d8',i:.4,b:1.2});g.v([[x+3.4,y+3],[x+3.4,y+7]],3,A.TINTA);g.e(x+3.4,y+(si?3:7),1.7,1.7,si?'#ffd45c':'#e8304c')};
     s.vivo=(g,t,j)=>{vivo?.(g,t,j);if(entra&&c.abierta)c.abierta(g)};
     s.encima=(g,t,j)=>{encima?.(g,t,j);oscuridad(g,t,j,id);if(!entra)sombra(g,t,j,id)};
     s.alSalir=j=>{entra=null;calma(j,id)};
@@ -106,19 +106,19 @@ async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')retu
 
 // ---------- dibujo ----------
 const S=new Pincel();
-function oscuridad(g,t,j,id){const E=Juego._().E,dir=E.dir,x=E.x+dir*9,y=E.y-24;
+function oscuridad(g,t,j,id){const E=Juego._().E,dir=E.dir,[mx,my]=Juego.personajes[E.quien].mano||[9,-24],x=E.x+dir*mx,y=E.y+my;
   if(!j.marca(id+'.luz')){
-    const q=entra&&Juego.salas[id].gente?.[entra],color=Juego.salas[id].penumbra||'rgba(6,8,26,.81)';
+    const q=entra&&Juego.salas[id].gente?.[entra],color=Juego.salas[id].penumbra||'rgba(16,8,52,.78)';
     A.noche(g,q?[q.x,q.y-24]:[x,y],q?[160+Math.sin(t/700)*(q.x>160?100:110),96+Math.sin(t/430)*20]:oculto?null:Juego.raton,q?36:32,{calle:false,color});
     for(const b of Juego.salas[id].brillos?.(j)||[])g.luz(...b)}
-  if(oculto){for(const[k,o]of[[-4,0],[4,0]])if(t%2600>180)g.r(E.x+k-1,E.y-14,3,2,'#fff');return}
+  if(oculto){for(const k of[-4,3])if(t%2600>180){g.e(E.x+k,E.y-16,2.6,3,'#fffdf2');g.e(E.x+k+Math.sin(t/600),E.y-15.6,1,1.2,A.TINTA)};return}
   if(entra)return;
-  linterna(g,x,y,dir);for(const q of j.todos){const o=E.otros[q];if(o?.sala===id){const d=o.dir||1;linterna(g,o.x+d*9,o.y-24,d)}}}
-function linterna(g,x,y,d){g.r(d>0?x-3:x-2,y,5,2,'#d8d24a');g.r(d>0?x+2:x-3,y-1,2,4,'#fff6c0')}
+  linterna(g,x,y,dir);for(const q of j.todos){const o=E.otros[q];if(o?.sala===id){const d=o.dir||1;const[a,b]=Juego.personajes[q].mano;linterna(g,o.x+d*a,o.y+b,d)}}}
+function linterna(g,x,y,d){g.v([[x-d,y],[x+d*4,y-.4]],3.6,A.TINTA);g.v([[x-d,y],[x+d*4,y-.4]],2.3,'#ffd23c');g.v([[x+d*5,y-2.6],[x+d*5,y+1.8]],3,A.TINTA);g.v([[x+d*5,y-2.4],[x+d*5,y+1.6]],1.7,'#fffbd0');g.e(x+d*.6,y+.6,1.7,1.5,'#f6bd94')}
 // El docente pasa por atrás del vidrio, con su linterna. Cuando se acerca, se queda.
 function sombra(g,t,j,id){const c=CFG[id];if(!c.vidrio)return;const q=j.marca(id+'.ferrando')?'ferrando':vigila(j,id)?DOCENTE[id]:c.quieto?.(j)?DOCENTE[id]:null;if(!q)return;
   const[x,y,w,h]=c.vidrio,p=num(id+'.pasos'),fijo=p>1||(!vigila(j,id)&&!p),f=(t/(p?5200:11000))%1,k=fijo?.5:f<.5?f*2:2-f*2,X=Math.round(x+w/2+(k-.5)*(w+70)+(fijo?Math.sin(t/300):0)),dir=f<.5?1:-1;
   if(!fijo&&(X<x-26||X>x+w+26))return;
-  const P=Dibujo.figura(q,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,P.w,P.h,'rgba(14,16,40,.72)');P.x.globalCompositeOperation='source-over';
-  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#c9a85a');cx.globalAlpha=1;g.pegar(P,X-Dibujo.PX,y+h-(c.busto||26)-(Dibujo.PY-Juego.personajes[q].alto)+4,dir<0);cx.restore()}
+  const P=Dibujo.figura(q,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,P.w,P.h,'rgba(24,12,64,.66)');P.x.globalCompositeOperation='source-over';
+  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#ffc45c');cx.globalAlpha=1;g.pegar(P,X-Dibujo.PX,y+h-(c.busto||26)-(Dibujo.PY-Juego.personajes[q].alto)+4,dir<0);cx.restore()}
 }
