@@ -2,24 +2,26 @@
 {
 const A=Arte;
 const sellar=async j=>{if(j.marca('preceptoria.sellado'))return j.yo('Ya tiene un sello. Con dos parecería falso.');j.marcar('preceptoria.sellado');j.sonar('agarrar');await j.yo('Pum. «LLEGÓ TARDE». Ya no es una revista: es un trámite.')};
-Juego.objeto('sello',{nombre:'sello de llegada tarde',icono:p=>{p.o(12,6,4,4,'#8c4a2a');p.r(10,9,4,6,'#6e3a22');p.r(4,15,16,4,'#3a2620');p.r(4,19,16,2,'#a8323a')},mirar:'El sello que dice «LLEGÓ TARDE». Con esto en la mano, el que decide qué hora es soy yo.',con:{paquete:j=>sellar(j)},conNada:'Lo sello. No cambia nada, pero ahora llegó tarde.'});
+Juego.objeto('sello',{nombre:'sello de llegada tarde',icono:p=>{A.pieza(p,[[3,14.6],[21,14],[21,18],[3,18.4]],'#a84838',1.5);A.pieza(p,[[4,18.4],[20,18],[20,21],[4,21.4]],'#e8304c',1.3);p.v([[12,14],[12,8]],5.6,A.TINTA);p.v([[12,14],[12,8]],3.8,'#d87838');p.e(12,6,5,4.4,A.TINTA);p.e(12,5.8,4,3.4,'#ff9850');p.e(10.6,4.6,1.2,.9,'#ffe0b0')},mirar:'El sello que dice «LLEGÓ TARDE». Con esto en la mano, el que decide qué hora es soy yo.',con:{paquete:j=>sellar(j)},conNada:'Lo sello. No cambia nada, pero ahora llegó tarde.'});
 Juego.sala('preceptoria',{
   inicio:[140,136],piso:[20,126,262,150],ambiente:{musica:'biblioteca',lluvia:0},
-  fondo(g,j){Aula.base(g,{pared:['#a89a90','#c8bca8'],franja:['#8a7a9c','#6f6288']});
+  fondo(g,j){const {pieza,caja,TINTA}=A,m=k=>j.marca('preceptoria.'+k);
+    A.muro(g,{alto:['#f08c78','#ffac8c','#cc6478','#8c4068'],bajo:['#7c60c0','#5c44a0'],zocalo:'#3c2870',lx:190});A.damero(g,'#6c8cc0','#8cacd8','#3c4890');
     Aula.puerta(g,284,false);
     // vidrio de la pecera
-    g.r(14,24,74,58,'#c9d6e0');g.r(17,27,68,52,'#4a6a88');g.r(50,27,2,52,'#c9d6e0');g.poli([[24,27],[36,27],[22,79],[17,79],[17,50]],'#7fa4c0');g.poli([[62,27],[70,27],[56,79],[52,79],[52,64]],'#7fa4c0');
+    const v=[[17,28,1],[85,25.6,1],[84,78,1],[18.6,80,1]];g.v([...v,v[0]],7.4,TINTA);g.v([...v,v[0]],5.4,'#ffe4b0');g.f(v,'#3c78b8');g.en(v,()=>{g.f([[10,58],[50,54],[90,58],[90,86],[10,86]],'#5c98d0');g.poli([[28,20],[41,20],[24,84],[11,84]],'#84c0f0');g.poli([[45,20],[49,20],[32,84],[28,84]],'#84c0f0');g.poli([[70,20],[80,20],[63,84],[53,84]],'#84c0f0')});g.v([[51,27],[51.4,79]],4.4,TINTA);g.v([[51,27],[51.4,79]],2.8,'#ffe4b0');
     // reloj trabado
-    g.o(112,30,11,11,'#3a2620');g.o(112,30,9,9,'#f3efe0');g.l(112,30,112,23,'#1a1420');g.l(112,30,107,33,'#1a1420');g.p(112,30,'#a8323a');
-    // archivo
-    g.r(134,56,34,62,'#7f8a9c');for(let i=0;i<4;i++){g.r(136,59+i*15,30,12,'#a4b0c0');g.r(147,63+i*15,8,2,'#3a4058')}g.r(138,60,8,4,'#f3efe0');
-    // caja de tizas arriba del archivo
-    g.r(140,50,16,6,'#e8d8a0');for(let i=0;i<5;i++)g.r(142+i*3,48,2,3,['#fff','#ffd0d8','#fff','#cfe2f4','#fff'][i]);
-    // escritorio con teléfono, sello y botón del timbre
-    Aula.mesa(g,178,94,76,20,'#6a4a3c');g.r(184,88,14,6,'#23283c');g.r(183,86,16,3,'#3a4058');g.r(226,90,20,4,'#f3efe0');if(!j.marca('preceptoria.sello')){g.r(208,90,8,3,'#a8323a');g.r(210,85,4,5,'#8c4a2a')}
-    g.r(208,46,16,20,'#c4c8d0');g.o(216,54,4,4,'#a8323a');g.p(215,53,'#ffb0a0');A.letras(g,'RIN',208,68,'#3a3048');
-    g.r(236,40,34,30,'#e8e2cc');for(let i=0;i<6;i++)g.r(239,44+i*4,28-(i*7)%9,1,'#6a6a74');g.r(236,40,34,2,'#a8323a');
-    Aula.noche(g,[[196,70,80,'#ffe0a0',.7]])},
+    g.e(112,30.6,12,12.4,TINTA);g.e(112,30,11,11.4,'#d06c40');g.e(112,30,8.4,8.8,'#fffae0');for(let i=0;i<12;i++)g.e(112+Math.sin(i*.5236)*6.8,30-Math.cos(i*.5236)*7.2,i%3?.4:.8,i%3?.4:.8,TINTA);g.v([[112,30],[111,25.4]],1.7,TINTA);g.v([[112,30],[106,33.6]],1.2,TINTA);g.v([[111,34],[113.6,24.6]],.7,'#e8304c');g.e(112,30,1.1,1.1,'#e8304c');
+    // archivo, con la caja de tizas arriba
+    caja(g,134,56,34,62,'#8ca4d0',{s:'#6478b0',l:'#d0e0ff',i:2});for(let i=0;i<4;i++){caja(g,136.4,59.4+i*14.6,28,11.6,'#acc4e8',{s:'#7c90c4',i:.6,b:1.1});pieza(g,[[146,62.6+i*14.6],[154,62.4+i*14.6],[153.6,64.6+i*14.6],[146.4,64.8+i*14.6]],'#4c3880',.8);}pieza(g,[[138,60.8],[144,60.4],[144,64.6],[138,65]],'#fffae0',.8);
+    for(let i=0;i<5;i++)g.v([[142.6+i*3,49],[142.4+i*3,52]],1.9,['#fff','#ff9cb4','#fff','#a4e0ff','#ffe070'][i]);caja(g,139.6,50.6,17,6,'#ffd45c',{s:'#d89838',i:.6,b:1.1});
+    // escritorio con teléfono, sello y papeles
+    Aula.mesa(g,178,95,76,19,'#c85c4c','#6c2850');g.f([[183,95,1],[185,90],[196,89.6],[199.6,94.6,1]],TINTA);g.f([[184.4,94.2,1],[186,90.8],[195.4,90.6],[198.4,94,1]],'#e8304c');g.v([[183.6,88.6],[191,86.6],[199,88]],3.6,TINTA);g.v([[183.6,88.6],[191,86.6],[199,88]],2.2,'#ff6070');g.e(191,92.2,1.9,1.5,'#fffae0');
+    A.papel(g,225,90.6,20,3.6,'#fffae0',-.02,0);A.papel(g,227,88,17,3.4,'#ffe8a8',.03,0);if(!m('sello')){pieza(g,[[206.6,91],[217.6,91],[217,94.6],[207,94.6]],'#e8304c',1);g.v([[212,90.6],[212,87]],2.8,TINTA);g.v([[212,90.6],[212,87]],1.7,'#a84838');g.e(212,85.4,2.7,2.4,TINTA);g.e(212,85.2,2,1.8,'#d87838')}
+    // botón del timbre y reglamento
+    caja(g,207,46,17,19,'#ffd45c',{s:'#d89838',i:.8});g.e(215.6,55,5,5,TINTA);g.e(215.6,54.6,4,4,'#e8304c');g.e(214.4,53.2,1.3,1,'#ffb0b0');Aula.cartel(g,215.6,71,'RIN');
+    A.papel(g,236,41,33,29,'#fffae0',-.03,0);g.poli([[236,41],[269,40],[269,44],[236,45]],'#e8304c');for(let i=0;i<7;i++)g.v([[239,48.4+i*3],[264-(i*7)%9,47.6+i*3]],.9,'#7c6ca0');
+    Aula.noche(g,[[196,70,80,'#ffe0a0',.5]])},
   async alEntrar(j){if(!await Juego.expediente(j,'preceptoria',12,'la preceptoría','Cieri'))return;
     await j.decir('cieri','Las copias de acá las dejé adentro de mi propio legajo. Es el último lugar donde buscarían. También es el más gordo del cajón.');
     await j.decir('joan','¿Quién dejó este pasillo tan largo?')},

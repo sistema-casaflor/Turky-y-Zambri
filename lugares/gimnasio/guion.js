@@ -2,36 +2,39 @@
 // Rizo, el cura, sube a cada rato a rezar para que no se caiga.
 {
 const A=Arte,{azar}=Dibujo,falta=j=>!j.marca('gimnasio.paquete'),puente=j=>j.marca('gimnasio.puente');
-Juego.objeto('tablon',{nombre:'tablón',icono:p=>{p.poli([[2,17],[18,4],[22,8],[6,21]],'#a8763e');p.l(2,17,18,4,'#e0b070');p.l(4,19,20,6,'#7a4e2c');p.r(5,17,2,1,'#c9ced8');p.r(17,7,2,1,'#c9ced8')},mirar:'Un tablón de obra. Es lo más firme de todo el tercer piso.',conNada:'Lo apoyo. No sostiene nada. Se siente como en casa.'});
-Juego.objeto('bolsa',{nombre:'bolsa de cemento vacía',icono:p=>{p.r(4,4,16,18,'#b8b0a0');p.r(4,4,16,2,'#8a8272');p.r(6,10,12,5,'#a8323a');p.r(7,12,10,1,'#f3efe0');p.r(4,20,16,2,'#8a8272')},mirar:'Vacía. El cemento que tenía adentro nunca apareció. El gimnasio tampoco.',conNada:'Una bolsa vacía tapa muchas cosas. Esta, no.',
+Juego.objeto('tablon',{nombre:'tablón',icono:p=>{A.pieza(p,[[1.6,16.6],[18.6,3],[22.4,7.6],[5.6,21.4]],'#e89848',1.6);p.v([[3.4,16.8],[18.4,4.8]],1.1,'#ffd080');p.v([[8,16],[16,9.6]],.9,'#a85c38');p.e(6,18,.9,.9,A.TINTA);p.e(18.6,7.4,.9,.9,A.TINTA)},mirar:'Un tablón de obra. Es lo más firme de todo el tercer piso.',conNada:'Lo apoyo. No sostiene nada. Se siente como en casa.'});
+Juego.objeto('bolsa',{nombre:'bolsa de cemento vacía',icono:p=>{A.pieza(p,[[4,5],[7,3],[12,4.4],[17,2.6],[20,4.6],[21,20],[12,21.6],[3,20.6]],'#e0d0c0',1.6);p.f([[16,4,1],[20,4.8,1],[20.6,20,1],[16,20.8,1]],'#b89cac');p.poli([[6,9],[17.4,8.6],[17.6,14.6],[6.2,15]],'#e8304c');p.v([[8,11.8],[15.6,11.6]],1.5,'#fffae0')},mirar:'Vacía. El cemento que tenía adentro nunca apareció. El gimnasio tampoco.',conNada:'Una bolsa vacía tapa muchas cosas. Esta, no.',
   con:{paquete:async j=>{j.marcar('gimnasio.embolsado');j.quitar('bolsa');j.sonar('papel');await j.yo('Cuarenta revistas en una bolsa de cemento. Ahora nadie la va a levantar.')}}});
 Juego.sala('gimnasio',{
-  inicio:[176,138],piso:[116,126,262,150],ambiente:{musica:'calle',lluvia:0},penumbra:'rgba(8,12,40,.76)',
+  inicio:[176,138],piso:[116,126,262,150],ambiente:{musica:'calle',lluvia:0},penumbra:'rgba(16,8,52,.72)',
   brillos:()=>[[70,24,46,'#8fa4ff',.4,1,6]],
-  fondo(g,j){const R=azar(47);
+  fondo(g,j){const {pieza,caja,TINTA}=A,R=azar(47);
     // el techo no está: se ve el cielo entre las vigas
-    g.grad(0,0,320,74,['#0a0f2c','#1c2654','#3a4480']);g.r(0,74,262,44,'#3a4480');for(let i=0;i<14;i++)g.r(i*19,84+(i*7)%13,17,40,'#1b2148');for(let i=0;i<50;i++)g.p(R()*262,R()*50,R()<.3?'#fff':'#8d9ad0');g.o(70,22,8,8,'#f3ecc8');g.o(67,20,2,2,'#d9cfa6');
-    for(const x of[14,96,178]){g.r(x,10,9,108,'#8a8488');g.r(x,10,2,108,'#b0a8aa');for(let i=0;i<4;i++)g.l(x+1+i*2,10,x+i*2+(i%2?3:-2),2,'#7a4e3a')}
-    g.r(0,14,262,5,'#8a7a80');g.r(0,14,262,1,'#b8a8a8');g.poli([[187,19],[262,19],[262,24],[214,30]],'#75686e');g.l(104,18,150,44,'#5a5058');
+    g.r(0,0,320,122,'#2c2474');g.f([[0,26,1],[120,36],[262,24,1],[262,122,1],[0,122,1]],'#44349c');g.f([[0,58,1],[140,50],[262,62,1],[262,122,1],[0,122,1]],'#8048ac');for(let i=0;i<44;i++)g.e(R()*262,R()*52,.6,.6,R()<.4?'#fff6c8':'#a898f0');A.luna(g,70,22,8.6,'#5444b0');
+    g.f([[0,86,1],[22,84,1],[23,76,1],[48,78,1],[49,90,1],[78,88,1],[80,70,1],[104,72,1],[105,84,1],[140,82,1],[142,92,1],[262,88,1],[262,122,1],[0,122,1]],'#38207c');for(let i=0;i<16;i++){const x=R()*130,y=90+R()*10;g.poli([[x,y],[x+2.4,y],[x+2.4,y+2.6],[x,y+2.6]],'#ffc45c')}
+    // columnas, con los fierros esperando
+    for(const x of[14,96,178]){for(let i=0;i<4;i++)g.v([[x+1+i*2.4,12],[x+i*2.4+(i%2?.4:-.4),5],[x+i*2.4+(i%2?3:-2.6),1]],1,'#d86c4c');pieza(g,[[x-.6,11],[x+10,10],[x+9.4,119],[x,119]],'#b8a4c8',1.4);g.poli([[x+6,11],[x+9.6,10.8],[x+9,118.4],[x+6,118.4]],'#806c9c');g.v([[x+3,40],[x+5,46],[x+3.4,51]],.8,TINTA)}
+    pieza(g,[[-3,13.6],[128,15.6],[262,13],[262,18],[128,20.8],[-3,18.6]],'#c8b4d4',1.4);g.v([[-2,14.8],[128,16.8],[261,14.2]],.9,'#fff0f0');pieza(g,[[188,20],[262,18.4],[262,25],[215,31.6]],'#8c78a8',1.3);g.v([[104,21],[126,31],[150,45]],2.6,TINTA);g.v([[104,21],[126,31],[150,45]],1.3,'#d86c4c');
     // pared de ladrillos a medio hacer
-    for(let y=0;y<6;y++)for(let x=0;x<23;x++){const X=x*12+(y%2?-6:0),Y=72+y*8;if(y>1+(x*7)%3||(x>11&&y>0))g.r(X,Y,11,7,['#9a5a48','#8a4e40','#a86450'][(x*3+y)%3])}
-    // pared del fondo de la escalera, con la puerta
-    g.grad(262,0,58,118,['#8f8a88','#a8a29e']);g.r(262,0,2,118,'#c4bebb');Aula.puerta(g,284,false);g.l(268,20,276,44,'#5a5654');g.l(276,44,270,60,'#5a5654');
-    A.baldosas(g,118,160,'#6a6668','#807c7c','#504c50');
+    for(let y=5;y>=0;y--)for(let x=0;x<23;x++){const X=x*12+(y%2?-6:0),Y=72+y*8;if(y>1+(x*7)%3||(x>11&&y>0)){const k=((x*5+y*3)%5-2)*.25;pieza(g,[[X+.5,Y+.6+k],[X+11.5,Y+.6-k],[X+11.4,Y+7.6],[X+.6,Y+7.6]],['#e8745c','#d05c58','#f48c64'][(x*3+y)%3],.8)}}
+    // la caja de la escalera, con la puerta
+    pieza(g,[[262,-3],[323,-3],[323,120],[263,120]],'#b89cc8',1.6);g.poli([[263,0],[273,0],[271,118],[264,118]],'#dcc4e0');g.v([[277,16],[272,24],[278,31],[274,40]],1.1,'#5c4080');g.v([[304,8],[309,18],[304,26]],1.1,'#5c4080');Aula.puerta(g,284,false);
+    A.piedra(g,'#8c80a8','#a89cc0','#544880');
+    // paquete del otro lado, sobre un cascote
+    if(falta(j)){pieza(g,[[17,121],[24,119],[38,119.6],[42,128],[15,128]],'#6c5c90',1.2);Aula.paquete(g,21,110)}
     // el hueco del piso y el tablón
-    g.poli([[56,122],[104,120],[112,142],[98,156],[50,152],[44,134]],'#0a0c1c');g.l(44,134,56,122,'#a8a2a0');g.l(56,122,104,120,'#a8a2a0');g.l(104,120,112,142,'#a8a2a0');g.l(112,140,122,134,'#504c50');g.l(98,156,108,159,'#504c50');
-    if(puente(j)){g.r(36,134,84,7,'#a8763e');g.r(36,134,84,1,'#e0b070');g.r(36,140,84,1,'#5a3a20')}else if(!j.marca('gimnasio.tablon')){g.poli([[118,70],[123,70],[116,118],[110,118]],'#a8763e');g.l(118,70,110,118,'#e0b070')}
-    if(falta(j)){g.r(18,120,22,8,'#75686e');Aula.paquete(g,21,111)}
+    const h=[[54,123,1],[70,121],[78,124,1],[104,120.6,1],[107,130],[113,142,1],[104,148],[98,156.6,1],[76,152],[50,152.6,1],[51,143],[43,134,1]];g.f(h.map(([x,y,e])=>[x+(x-78)*.05,y+(y-138)*.1,e]),TINTA);g.f(h,'#180c30');g.en(h,()=>{g.f([[40,118,1],[120,118,1],[114,128],[78,130],[48,131]],'#5c4c80');g.f([[60,150],[80,143],[104,149],[104,162],[60,162]],'#2c1c58')});g.v([[113,142],[121,137],[126,139]],1,'#544880');g.v([[98,156],[108,159]],1,'#544880');
+    if(puente(j)){pieza(g,[[33,133.6],[122,132.4],[121,140.4],[34,141]],'#e89848',1.5);g.v([[36,135],[119,133.8]],1,'#ffd080');g.v([[50,138],[76,137.6]],.8,'#a85c38');g.v([[84,137.4],[108,137]],.8,'#a85c38')}else if(!j.marca('gimnasio.tablon')){pieza(g,[[117.6,69],[123.6,70],[116.4,119],[109.6,118]],'#e89848',1.4);g.v([[118.8,71],[111.4,117]],.9,'#ffd080')}
     // mezcladora
-    g.r(136,108,3,12,'#3a4058');g.r(160,108,3,12,'#3a4058');g.o(150,96,15,13,'#d8902f');g.o(146,92,7,6,'#f0b45a');g.o(161,88,5,8,'#5a3a20');g.r(134,107,32,3,'#4b5060');g.o(140,118,4,4,'#23283c');
+    g.v([[142,108],[136,120]],3.2,TINTA);g.v([[159,108],[164,120]],3.2,TINTA);g.v([[142,108],[136,120]],1.7,'#7c68b8');g.v([[159,108],[164,120]],1.7,'#7c68b8');g.fs([[136,100],[137,88],[148,82],[161,80,1],[168,92,1],[162,106],[148,111]],TINTA,TINTA);g.fs([[137.4,100],[138.4,89],[148.4,83.4],[160.4,81.4,1],[166.4,92,1],[161,105],[148,109.6]],'#ffa83c','#d8682c',-2.6,-2);g.f([[160,81,1],[165,84],[166.8,92,1],[162,89]],'#5c2c50');g.v([[140,93],[151,102],[162,103]],1.3,'#a8482c');g.e(145,90,2.6,1.7,'#ffe0a0',-.6);g.e(137,118,4.6,4.6,TINTA);g.e(137,118,2,2,'#c8c0f0');
     // tablero de básquet que nunca se colgó
-    g.poli([[190,76],[222,72],[224,100],[192,104]],'#e8e8ee');g.poli([[200,82],[213,80],[214,91],[201,93]],'#c0392f');g.poli([[203,85],[211,84],[211,89],[203,90]],'#e8e8ee');
+    pieza(g,[[189,76],[223,71.4],[225,100],[191.6,104.6]],'#fffae0',1.5);g.v([[200,94,1],[199.4,82.6,1],[213,80.6,1],[214,92,1],[200,94,1]],1.7,'#e8304c');g.v([[199,99],[208,101.4],[217,96.6]],2.8,TINTA);g.v([[199,99],[208,101.4],[217,96.6]],1.5,'#ff7c2c');
     // bolsas de cemento
-    const bolsa=(x,y,c='#b8b0a0')=>{g.r(x,y,22,9,c);g.r(x,y,22,1,'#d8d0c0');g.r(x+6,y+3,10,3,'#a8323a');g.r(x,y+8,22,1,'#7a7264')};
-    bolsa(204,110);bolsa(228,110);bolsa(214,101);bolsa(238,101);if(j.marca('gimnasio.salvo'))bolsa(226,92,'#c4bcac');if(!j.marca('gimnasio.bolsa'))g.poli([[186,112],[200,110],[202,118],[184,118]],'#b8b0a0');
+    const bolsa=(x,y)=>{pieza(g,[[x-.6,y+1],[x+4,y-.4],[x+19,y-.4],[x+22.6,y+1],[x+22,y+9],[x+.2,y+9]],'#e0d0c0',1.2,true);g.v([[x+2,y+7.8],[x+20,y+7.8]],1.4,'#a890a0');g.poli([[x+6,y+2],[x+17,y+1.8],[x+16.8,y+5.6],[x+6.2,y+5.8]],'#e8304c')};
+    bolsa(204,110);bolsa(228,110);bolsa(214,101);bolsa(238,101);if(j.marca('gimnasio.salvo'))bolsa(226,92);if(!j.marca('gimnasio.bolsa')){pieza(g,[[184,118.6],[187,111.6],[193,113],[200,110.6],[202.6,118.6]],'#e0d0c0',1.2);g.poli([[189,114],[197,113.4],[197.6,116.6],[189.4,117]],'#e8304c')}
     // cartel de obra
-    g.r(22,46,56,26,'#e8e6da');g.r(22,46,56,2,'#a8323a');A.letras(g,'OBRA 1996',26,51,'#28304e');A.letras(g,'90 DIAS',31,61,'#a8323a');g.r(28,72,2,40,'#6a4630');g.r(70,72,2,40,'#6a4630');
-    Aula.noche(g,[],'#9aa2d2')},
+    for(const x of[29,71]){g.v([[x,72],[x+.4,118]],3.4,TINTA);g.v([[x,72],[x+.4,118]],2,'#d87838')}pieza(g,[[20.6,47],[79,44.4],[78,71.4],[22,73]],'#ffd45c',1.6);g.poli([[21.4,47.6],[78.4,45],[78.2,48.4],[21.6,51]],'#e8304c');A.letras(g,'OBRA 1996',25,54,'#4c2468');A.letras(g,'90 DIAS',32,63,'#c01c44');
+    Aula.noche(g,[])},
   vivo(g,t){const k=t%4200;if(k<900)for(let i=0;i<4;i++)g.p(112+i*2,20+k/900*(96+i*5),'#b8a8a8')},   // siempre cae un poco de revoque
   async alEntrar(j){if(j.quien!=='marquevichi'||!await Juego.expediente(j,'gimnasio',13,'el gimnasio del tercer piso','Marquevichi'))return;
     await j.decir('marquevichi','El gimnasio. Lo pagamos todos, y no lo terminaron porque se venía todo abajo. Se sigue viniendo.');

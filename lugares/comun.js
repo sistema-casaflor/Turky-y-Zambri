@@ -3,39 +3,77 @@
 const A=Arte,{Pincel,azar}=Dibujo;
 
 // ---------- dibujos para armar un aula ----------
+const {pieza,caja,TINTA}=A;
 const Aula=window.Aula={
-  // pared, zócalo pintado y piso
-  base(g,{pared=['#a8987c','#c3b18c'],franja=['#8aa6cc','#6f8bb6'],piso=['#70757c','#a2a5a6'],junta='#585e6a'}={}){g.grad(0,0,320,66,pared);g.grad(0,66,320,52,franja);g.r(0,64,320,3,'#e6e2d2');g.r(0,67,320,1,'#51658e');g.r(0,113,320,5,'#3f4868');A.baldosas(g,118,160,piso[0],piso[1],junta);const R=azar(9);for(let i=0;i<60;i++)g.r(R()*320,R()*62,2+R()*6,1,'#00000012')},
-  puerta(g,x,abierta,cartel){g.r(x-4,44,34,74,'#3c4662');g.r(x,48,26,70,abierta?'#0b0d20':'#7f5a3c');if(abierta){g.grad(x+2,50,22,68,['#141c40','#2c3a78']);g.poli([[x,48],[x+6,52],[x+6,118],[x,118]],'#8c6644')}else{g.r(x,48,1,70,'#ad8056');g.r(x+4,53,18,22,'#26334e');g.r(x+4,80,18,30,'#6b4930');g.r(x+21,84,3,2,'#e6c45c')}if(cartel){const w=cartel.length*6+5;g.r(x+13-w/2,34,w,9,'#e8e6da');A.letras(g,cartel,Math.round(x+16-w/2),36,'#28304e')}},
-  ventana(g,x,y,w=34,h=40){g.r(x-3,y-3,w+6,h+6,'#e9e7da');g.grad(x,y,w,h,['#141c48','#2c3a78','#40508c']);g.r(x+w/2,y,1,h,'#e9e7da');g.r(x,y+h/2,w,1,'#e9e7da');g.r(x-5,y+h+3,w+10,3,'#b5b3a8')},
-  mesa(g,x,y,w,h=18,c='#8c6644'){g.r(x,y,w,4,c);g.r(x,y,w,1,'#d8a870');g.r(x,y+4,w,1,'#3a2620');g.r(x+3,y+5,3,h,'#4b5060');g.r(x+w-6,y+5,3,h,'#4b5060')},
-  conducto(g,x,y){g.r(x,y,26,16,'#7f88a4');g.r(x+1,y+1,24,14,'#1a2040');for(let i=0;i<4;i++)g.r(x+2,y+3+i*3,22,1,'#9aa4c0');for(const[a,b]of[[1,1],[24,1],[1,14],[24,14]])g.p(x+a,y+b,'#e8e8ee')},
+  // abierta: true, o 'der' si la hoja abre para la derecha
+  puerta(g,x,abierta,cartel){pieza(g,[[x-5,45],[x+31,43.2],[x+29.6,119],[x-3,119]],'#5c4490',1.6);g.v([[x-3.4,46],[x+29.6,44.4]],.9,'#9c80d0');
+    if(abierta){g.poli([[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#24206c');g.poli([[x+6,60],[x+26,58],[x+25.4,118.4],[x+6,118.4]],'#3c3c9c');g.poli([[x+6,106],[x+25.8,105],[x+25.4,118.4],[x+6,118.4]],'#6c5cb8');const d=abierta==='der',E=v=>d?x*2+26-v:v;pieza(g,[[E(x-.6),48.6],[E(x+7),54],[E(x+7),122],[E(x+.4),118.4]],'#a84838',1.2);g.e(E(x+5.4),88,1.2,1.4,'#ffd45c');return}
+    pieza(g,[[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#d87838',1.2);g.poli([[x+22.6,47.6],[x+26.4,47.4],[x+25.4,118.4],[x+22,118.4]],'#a84838');
+    const v=[[x+3.6,53.6,1],[x+22,52.6,1],[x+21.6,75,1],[x+4,75.6,1]];pieza(g,v,'#2c4c8c',1.2);g.en(v,()=>{g.poli([[x+13,51],[x+18,51],[x+9,77],[x+4,77]],'#4c7cbc')});
+    g.poli([[x+4.6,82],[x+20.6,81.4],[x+20,112],[x+5.4,112]],'#a84838');g.poli([[x+6,83.6],[x+20.6,83],[x+20,112],[x+6.8,112]],'#c4643c');g.e(x+23,86.4,1.9,1.9,TINTA);g.e(x+23,86,1.4,1.4,'#ffd45c');
+    if(cartel)Aula.cartel(g,x+13,37,cartel)},
+  // cartel centrado en x, apenas torcido
+  cartel(g,x,y,t,c='#fffae0',tinta='#4c3880'){const w=t.length*5.6+7;pieza(g,[[x-w/2,y-3.6],[x+w/2,y-5],[x+w/2,y+5],[x-w/2+.4,y+6]],c,1.2);g.x.save();g.x.translate(x-w/2+4,y-2.4);g.x.rotate(-1/w);A.letras(g,t,0,0,tinta);g.x.restore()},
+  ventana(g,x,y,w=34,h=40,rejas){const q=[[x-.8,y+.6,1],[x+w+.6,y-.8,1],[x+w,y+h,1],[x,y+h,1]];g.v([...q,q[0]],7,TINTA);g.v([...q,q[0]],5,'#ffe4b0');g.f(q,'#24307c');g.en(q,()=>{g.f([[x-4,y+h*.62],[x+w*.4,y+h*.5],[x+w+4,y+h*.6],[x+w+4,y+h+4],[x-4,y+h+4]],'#3c50a8');A.luna(g,x+w*.7,y+h*.26,4.4,'#4c60b8');for(const[a,b]of[[.2,.2],[.42,.36],[.15,.45],[.5,.12]])g.e(x+w*a,y+h*b,.6,.6,'#e0e8ff')});
+    g.v([[x+w/2,y],[x+w/2+.4,y+h]],2,'#ffe4b0');g.v([[x,y+h/2],[x+w,y+h/2-.6]],2,'#ffe4b0');if(rejas)for(let i=0;i<=4;i++){const X=x+2+i*(w-4)/4;g.v([[X,y-3],[X+.4,y+h+3]],1.9,TINTA);g.v([[X-.3,y-3],[X+.1,y+h+3]],.8,'#7c68b8')}
+    pieza(g,[[x-5,y+h+2.6],[x+w+5,y+h+2],[x+w+4,y+h+6.4],[x-4,y+h+6.4]],'#ffe4b0',1.2)},
+  mesa(g,x,y,w,h=18,c='#d06c40',s='#7c2c44'){for(const X of[x+4,x+w-7])pieza(g,[[X,y+3],[X+4,y+3],[X+3,y+5+h],[X+.6,y+5+h]],s,1.1);pieza(g,[[x+2,y+3],[x+w-2,y+3],[x+w-3.4,y+8],[x+3.4,y+8]],s,1.1);pieza(g,[[x-1,y-.4],[x+w+1,y-1.2],[x+w+.4,y+3.8],[x-.4,y+4]],c,1.3);g.v([[x+1,y+.7],[x+w-1,y]],.9,'#ffa864')},
+  conducto(g,x,y){pieza(g,[[x-.6,y+.6],[x+26.4,y-.6],[x+26,y+16],[x+.2,y+16]],'#a8a4d4',1.4);g.v([[x+1,y+1.8],[x+25,y+.8]],.8,'#e4e0ff');g.poli([[x+2.4,y+3],[x+23.8,y+2.2],[x+23.6,y+13.8],[x+2.6,y+13.8]],'#180c30');for(let i=0;i<4;i++)g.v([[x+3.4,y+4.8+i*2.6],[x+22.8,y+4.2+i*2.6]],1.1,'#7c74b4');for(const[a,b]of[[1.2,1.8],[24.8,1],[1.4,14.8],[24.8,14.8]])g.e(x+a,y+b,.6,.6,TINTA)},
   // el paquete de revistas, para dibujarlo donde esté escondido
-  paquete(g,x,y){g.r(x,y,16,10,'#ececec');g.r(x,y,16,1,'#fff');g.r(x+1,y+2,14,2,'#4a4a55');g.r(x+1,y+6,14,1,'#9a9aa4');g.r(x,y+9,16,1,'#a8a69a');g.r(x+7,y,2,10,'#a8323a')},
+  paquete(g,x,y){for(let i=2;i>=0;i--)pieza(g,[[x-.4+i*.5,y+6-i*2.4],[x+16-i*.4,y+5.4-i*2.4],[x+16.2-i*.4,y+10-i*2.4],[x-.2+i*.5,y+10-i*2.4]],i?'#e0d4e8':'#fffae0',1);g.poli([[x+.8,y+.4],[x+15,y],[x+15.2,y+4.4],[x+.6,y+4.6]],'#fffae0');g.v([[x+2.6,y+2],[x+11,y+1.7]],1.5,'#403058');g.v([[x+8.4,y],[x+8.4,y+10]],1.7,'#e8304c');g.v([[x+8.4,y],[x+6,y-2.4],[x+8.4,y-.4],[x+11,y-2.2],[x+8.4,y]],.9,'#e8304c')},
+  silla(g,x,y,c,s){pieza(g,[[x,y],[x+22,y-1],[x+24,y+34],[x-2,y+34]],c,1.4,true);g.f([[x+15,y+1],[x+22,y],[x+23.4,y+33],[x+16,y+33]],s);for(const[a,b]of[[6,9],[14,8.6],[10,18]])g.e(x+a,y+b,.9,.9,s)},
   // de noche. Con la luz del lugar prendida (Aula.clara, lo pone Ronda), se ve todo
-  noche(g,luces,fuerza='#8d93c4'){if(Aula.clara){g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,'#efe6cc');g.x.globalCompositeOperation='source-over';g.luz(160,10,190,'#fff0c0',.35,.8,8);g.vineta(.15);return}g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,fuerza);g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,10);g.vineta(.38)},
+  noche(g,luces){if(Aula.clara)return;g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,'#a49ce8');g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,8)},
 };
 
 // ---------- los otros profesores (nombres de ficción) ----------
-// alto: en puntos, de los pies a la cabeza. panza: cuánto se ensancha de cada lado.
-const profe=(n,nombre,color,{alto=53,panza=0,pelo,pelado,piel='#e6b48e',saco,sacoS,pant='#3a4058',camisa='#f0ede0',corbata,extra})=>Juego.personaje(n,{nombre,color,alto,dibujar(p,{t,habla}){
-  const d=53-alto,c=47+Math.round(d*.4),b=panza,H=d;                  // d: cuánto baja la cabeza. c: dónde termina el saco
-  p.r(20-(b>>1),c-3,4+(b>>1),62-c,pant);p.r(25,c-3,4+(b>>1),62-c,pant);p.r(19-(b>>1),59,6,3,'#1c1620');p.r(25+(b>>1),59,7,3,'#1c1620');
-  p.poli([[17,24+H],[31,24+H],[32+b,c-8],[31+b,c],[17-b,c],[16-b,c-8]],saco);p.poli([[17,26+H],[19,26+H],[19-b,c],[16-b,c]],sacoS);
-  p.poli([[24,23+H],[29,23+H],[27+(b>>1),36+H]],camisa);if(corbata)p.r(26,25+H,2,10,corbata);
-  p.r(15-b,25+H,4,16,sacoS);p.r(15-b,41+H,3,3,piel);p.r(29+b,25+H,4,16,saco);p.r(30+b,41+H,3,3,piel);if(b){p.r(16-b,24+H,4+b,4,sacoS);p.r(28,24+H,4+b,4,saco)}
-  p.r(23,20+H,4,4,piel);p.r(20,10+H,11,11,piel);if(b)p.r(21,19+H,11,3,piel);p.r(31,14+H,2,3,piel);p.r(20,14+H,2,4,'#00000022');
-  if(!pelado){p.r(19,8+H,12,4,pelo);p.r(19,9+H,3,8,pelo)}else p.r(19,13+H,3,5,pelo);
-  p.r(24,13+H,2,2,'#1f1a24');p.r(28,13+H,2,2,'#1f1a24');p.r(26,18+H,4,habla?2:1,'#6e2a30');extra?.(p,t,H);Dibujo.contorno(p,'#0c0a18')}});
-// Joan, el director: gordo, de traje y corbata, pelo negro corto.
-profe('joan','Joan','#c8d0ff',{alto:54,panza:5,pelo:'#17141c',saco:'#2b3148',sacoS:'#1d2235',pant:'#23283c',corbata:'#8a2a34',extra:(p,t,H)=>{p.r(23,11+H,3,1,'#17141c');p.r(27,11+H,3,1,'#17141c');p.r(26,35+H,3,1,'#c9b98a')}});
+const FILO='#1c1444',{ciclo,piernas,brazo,ojo,guino,boca,cabeza,aclarar}=Cuerpo;
+// Joan, el director: un trompo de traje. Hombros enormes, piernitas y papada.
+Juego.personaje('joan',{nombre:'Joan',color:'#c8d0ff',alto:68,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,110),Y=f===null?(Math.sin(t/800)>.3?-.5:0):-Math.abs(Math.sin(f))*1.2,sw=f===null?0:Math.sin(f)*4,c='#4a5490',s='#2a2a60',pi='#f4b48c',ps='#c87868';
+  brazo(p,[13,-42+Y],[17-sw*.3,-32+Y],[15-sw,-22+Y],{tela:s,piel:ps,g:6});
+  piernas(p,f,{alto:17,sep:5,g:7,c:'#3c4478',s:'#24244e',pie:'#38203c',pieS:'#1e1030',largo:10,paso:5});
+  p.fs([[-10,-46+Y],[0,-49+Y],[11,-46+Y],[17,-36+Y],[18,-25+Y],[13,-15+Y],[0,-13+Y],[-14,-15+Y],[-18,-25+Y],[-16,-37+Y]],c,s,4,-.6);
+  p.f([[0,-49+Y,1],[10,-47+Y,1],[9.4,-36+Y],[7,-27+Y,1]],'#fdf6e0');p.f([[4,-46+Y,1],[7,-46+Y,1],[9.4,-33+Y],[8,-27+Y,1],[5.4,-32+Y]],'#c8284c');p.v([[5,-39+Y],[8,-40+Y]],1.2,'#ffd45c');p.v([[5.6,-35+Y],[8.8,-36+Y]],1.2,'#ffd45c');
+  p.v([[-1,-48+Y],[2,-37+Y],[7,-27+Y]],2.6,aclarar(c,.18));p.v([[11,-46+Y],[11,-36+Y],[8.4,-27+Y]],2,s);p.e(8.6,-23+Y,1,1,'#ffd45c');p.f([[-9,-39+Y,1],[-4.6,-40+Y,1],[-4.6,-37+Y,1],[-9,-36+Y,1]],'#fdf6e0');
+  cabeza(p,2,-46+Y,{t,habla},()=>{
+    p.e(-6.6,-10,2,2.6,ps);p.fs([[-9,-3],[-7,-9],[-5.6,-16],[0,-19],[6,-16],[7,-10],[10,-4],[7,1],[0,2.6],[-6,1.4]],pi,ps,2.6,-.6);
+    p.v([[-4,-.4],[2,1.2],[7.4,-.6]],.9,ps);
+    p.f([[-7.4,-8,1],[-7.6,-15],[-4,-20.4],[2,-21.4],[7.6,-18],[7.6,-14.6,1],[3,-17],[-2,-16],[-4.6,-12],[-5,-8,1]],'#1e1430');p.v([[-5,-15],[-1,-19],[4,-19]],1,'#5c4c94');
+    const q=guino(t,3)?1:.3;ojo(p,6.4,-11.4,1.9,2.3,null,{parp:q,piel:pi,mira:.4});ojo(p,1,-11.4,2.3,2.6,null,{parp:q,piel:pi,mira:.8});
+    p.v([[-1.8,-14.4],[1,-14.8],[3,-13.6]],1.7,'#1e1430');p.v([[5,-13.6],[7,-14.6],[8.6,-14]],1.7,'#1e1430');
+    boca(p,5,-3.4,habla,{w:5.6});p.fs([[3.6,-10],[6,-10.4],[10,-7.6],[9,-5],[4.4,-5.2]],pi,ps,.6,-.9)});
+  brazo(p,[-12,-42+Y],[-18+sw*.3,-32+Y],habla&&Math.floor(t/480)%2?[-6,-32+Y]:[-16+sw,-21+Y],{tela:c,piel:pi,g:6.6,filo:'#1e1c4c',puno:'#fdf6e0'})}});
 // Ferrando, de técnicas digitales: pelado, medio alto, de sport y con zapatillas. Torpe: un cordón siempre desatado.
-profe('ferrando','Ferrando','#a0ffb0',{alto:57,pelado:true,pelo:'#6a5a50',saco:'#2f7fae',sacoS:'#215e86',camisa:'#f0ede0',pant:'#39415e',extra:(p,t,H)=>{
-  p.r(26,25+H,1,18,'#e8e8ee');p.l(18,26+H,16,42,'#e8e8ee');p.l(31,26+H,31,42,'#e8e8ee');p.r(21,47,1,12,'#e8e8ee');p.r(28,47,1,12,'#e8e8ee');
-  p.r(18,59,8,3,'#f4f4f0');p.r(25,59,8,3,'#f4f4f0');p.r(20,59,3,1,'#d8443a');p.r(27,59,3,1,'#d8443a');p.r(33,60+Math.floor(t/400)%2,3,1,'#fff');
-  p.r(22,10+H,4,1,'#fbe0c4');p.r(23,12+H,3,1,'#6a5a50');p.r(27,11+H,3,1,'#6a5a50');p.r(18,29+H,1,4,'#e8a03a')}});
+Juego.personaje('ferrando',{nombre:'Ferrando',color:'#a0ffb0',alto:70,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,90),Y=f===null?(Math.sin(t/560)>.4?-.5:0):-Math.abs(Math.sin(f))*1.8,sw=f===null?0:Math.sin(f)*7,c='#1fae9c',s='#147078',pi='#fcc69c',ps='#d88c74';
+  brazo(p,[6,-43+Y],[10-sw*.4,-34+Y],[9-sw,-24+Y],{tela:s,piel:ps,g:5});
+  piernas(p,f,{alto:27,sep:3.6,g:6.2,c:'#3c68b4',s:'#28407c',pie:'#fffdf2',pieS:'#c0c4e0',largo:12,suela:'#ff5c4c',paso:10});
+  if(f===null){p.v([[-4.6,-26],[-5.8,-6]],1,'#fffdf2');p.v([[6,-3],[11,-1.4],[12+Math.sin(t/300),-.6]],.8,'#ff5c4c')}
+  p.v([[0,-44+Y],[1.4,-51+Y]],5,ps);
+  p.fs([[-6.6,-45+Y],[0,-47+Y],[7,-45+Y],[8.4,-37+Y],[8,-25+Y],[7,-24+Y,1],[-7.4,-23+Y,1],[-8.4,-27+Y],[-8,-38+Y]],c,s,2.4,-.4);
+  p.f([[-.6,-47+Y,1],[5.4,-46.6+Y,1],[3.6,-40+Y,1]],'#fffdf2');p.v([[3.8,-40+Y],[4.4,-25+Y]],.9,'#fffdf2');p.v([[-1.4,-47+Y],[1,-42.6+Y],[3.6,-40+Y]],1.8,s);p.v([[-7,-25+Y],[0,-24+Y],[7,-25+Y]],2.2,s);p.v([[1,-45+Y],[3,-36+Y],[5,-45.4+Y]],.7,'#ffd45c');p.e(3,-35+Y,1.3,1.3,'#ff5c4c');
+  cabeza(p,1.6,-48+Y,{t,habla},()=>{
+    // cabeza de huevo: toda frente
+    p.e(-6,-7.6,2.2,3,ps);p.fs([[-5,-3],[-6.6,-9],[-6.8,-16],[-3,-21.4],[3,-22],[7,-17],[6.6,-9],[6,-3],[2.6,.4],[-1.6,0]],pi,ps,2.2,-.7);p.e(1.4,-18.6,2.6,1.4,'#fff0d8',-.3);
+    p.f([[-7,-5.6,1],[-8.4,-9],[-7.6,-13,1],[-5.4,-11],[-5,-6.4,1]],'#7c5444');
+    const q=guino(t,2)?1:0;ojo(p,6.4,-11,2.4,3.1,null,{parp:q,piel:pi,mira:.3,pup:1});ojo(p,.8,-11,3,3.5,null,{parp:q,piel:pi,mira:.5,pup:1});p.v([[-2,-15.6],[.6,-17],[2.8,-16]],1.3,'#7c5444');p.v([[5,-16],[7,-16.8],[8.8,-15.4]],1.3,'#7c5444');
+    boca(p,4.6,-3.4,habla,{w:5.4});p.fs([[4,-9],[6.4,-9.4],[11,-7],[10,-4.6],[4.6,-5]],'#ffb498',ps,.5,-.9)});
+  brazo(p,[-6,-42.6+Y],[-10+sw*.4,-34+Y],habla&&Math.floor(t/380)%2?[-1,-39+Y]:[-8+sw,-24+Y],{tela:c,piel:pi,g:5,filo:FILO});p.v([[-7.6,-41+Y],[-11+sw*.4,-34+Y]],.9,'#fffdf2')}});
 // Rizo, el cura, que da catequesis: bajito, regordete, colorado, pelo negro.
-profe('rizo','Rizo','#fff3b0',{alto:46,panza:3,piel:'#dc8068',pelo:'#17141c',saco:'#2a2632',sacoS:'#1b1822',pant:'#1f1c28',camisa:'#2a2632',extra:(p,t,H)=>{p.r(24,23+H,5,2,'#f4f2ea');p.r(27,30+H,1,6,'#e8c65a');p.r(25,32+H,5,1,'#e8c65a');p.r(28,16+H,2,1,'#c9604e')}});
+Juego.personaje('rizo',{nombre:'Rizo',color:'#fff3b0',alto:51,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,75),Y=f===null?(Math.sin(t/720)>.3?-.4:0):-Math.abs(Math.sin(f))*1.4,sw=f===null?0:Math.sin(f)*3,c='#4c3c78',s='#2a1e4c',pi='#f48c74',ps='#c05060';
+  brazo(p,[9,-26+Y],[12,-20+Y],[11-sw,-13+Y],{tela:s,piel:ps,g:4.8});
+  piernas(p,f,{alto:10,sep:4,g:5.6,c:'#3c2c60',s:'#24183e',pie:'#38203c',pieS:'#1e1030',largo:9,paso:4});
+  p.fs([[-7,-29+Y],[0,-31+Y],[8,-29+Y],[12,-20+Y],[12,-11+Y],[8,-6+Y],[-8,-6+Y],[-13,-11+Y],[-12,-21+Y]],c,s,3,-.8);
+  p.v([[-3,-30+Y],[2,-28.6+Y],[7,-30+Y]],2.6,'#fffdf2');p.v([[1,-28+Y],[4,-20+Y],[7.4,-28+Y]],.7,'#ffd45c');p.v([[4.4,-20+Y],[4.8,-13+Y]],1.6,'#ffd45c');p.v([[2.6,-17.6+Y],[6.6,-17.8+Y]],1.6,'#ffd45c');
+  cabeza(p,1.6,-29+Y,{t,habla},()=>{
+    p.e(-7.4,-8,2,2.6,ps);p.fs([[-7.6,-3],[-8,-9],[-5,-15],[1,-17],[7,-15],[8.8,-9],[8.4,-3],[4,.6],[-3.6,.6]],pi,ps,2.4,-.6);
+    p.f([[-7.4,-7,1],[-9.4,-12],[-7,-18],[0,-21],[6,-19.4],[9,-15],[8,-12.6,1],[4,-15.4],[-1,-14.4],[-4.6,-11.6],[-5.4,-7,1]],'#1e1430');p.v([[-6,-13.4],[-2.4,-17.6],[3,-18]],1,'#5c4c94');
+    p.e(-1.6,-4.8,2.2,1.6,'#ff5c5c');p.e(8,-4.6,1.4,1.4,'#ff5c5c');
+    const q=guino(t,5)?1:.2;ojo(p,6.6,-9,1.9,2.2,null,{parp:q,piel:pi,mira:.3,pup:.9});ojo(p,1.4,-9,2.2,2.4,null,{parp:q,piel:pi,mira:.6,pup:.9});p.v([[-1,-12.2],[2,-13]],1.4,'#1e1430');p.v([[5.8,-12.8],[8,-12.2]],1.4,'#1e1430');
+    boca(p,4.6,-2.6,habla,{w:4.4});p.e(6.4,-6,2.3,1.9,'#ff7468');p.e(6.8,-6.8,.8,.6,'#ffc0a8')});
+  if(habla||f!==null)brazo(p,[-8,-26+Y],[-13,-20+Y],[-8+sw,-13+Y],{tela:c,piel:pi,g:5,filo:FILO});else brazo(p,[-8,-26+Y],[-12,-17+Y],[2,-14+Y],{tela:c,piel:pi,g:5,filo:FILO})}});
 
 // ---------- cómo contesta cada uno cuando no hay nada especial ----------
 Juego.respuestas('cieri',{mirar:['Lo miro. Consta en actas.','Pertenece al colegio. O sea que lo pagamos nosotros.'],agarrar:['Si lo agarro, mañana hay una cuota para reponerlo.'],usar:['No figura en el reglamento cómo se usa.'],abrir:['Cerrado. Como la contabilidad.'],hablar:['No declara.'],empujar:['Pesa más que un gimnasio. Y el gimnasio no lo hicieron por el peso.'],con:['Probé la combinación. Resultado negativo. Lo anoto.']});
@@ -49,7 +87,7 @@ Juego.respuestas('marquevichi',{mirar:['Lo miro. Se mantiene en pie. Viniendo de
 // Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
 // Nadie pierde por tardar. Con los seis a salvo termina lo hecho hasta ahora.
 const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio','gimnasio'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
-Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.r(3,6,18,14,'#ececec');p.r(3,6,18,1,'#fff');p.r(5,8,14,3,'#4a4a55');for(let y=13;y<19;y+=2)p.r(6,y,11,1,'#8a8f9c');p.r(3,20,18,2,'#b5b3a8');p.r(11,6,2,16,'#a8323a')},
+Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.x.save();p.x.translate(.8,5);p.x.scale(1.36,1.36);Aula.paquete(p,0,1);p.x.restore()},
   mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
 Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
 Juego.salvar=async(j,lugar,...textos)=>{

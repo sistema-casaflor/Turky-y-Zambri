@@ -14,7 +14,7 @@ const CLAVE='tuky-y-zambri';
 const nuevo=()=>({sala:null,x:0,y:0,dir:1,inv:[],marcas:{},quien:'tuky',otros:{},grupo:null});
 let E=nuevo(),verbo=null,item=null,sobre=null,ocupado=false,avanzar=null,habla=null,modo='titulo',fondo=null,claveFondo='',caminando=null,flash=0,cerca=null,corte=0;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv=$('escena'),cx=cv.getContext('2d'),g=new Pincel();
+const cv=$('escena'),cx=cv.getContext('2d'),g=new Pincel();cv.width=g.c.width;cv.height=g.c.height;
 // Reloj del juego: en pausa no corre, así que se congelan animaciones, diálogos y esperas.
 let reloj=0,pausa=false,alarmas=[];
 const tras=(ms,f)=>{const a={fin:reloj+ms,f};alarmas.push(a);return a};
@@ -160,7 +160,7 @@ function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=
 function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?270:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
 // Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
 const cambiarA=q=>{if(!ocupado&&modo==='juego'&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;correr(()=>j.cambiar(q))}};
-function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=new Pincel(48,64),c=new Pincel(24,20);d.dibujar(p,{t:200});c.x.drawImage(p.c,-12,-(62-d.alto-1));b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
+function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=Dibujo.figura(q,{t:200}),c=new Pincel(28,24);c.pegar(p,14-Dibujo.PX-1,d.alto-Dibujo.PY+1);b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
 $('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};
 addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&E.grupo&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)cambiarA(E.grupo[e.key-1])});
 addEventListener('resize',()=>{medir();if(pausa)ubicarPausa()});
@@ -191,7 +191,7 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
     const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
+    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,j});g.pegar(p,q.x-Dibujo.PX,q.y-Dibujo.PY,(q.dir??1)<0)}
     s.encima?.(g,t,j);if(cerca)cerca(g,t-corte);
     if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien===E.quien)ubicarVoz()}
   cx.drawImage(g.c,0,0);requestAnimationFrame(cuadro)}

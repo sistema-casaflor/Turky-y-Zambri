@@ -7,10 +7,10 @@ const hall=Juego.salas.hall,vereda=Juego.salas.vereda;
 
 // ---------- las revistas ----------
 // Las páginas de verdad están en lugares/revistas/. Acá va solo el dibujito del inventario: el color del título y el número en puntos.
-const TAPAS={1:'#8a8a90',2:'#17171c',3:'#4a4a55'};
+const TAPAS={1:'#8c84b0',2:'#241440',3:'#5c4490'};
 const leerla=n=>j=>Hechos.leer(n);
 for(const n of[1,2,3])Juego.objeto('hechos'+n,{nombre:'Hechos n.º '+n,
-  icono:p=>{p.r(5,2,14,20,'#ececec');p.r(5,2,14,1,'#ffffff');p.r(6,4,12,4,TAPAS[n]);p.r(8,5,8,1,'#ececec');for(let i=0;i<n;i++)p.r(13-n*2+i*4,10,2,2,'#a8323a');for(let y=14;y<21;y+=2)p.r(7,y,10-(y*3)%4,1,'#8a8f9c');p.r(5,22,14,1,'#0b0817')},
+  icono:p=>{A.pieza(p,[[5,2.6],[19.4,1.6],[19.6,21],[5.4,22]],'#fffae0',1.6);p.poli([[6,4],[18.4,3.2],[18.4,8],[6.2,8.6]],TAPAS[n]);p.v([[8.4,6.2],[16.2,5.7]],1.5,'#fffae0');for(let i=0;i<n;i++)p.e(12.4-(n-1)*2+i*4,11.6,1.3,1.3,'#e8304c');for(let y=0;y<3;y++)p.v([[8,14.8+y*2.3],[16.4-(y*3)%4,14.5+y*2.3]],.9,'#7c6ca0')},
   mirar:leerla(n),abrir:leerla(n),usar:leerla(n),
   conNada:'Prefiero no mezclarla con nada. Es evidencia.'});
 
@@ -25,8 +25,10 @@ const pagina=(g,t)=>{const T='#2b2b38',V='#1f6a48';g.r(0,0,320,160,'#0b0d20');g.
   if(n===1){const[x,y]=c(1);g.poli([[x-6,y+1],[x+2,y-4],[x+2,y+6]],V)}
   for(let y=126;y<140;y+=4)g.r(172,y,78+(y*5)%11,1,'#8a8f9c');
   const y=Math.max(0,150-Math.max(0,t-500)*.16)|0,X=-62;             // sube la mano
-  g.poli([[132+X,106+y],[206+X,106+y],[236+X,180+y],[116+X,180+y]],'#9a6238');g.r(130+X,100+y,78,8,'#e9e4d2');g.o(168+X,78+y,40,28,'#0c0a18');g.o(168+X,78+y,38,26,'#e9b48b');
-  [[136,48],[154,40],[173,38],[192,46]].forEach(([x,Y])=>{g.o(x+X,Y+8+y,9,17,'#0c0a18');g.o(x+X,Y+8+y,7,15,'#e9b48b');g.r(x+X-3,Y-4+y,6,5,'#f6d2b4')});g.o(212+X,74+y,15,8,'#0c0a18');g.o(211+X,74+y,13,6,'#e9b48b')};
+  const D=(ps,c,w=5)=>{const q=ps.map(([x,Y,e])=>[x+X,Y+y,e]);g.v([...q,q[0]],w,A.TINTA);g.f(q,c)},pi='#f6bd8c',ps='#d18a6a';
+  D([[130,104,1],[208,104,1],[238,190,1],[108,190,1]],'#b5682f');g.f([[190+X,104+y,1],[208+X,104+y,1],[238+X,190+y,1],[210+X,190+y,1]],'#7d3d33');D([[126,97],[168,93],[212,97],[213,110],[168,107],[125,110]],'#fdf6e0');
+  for(const[a,b,c,d]of[[139,70,133,36],[157,64,154,26],[176,64,177,24],[194,68,200,34]]){g.v([[a+X,b+y],[c+X,d+y]],19,A.TINTA);g.v([[a+X,b+y],[c+X,d+y]],15,pi)}g.v([[202+X,86+y],[219+X,76+y],[227+X,62+y]],19,A.TINTA);D([[130,64],[168,58],[206,66],[210,86],[198,99],[142,99],[128,84]],pi);g.v([[202+X,86+y],[219+X,76+y],[227+X,62+y]],15,pi);
+  for(const[a,b,c,d]of[[139,70,133,36],[157,64,154,26],[176,64,177,24],[194,68,200,34]]){g.v([[a+X,b+y],[c+X,d+y]],15,pi);g.e(c+X,d-2+y,4.6,5,'#ffe4cc')}g.v([[150+X,80+y],[170+X,86+y],[190+X,80+y]],2,ps);g.v([[142+X,92+y],[196+X,92+y]],2,ps)};
 
 // ---------- cómo corren ----------
 // Primero los que están más cerca de la arcada. Salen todos al patio.
@@ -41,8 +43,8 @@ async function correr(j){corre=ahora();for(let i=0;i<9;i++){j.sonar('paso');awai
 
 // ---------- quién se ve en cada escena ----------
 const llegaron=j=>m(j,'planearon')&&!m(j,'escaparon');
-const e=hall.gente.elisa;Object.defineProperties(e,{x:{enumerable:true,get:()=>llegaron(Juego.api)?76:30},y:{enumerable:true,get:()=>llegaron(Juego.api)?129:104}});e.dir=1;e.si=llegaron;
-[['joan',104,133],['rizo',130,128],['ferrando',160,133]].forEach(([n,x,y])=>hall.gente[n]={x,y,dir:1,si:llegaron});
+const e=hall.gente.elisa;Object.defineProperties(e,{x:{enumerable:true,get:()=>llegaron(Juego.api)?74:30},y:{enumerable:true,get:()=>llegaron(Juego.api)?129:104}});e.dir=1;e.si=llegaron;
+[['joan',110,133],['rizo',146,128],['ferrando',182,133]].forEach(([n,x,y])=>hall.gente[n]={x,y,dir:1,si:llegaron});
 hall.sinTuky=j=>m(j,'seFue')&&!llegaron(j);
 vereda.sinTuky=()=>subio;
 vereda.gente.elisa.si=j=>!m(j,'seFue');
@@ -50,9 +52,7 @@ for(const c of['elisa','auto'])vereda.cosas[c].si=j=>!m(j,'seFue');
 const encima=vereda.encima;
 vereda.encima=(g,t,j)=>{if(!m(j,'seFue'))return encima(g,t,j);if(!auto)return;
   const d=arranca===null?0:(ahora()-arranca)/1000,salto=auto==='risa'&&!d?Math.floor(t/110)%2:0;
-  g.x.save();g.x.translate(-Math.round(d*d*95),salto);encima(g,t,j);
-  g.o(260,125,4,4,'#1d141c');g.r(256,124,5,5,'#c98a62');g.r(255,125,5,2,'#0a0810');g.r(256,128,3,1,'#d1263c');
-  if(subio){g.r(274,121,8,3,'#2a1a14');g.r(273,124,7,5,'#e9b48b');g.r(272,127,5,2,'#2a1a14')}g.x.restore()};
+  g.x.save();g.x.translate(-Math.round(d*d*95),salto);A.auto(g,t,null,()=>A.enAuto(g,subio?['elisa','tuky']:['elisa'],t));g.x.restore()};
 
 // ---------- el encuentro ----------
 async function encuentro(j){
