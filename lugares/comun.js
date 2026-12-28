@@ -86,22 +86,26 @@ Juego.respuestas('marquevichi',{mirar:['Lo miro. Se mantiene en pie. Viniendo de
 // ---------- los seis escondites ----------
 // Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
 // Nadie pierde por tardar. Con los seis a salvo termina lo hecho hasta ahora.
-const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio','gimnasio'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
+const LUGARES=['laboratorio','taller','preceptoria','computacion','patio','gimnasio'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
 Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.x.save();p.x.translate(.8,5);p.x.scale(1.36,1.36);Aula.paquete(p,0,1);p.x.restore()},
   mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
+// Donde estaba la biblioteca ahora está computación: las partidas guardadas se pasan solas.
+Juego.migrar=d=>{if(!d)return d;const n=s=>s==='biblioteca'?'computacion':s;d.sala=n(d.sala);for(const o of Object.values(d.otros||{}))o.sala=n(o.sala);
+  if(d.marcas)d.marcas=Object.fromEntries(Object.entries(d.marcas).map(([k,v])=>[k.replace(/^biblioteca\./,'computacion.'),n(v)]));return d};
 Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
 Juego.salvar=async(j,lugar,...textos)=>{
   const van=LUGARES.filter(l=>l===lugar||j.marca(l+'.salvo')).length;
   j.sonar('hallazgo');for(const t of textos)await j.yo(t);
   const n=LUGARES.length;
   if(van<n){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?`Un paquete a salvo. Faltan ${CUENTA[n-1]}.`:n-van===1?`Van ${CUENTA[van]} paquetes a salvo. Falta uno solo.`:`Van ${CUENTA[van]} paquetes a salvo. Faltan ${CUENTA[n-van]}.`)}
-  await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
+  j.historia();await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
   await j.narrar('Faltan las que les sacó Tuky. Están en la sala de profesores, bajo llave.');
   j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
 
 // ---------- después de la fuga: cada uno a su lugar ----------
 Juego.repartir=async j=>{
-  const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'biblioteca',x:170,y:136},fridel:{sala:'patio',x:130,y:138},marquevichi:{sala:'gimnasio',x:176,y:138}};
+  j.historia();
+  const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'computacion',x:170,y:136},fridel:{sala:'patio',x:130,y:138},marquevichi:{sala:'gimnasio',x:176,y:138}};
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
   await j.cambiar('larralde')};

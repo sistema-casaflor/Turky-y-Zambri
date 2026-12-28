@@ -8,8 +8,9 @@
 // Cada lugar se suma al final de su guión con Ronda.armar('patio',{...}).
 {
 const A=Arte,{Pincel}=Dibujo;
-const DOCENTE={laboratorio:'ferrando',taller:'tuky',biblioteca:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo'};
-const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio',marquevichi:'gimnasio'};
+const DOCENTE={laboratorio:'ferrando',taller:'tuky',computacion:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo',primero:'joan',talleres:'tuky',
+  get segundo(){return Juego._().E.marcas['laboratorio.libre']?'elisa':'ferrando'}};
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'computacion',fridel:'patio',marquevichi:'gimnasio'};
 const CFG={},FRASES={
   ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
   tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
@@ -30,7 +31,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
   async ruido(j,quien){const s=donde();if(quien)j.marcar(s+'.'+quien);const d=docente(j,s);if(!d)return;j.marcar(s+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Viene para acá. Hay que esconderse.')},
   // las cosas que comparten todos los lugares, y los avisos
   armar(id,c){CFG[id]=c;const s=Juego.salas[id],fondo=s.fondo,encima=s.encima,vivo=s.vivo,pista=s.pista,[dx,dy,dir]=c.entrada;
-    s.gente={};for(const q of['ferrando',DOCENTE[id]])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
+    s.gente={};for(const q of['ferrando',DOCENTE[id],...(c.docentes||[])])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
     s.sinTuky=()=>oculto;
     s.fondo=(g,j)=>{Aula.clara=j.marca(id+'.luz');try{fondo(g,j)}finally{Aula.clara=false}
       const[x,y]=c.luz,si=j.marca(id+'.luz');A.caja(g,x-.5,y-.5,8,11,'#fffae0',{s:'#d0c0d8',i:.4,b:1.2});g.v([[x+3.4,y+3],[x+3.4,y+7]],3,A.TINTA);g.e(x+3.4,y+(si?3:7),1.7,1.7,si?'#ffd45c':'#e8304c')};
@@ -39,7 +40,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
     s.alSalir=j=>{entra=null;calma(j,id)};
     s.pista=async j=>num(id+'.pasos')?j.yo(j.marca(id+'.luz')?'Se acerca alguien. O apago la luz, o me escondo.':'Viene alguien. Hay que esconderse, ya.'):pista(j);
     s.antes=async(j,cosa,v,it)=>{previo=num(id+'.pasos');if(cosa!==c.puerta||v!=='abrir'||it||c.libre?.(j))return false;
-      await j.yo(c.oye);const[k]=await j.elegir([['no','Mejor no abrir.'],['si','Abrir igual, y que me lleven a dirección.']]);
+      if(id==='laboratorio')j.marcar('laboratorio.tapado');await j.yo(c.oye);const[k]=await j.elegir([['no','Mejor no abrir.'],['si','Abrir igual, y que me lleven a dirección.']]);
       if(k==='si')await atrapar(j);else await j.yo('Me quedo adentro. A oscuras se vive bien.');return true};
     s.despues=async(j,cosa,v)=>{const p=num(id+'.pasos');if(!p||p!==previo||v==='mirar'||cosa==='luz'||cosa==='escondite')return;const d=docente(j,id);if(!d)return calma(j,id);
       if(p>1)return atrapar(j);j.marcar(id+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Está en la puerta. Apago o me escondo.')};
@@ -53,7 +54,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
   },
   esconder,hablarPor,mandar,linternas:(g,t,j,id)=>oscuridad(g,t,j,id),
   // libera a todos los que estén en dirección. El que se maneja sale último.
-  async liberar(j){for(const q of j.todos)if(q!==j.quien&&j.esta(q,'direccion'))j.llevar(q,vuelta(j,q));
+  async liberar(j){j.historia();for(const q of j.todos)if(q!==j.quien&&j.esta(q,'direccion'))j.llevar(q,vuelta(j,q));
     j.sonar('puerta');await j.narrar('Salen agachados, sin hacer ruido. Cada uno vuelve a lo suyo.');const v=vuelta(j,j.quien);await j.irA(v.sala,v.x,v.y)}
 };
 let previo=0;
@@ -66,11 +67,11 @@ async function luz(j){const s=donde(),d=docente(j,s);
   j.sonar('agarrar');j.marcar(s+'.luz');if(!d)return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);if(j.cuenta('ronda.luces')===1)await j.yo('Me ven desde el pasillo. Hago una cosa, y apago o me escondo.')}
 async function esconder(j){const s=donde(),d=docente(j,s);
   if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
-  oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
+  j.historia();oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
   for(const f of FRASES[d].nada)await j.decir(d,f);
   j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;await j.yo('Se fue. No respiré en todo ese tiempo.')}
 async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
-  entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
+  j.historia();entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
   if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
   if(j.tiene('llaveDireccion')){j.quitar('llaveDireccion');j.marcar('direccion.llave',false);await j.narrar('Le sacan la llave y la vuelven a colgar en dirección. Bien alta.')}
   j.marcar('volver.'+j.quien,s);Ronda.trae=d;try{await j.irA('direccion')}finally{Ronda.trae=null}}
@@ -81,13 +82,13 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
   return{larralde:m('laboratorio.salvo')?'Lo mío, fichado.':m('laboratorio.libre')?'Ferrando se fue. Tengo la puerta libre.':'Ferrando no se mueve de mi puerta. A Ferrando siempre lo sacamos de la misma manera: gritando.',
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
-    santamaria:m('biblioteca.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
+    santamaria:m('computacion.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
     fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
     marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
-  const[k]=await j.elegir([['estan','¿Cómo están todos?'],!j.marca('laboratorio.libre')&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
+  const[k]=await j.elegir([['estan','¿Cómo están todos?'],j.marca('laboratorio.tapado')&&!j.marca('laboratorio.libre')&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
   if(k==='nada')return j.yo('Contestó el eco. Dice que está bien.');
-  if(k==='estan'){for(const q of j.todos)if(q!==j.quien)await j.decir(q,comoEsta(j,q));return}
+  if(k==='estan'){for(const q of j.todos)if(q!==j.quien){if(q==='larralde'&&!j.esta(q,'direccion'))j.marcar('laboratorio.tapado');await j.decir(q,comoEsta(j,q))}return}
   if(s==='laboratorio')return j.yo('Si gritamos desde acá, viene para acá. Ya está acá. Que arranque otro, desde otro lado.');
   if(s==='direccion')return j.yo('Desde acá no. Vendría a buscarnos, y ya nos encontró. Que arranque alguien que esté libre.');
   await j.yo('A la cuenta de tres. Uno. Dos…');

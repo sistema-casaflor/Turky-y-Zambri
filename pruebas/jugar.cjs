@@ -9,13 +9,14 @@ const cosa=async(v,id,pick)=>{if(v)await p.click(`[data-v=${v}]`);const r=await 
 const item=(id)=>p.click(`#inv [data-o=${id}]`);
 await foto('t');await p.click('#empezar');await p.waitForTimeout(400);await libre();await foto('j1');
 await cosa('abrir','puerta');await cosa('agarrar','antenaAuto');
-await cosa('hablar','elisa',['chicle','luz','historia','cuatro','cuatro','sombrero','filo','miedo','fe','chau']);for(const _ of [2,3,4,5])await cosa('hablar','elisa',['chau']);await cosa('agarrar','antenaAuto');
+await cosa('hablar','elisa',['historia','calzoncillo','cuatro','filo','miedo','fe','chau']);const ops=await p.evaluate(()=>[...document.querySelectorAll('#opciones button')].map(b=>b.dataset.k));if(ops.includes('chicle')||ops.includes('luz'))process.exitCode=1,console.log('MAL adelanta la solución');
+for(const _ of [2,3,4])await cosa('hablar','elisa',['chau']);await cosa('agarrar','rejilla');await cosa('hablar','elisa',['chicle','chau']);await cosa('agarrar','antenaAuto');
 await p.click('[data-v=abrir]');await item('walkman');await libre();
-await item('pilas');await item('linterna');await libre();
 await item('chicle');await item('antena');await libre();
 await p.click('#pista');await libre();
 await item('cana');await cosa(null,'rejilla');await cosa(null,'luz');await foto('j2');
 await p.click('#ver');await foto('j3');await p.click('#ver');
+await cosa(null,'puerta');await cosa('hablar','elisa',['luz','sombrero','chau']);await item('pilas');await item('linterna');await libre();
 await cosa(null,'puerta');
 let s=await st();console.log(s.E.sala);
 const b=await p.evaluate(()=>{const b=document.getElementById('escena').getBoundingClientRect();return[b.left,b.top,b.width]});
@@ -42,8 +43,8 @@ await escondo();s=await st();ver('escondido no te ven y apagan la luz',s.E.sala=
 await pasarA('cieri');await cosa('agarrar','archivo');await usa('paquete','archivo');await cosa('agarrar','sello');await junta('sello','paquete');await usa('paquete','archivo');ver('a oscuras no se archiva',!await m('preceptoria.salvo'));await luz();await usa('paquete','archivo');await salvo('preceptoria');await luz();ver('apagada, se va',!await m('preceptoria.pasos'));
 // el timbre hace ruido: hay que esconderse. Cambiar de personaje también deja todo en calma
 await cosa('usar','timbre');ver('el ruido lo trae',await m('preceptoria.pasos')===2);await escondo();ver('y se va',!await m('preceptoria.pasos'));
-// biblioteca
-await pasarA('santamaria');await cosa('agarrar','estante2');await usa('paquete','elisa');await cosa('agarrar','estante');ver('a oscuras no se leen los lomos',!(await st()).E.inv.includes('iliada'));await luz();await cosa('agarrar','estante');await luz();await junta('paquete','iliada');await usa('paquete','elisa');await salvo('biblioteca');
+// computación
+await pasarA('santamaria');await cosa('agarrar','armario');await usa('paquete','elisa');await cosa('agarrar','estante');ver('a oscuras no se leen los lomos',!(await st()).E.inv.includes('iliada'));await luz();await cosa('agarrar','estante');await luz();await junta('paquete','iliada');await usa('paquete','elisa');await salvo('computacion');
 // taller sin luz: el fusible está en el laboratorio
 await pasarA('torriani');await cosa('agarrar','banco');await cosa('agarrar','banco');await usa('remaches','pared');await usa('paquete','pared');await foto('g2');await usa('remaches','pared');await luz();ver('sin fusible no hay luz',!await m('taller.luz'));
 await p.keyboard.press('1');await p.waitForTimeout(150);await libre();
@@ -62,13 +63,13 @@ for(const c of['puerta','escritorio','banco','retrato','faltas','ventana'])await
 await pasarA('fridel');await cosa('abrir','porton',['si']);s=await st();ver('se dejó atrapar',s.E.sala==='direccion');await foto('d2');await cosa('hablar','preso');await cosa('agarrar','llave');s=await st();ver('con patita, sí',s.E.inv.includes('llaveDireccion')&&s.E.y>125);await foto('d3');
 await cosa(null,'puerta');s=await st();ver('salen los dos, cada uno a lo suyo',s.E.sala==='patio'&&s.E.otros.cieri.sala==='preceptoria');
 // con la llave en la mano, se rescata a otro por el conducto
-await pasarA('santamaria');await cosa('abrir','puerta',['si']);await pasarA('fridel');await item('llaveDireccion');await cosa(null,'conducto',['santamaria']);await pasarA('santamaria');await usa('llaveDireccion','puerta');s=await st();ver('la llave llega por el conducto',s.E.sala==='biblioteca'&&s.E.inv.includes('llaveDireccion'));
+await pasarA('santamaria');await cosa('abrir','puerta',['si']);await pasarA('fridel');await item('llaveDireccion');await cosa(null,'conducto',['santamaria']);await pasarA('santamaria');await usa('llaveDireccion','puerta');s=await st();ver('la llave llega por el conducto',s.E.sala==='computacion'&&s.E.inv.includes('llaveDireccion'));
 // si cae el que tiene la llave, la vuelven a colgar
-await cosa('usar','fotocopiadora');await cosa('usar','mesa');s=await st();ver('la llave vuelve a su clavo',s.E.sala==='direccion'&&!s.E.inv.includes('llaveDireccion')&&!s.E.marcas['direccion.llave']);
+await cosa('usar','impresora');await cosa('usar','pc');s=await st();ver('la llave vuelve a su clavo',s.E.sala==='direccion'&&!s.E.inv.includes('llaveDireccion')&&!s.E.marcas['direccion.llave']);
 for(const[q,d]of[['cieri','puerta'],['torriani','puerta'],['larralde','puerta'],['marquevichi','puerta'],['fridel','porton']]){await pasarA(q);await cosa('abrir',d,['si'])}await foto('d5');await cosa('agarrar','llave',['torriani']);await foto('d6');await cosa(null,'puerta');s=await st();ver('si caen los seis, también se sale',!Object.values(s.E.otros).some(o=>o.sala==='direccion')&&s.E.sala==='patio');
 // el grito entre todos deja libre el laboratorio, y trae a Ferrando
 await cosa('hablar','conducto',['grito']);s=await st();ver('Ferrando sale a buscarlos',s.E.marcas['laboratorio.libre']&&s.E.marcas['patio.ferrando']);await escondo();ver('y no encuentra a nadie',(await st()).E.sala==='patio'&&!await m('patio.ferrando'));
-await pasarA('larralde');await cosa('abrir','puerta');s=await st();ver('Larralde llega a la biblioteca',s.E.sala==='biblioteca'&&s.modo==='juego');await foto('g4');await cosa('hablar','companero');
+await pasarA('larralde');await cosa('abrir','puerta');s=await st();ver('Larralde llega a computación',s.E.sala==='computacion'&&s.modo==='juego');await foto('g4');await cosa('hablar','companero');
 await usa('paquete','fichero');ver('el fichero pide luz',!await m('laboratorio.salvo'));await luz();
 await usa('paquete','fichero');s=await st();ver('con los seis a salvo, termina',s.modo==='creditos'&&s.E.marcas['laboratorio.salvo']);
 await p.click('#volver');await p.waitForTimeout(150);s=await st();ver('se puede seguir recorriendo',s.modo==='juego'&&!s.ocupado);await pasarA('fridel');s=await st();ver('cada uno sigue en su lugar',s.E.sala==='patio'&&s.E.inv.join()==='llaveDireccion');
