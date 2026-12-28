@@ -16,6 +16,16 @@ const CFG={},FRASES={
   elisa:{luz:'¡Me parece que veo una luz! ¡Lo digo fuerte, por si alguien la quiere apagar!',voy:'¡Voy a entrar! ¡Estoy por entrar! ¡Tengo la mano en el picaporte!',nada:['Entré. Qué lástima, no hay nadie.','Y debajo de esa mesa no miro, porque me duele la cintura.'],preso:['Yo no quería verte. Avisé tres veces.','Ahora te tengo que llevar. A dirección. Caminá despacio, que quizás te me escapás.']},
   rizo:{luz:'¿Amén?',voy:'Amén, amén, amén…',nada:['¿Amén?','Amén.'],preso:['¡Amén!']},
   joan:{luz:'¿Quién está gastando luz?',voy:'Voy a entrar. Con la factura en la mano.',nada:['Nadie. Pero la luz la paga alguien.','Lo cargo en la cuota.'],preso:['Muy bien. A dirección.','Es acá al lado. Es mi oficina. La conocés.']}};
+// Los docentes no conversan con los chicos: están escondidos. Lo que se puede hacer es escucharlos hablar solos.
+// Cada grupo es un rato de escucha: lo que dice el docente y, al final, lo que piensa el que escucha. Va rotando.
+const SOLOS={
+  ferrando:[['Las resistencias tienen polaridad. Lo digo yo. Que lo publiquen.','Ya lo publicamos.'],['Eeeh… no sé. No fui yo. Pregúntenle a otro.','Está practicando para cuando le pregunten.'],['Este anda, este anda, este también… Este no anda. Este tampoco. Ninguno.','Es sobre los leds. Todavía no lo superó.'],['Al que me vuelva a gritar en el pasillo lo voy a buscar. Corriendo. Siempre voy.','Lo sabemos. Contamos con eso.']],
+  tuky:[['Una cosa es una cosa, y otra cosa es otra cosa.','Lleva media hora con eso. Va ganando la primera cosa.'],['Afuera, en la calle, se escucha a los pajaritos gritar.','Eso ya salió en la Hechos 3. No le cambiamos una coma.'],['Si uno recorre el interior del país, se da cuenta de que son todos argentinos.','Anotado. Otra vez.'],['Las experiencias parciales son experiencias que uno vive. Pero son parciales.','Habla solo y se queda con dudas.'],['Los extraterrestres no pudieron llegar. Se les habría echado a perder la comida.','Einstein no pensó en la vianda.']],
+  elisa:[['Santamaría. Qué alumno insoportable. …Y qué bien escrita está la página dos.','Por suerte no la escuchó nadie. Salvo nosotros.'],['Los griegos habrían salido por la puerta y entrado con un caballo.','Tomo nota de la parte del caballo.'],['No vi a nadie. No estoy viendo a nadie. ¡Lo digo en voz alta para que conste!','Cuida mejor que nadie. A quién, no lo dice.'],['Si apareciera algo en griego, dejaría todo y lo leería. Es mi única debilidad.','Eso me puede servir.']],
+  rizo:[['Amén.','No había nadie. Lo dijo igual.'],['Amén… Amén. ¡Amén!','Es el mismo, pero con intención.'],['…','Está pensando. Se nota porque no dice «amén».']],
+  joan:[['Cuota de mantenimiento. ¿Qué mantiene? Se mantiene.','La revista lo preguntó dos números seguidos. Es la primera respuesta oficial.'],['Libretas del 97. Adentro dicen 1996. Tapa nueva, ocho pesos.','Expediente secreto número 3. Confesó.'],['Cincuenta centavos cada uno por las tizas. Para que aprendan.','Aprendimos. A escribirlo.'],['Un gimnasio pesa más que dos aulas. Lo dijo alguien. No me acuerdo si era arquitecto.','No figura ningún arquitecto. Ya nos fijamos.']]};
+async function escuchar(j){const s=donde(),d=DOCENTE[s];if(contagiado(s))return j.yo('No se escucha nada. Lo que hizo el Leprus lo tiene ocupado en otra parte.');
+  const l=SOLOS[d],r=[...l[(j.cuenta(s+'.escucha')-1)%l.length]],piensa=r.pop();for(const t of r)await j.decir(d,t);await j.yo(`(en voz baja) ${piensa}`)}
 const num=k=>+Juego._().E.marcas[k]||0;
 let entra=null,oculto=false;
 const contagiado=s=>Juego._().E.marcas.leprus===s;   // el Leprus de Bato distrae a un docente por vez
@@ -49,7 +59,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
       escondite:{nombre:c.escondite.nombre,zona:c.escondite.zona,pie:c.escondite.pie,salida:true,mirar:c.escondite.mirar,abrir:esconder,usar:esconder,empujar:esconder,agarrar:esconder},
       ...s.cosas,
       conducto:{nombre:'conducto de ventilación',mirar:'Hojalata y humedad. Une todos los lugares del colegio. Es lo único que los une.',usar:hablarPor,abrir:'Ya está abierto. Lo abrió la humedad.',empujar:'No cede. Entra una mano, no una persona.',...s.cosas.conducto,...c.conducto,hablar:hablarPor,conTodo:mandar}};
-    const doc=s.cosas[DOCENTE[id]];if(doc){const si=doc.si;doc.si=j=>(!si||si(j))&&!oculto}
+    const doc=s.cosas[DOCENTE[id]];if(doc){const si=doc.si;doc.si=j=>(!si||si(j))&&!oculto;doc.hablar=escuchar}
     if(c.dibujaConducto){const f=s.fondo;s.fondo=(g,j)=>{const n=Aula.noche;Aula.noche=(...a)=>{Aula.conducto(a[0],...c.dibujaConducto);n(...a)};try{f(g,j)}finally{Aula.noche=n}}}
   },
   esconder,hablarPor,mandar,gritar,linternas:(g,t,j,id)=>oscuridad(g,t,j,id),
@@ -68,7 +78,8 @@ async function luz(j){const s=donde(),d=docente(j,s);
 async function esconder(j){const s=donde(),d=docente(j,s);
   if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
   oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
-  for(const f of FRASES[d].nada)await j.decir(d,f);
+  // visita: lo que hace el docente si encuentra algo que le dejaron a propósito
+  if(!await CFG[s].visita?.(j,d))for(const f of FRASES[d].nada)await j.decir(d,f);
   j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;await j.yo('Se fue. No respiré en todo ese tiempo.')}
 async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
   entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);

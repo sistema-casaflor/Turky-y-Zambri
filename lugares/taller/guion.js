@@ -35,36 +35,39 @@ Juego.sala('taller',{
     if(!j.tiene('remaches'))return j.yo('Hay que cerrar el agujero de la pared. En el banco hay remaches.');
     if(j.tiene('fusible'))return j.yo('Este fusible va en el tablero eléctrico. El hueco del medio.');
     if(!j.marca('taller.fusible'))return j.yo('Para remachar hace falta luz, y acá falta un fusible. En el laboratorio hay. Larry está del otro lado del conducto.');
+    if(j.marca('taller.alreves')&&!j.marca('taller.fases'))return j.yo('El torno gira al revés. En la tapa del tablero dice qué hacer: cortar la llave general y cambiar dos cables entre sí.');
     if(!gira(j))return j.yo('Ya hay corriente. Pero los remaches hacen ruido. Si algo hiciera más ruido que yo… Algo grande, que gire.');
     return j.yo('Tuky está embobado con el torno. Prendo la luz y cierro el agujero, tranquilo.')},
   cosas:{
-    tuky:{nombre:'Tuky, del otro lado',zona:[288,53,18,22],pie:[262,136],mirar:j=>j.yo(gira(j)?'Tiene la oreja pegada al vidrio. Hace como diez minutos que no pestañea.':'Una sombra con saco de corderoy. Camina y se contesta solo. Es Tuky.'),
-      hablar:async j=>{if(gira(j)){await j.decir('tuky','Shhh. Está girando.');return j.yo('No conviene interrumpirlo. Está más feliz que en clase.')}
-        await j.yo('(con voz de máquina) Rrrrrrr.');await j.decir('tuky','Tranquila, máquina. Yo también estoy nervioso.');await j.decir('tuky','Afuera, en la calle, se escucha a los pajaritos gritar.');await j.yo('Eso ya lo publicamos. No le cambiamos una sola coma.')},
-      empujar:'Peso muerto. Lo digo en el sentido técnico.',agarrar:'No tiene de dónde.',usar:'No viene con manual.'},
+    tuky:{nombre:'Tuky, del otro lado',zona:[288,53,18,22],pie:[262,136],mirar:j=>j.yo(gira(j)?'Tiene la oreja pegada al vidrio. Hace como diez minutos que no pestañea.':'Una sombra con saco de corderoy. Camina y se contesta solo. Es Tuky.'),empujar:'Peso muerto. Lo digo en el sentido técnico.',agarrar:'No tiene de dónde.',usar:'No viene con manual.'},
     puerta:{nombre:'puerta del taller',zona:[284,46,32,72],pie:[258,136],salida:true,mirar:'La puerta. Cierra casi siempre.'},
     conducto:{zona:[26,24,26,16],pie:[40,130]},
     tablero:{nombre:'tablero eléctrico',zona:[142,26,30,38],pie:[156,130],mirar:j=>j.yo(j.marca('taller.fusible')?'Los tres fusibles en su lugar. Trescientos ochenta volts. Se siente en los dientes.':'Faltan fusibles: uno. Sin ese, el torno es una mesa carísima.'),
-      usar:j=>j.yo(j.marca('taller.fusible')?'Ya está. No hay que tocar lo que anda.':'Podría hacer un puente con un alambre. Pero después hay que explicarlo.'),agarrar:'La primera lección del taller es no hacer eso.',
-      con:{fusible:async j=>{j.marcar('taller.fusible');j.quitar('fusible');j.sonar('tornillo');await j.yo('Fusible colocado. Hay tensión. En el tablero, y en general.');await j.yo('Ahora andan la luz y el torno.')},remaches:'Remachar un tablero con tensión. Así empiezan las leyendas.'}},
+      usar:tablero,abrir:tablero,agarrar:'La primera lección del taller es no hacer eso.',
+      con:{fusible:async j=>{j.marcar('taller.fusible');j.quitar('fusible');j.sonar('tornillo');await j.yo('Fusible colocado. Hay tensión. En el tablero, y en general.');await j.yo('Ahora anda la luz. El torno, hay que probarlo.')},remaches:'Remachar un tablero con tensión. Así empiezan las leyendas.'}},
     torno:{nombre:'torno',zona:[92,66,92,52],pie:[136,130],mirar:'El torno. Gira para un solo lado. Se lo tendrían que mostrar a Tuky.',usar:prender,abrir:prender,empujar:'Seiscientos kilos. Es lo único del edificio que está bien apoyado.',agarrar:'Es de la cooperadora. Y pesa como la cooperadora.'},
     banco:{nombre:'banco de trabajo',zona:[20,80,50,38],pie:[52,132],mirar:j=>j.yo(j.marca('taller.paquete')?'La morsa, unos remaches y una planilla de uso del torno. Está en blanco. Nadie la llenó nunca.':'Mi paquete está abajo del banco. Lo tapé con un trapo. Alguien se llevó el trapo.'),
       agarrar:async j=>{if(!j.marca('taller.paquete'))return Juego.sacarPaquete(j,'taller','Lo tengo. Cuarenta ejemplares. Pesan como ochenta.');if(j.tiene('remaches')||j.marca('taller.remaches'))return j.yo('La morsa no. La necesito de testigo.');j.marcar('taller.remaches');j.dar('remaches');await j.yo('Me llevo unos remaches. Son evidencia. Y son lindos.')},usar:'Ajusto la morsa. No hacía falta, pero me ordena.'},
     herramientas:{nombre:'tablero de herramientas',zona:[66,20,64,36],pie:[98,130],mirar:'Las siluetas marcan dónde va cada herramienta. Faltan la mitad. Quedaron muy buenas siluetas.'},
-    pupitre:{nombre:'banco escolar',zona:[198,90,28,32],pie:[212,136],mirar:['Un banco como aquel. Lo destrozamos en mil pedazos. A los pocos minutos estaba entero, como nuevo. Los profes todavía no entienden cómo hicimos.','El secreto es de carpintería avanzada: era otro banco.'],empujar:'Este no. Este es el de repuesto.',agarrar:'No me lo puedo llevar. Ya nos llevamos uno, y hubo que explicarlo.',usar:'Me siento. Reviso abajo. Ninguna Hechos. A este no llegamos.'},
+    pupitre:{nombre:'banco escolar',zona:[198,90,28,32],pie:[212,136],mirar:['Un banco como aquel. Lo destrozamos en mil pedazos. A los pocos minutos estaba entero, como nuevo. Los profes todavía no entienden cómo hicimos.','El secreto es de carpintería avanzada: era otro banco.'],empujar:'Este no. Este es el de repuesto.',agarrar:'No me lo puedo llevar. Ya nos llevamos uno, y hubo que explicarlo.',usar:'Me siento. Es de los que hacen ruido. No me muevo.'},
     pared:{nombre:'pared nueva',zona:[234,40,36,44],pie:[230,136],mirar:'Pared moderna y resistente. Dos kilos de cartón, cinco centavos. El agujero es de un solo golpe.',empujar:'No. Es una pared portante. Porta el gimnasio que no hicieron.',usar:'Se ve el pasillo por el agujero. Hay otro agujero enfrente.',con:{
       paquete:async j=>{j.marcar('taller.pared');j.quitar('paquete');j.sonar('papel');await j.yo('Entra justo entre los dos cartones. Pero se ve por el agujero. Hay que cerrarlo.')},
       remaches:async j=>{if(!j.marca('taller.pared'))return j.yo('¿Cerrar el agujero? Todavía no. Un agujero de esta medida sirve para algo.');if(!gira(j))return j.yo('Cada remache suena como un martillazo. Tuky está ahí afuera. Tendría que haber un ruido más grande que este.');if(!await Ronda.hayLuz(j,'Remachar con linterna es remacharse un dedo. Necesito la luz.'))return;j.sonar('tornillo');await Juego.salvar(j,'taller','Listo. Es el primer arreglo que recibe esta pared.','Ni una huella. Salvo que alguien se pregunte quién arregla paredes a la una de la mañana.');j.quitar('remaches')}}}
   }});
+// Las tres fases del torno: si gira al revés, se cambian dos entre sí
+async function tablero(j){if(!j.marca('taller.fusible'))return j.yo('Podría hacer un puente con un alambre. Pero después hay que explicarlo.');if(j.marca('taller.fases'))return j.yo('Ya está. No hay que tocar lo que anda.');
+  if(!await Tecnica.fases())return j.yo('Cierro la tapa. El torno puede esperar. Para atrás, incluso.');j.marcar('taller.fases');await j.yo('Dos cables cambiados, y el torno volvió a ir para adelante. Ahora sí lo puedo prender.')}
 async function prender(j){
   if(gira(j))return j.yo('Que siga girando. Mientras gire, Tuky no entra y nadie escucha nada.');
   if(!j.marca('taller.fusible'))return j.yo('No prende. Falta un fusible en el tablero. Se lo llevó el presupuesto.');
+  if(!j.marca('taller.fases')){if(!j.marca('taller.alreves')){j.marcar('taller.alreves');j.sonar('torno');await j.esperar(900);await j.yo('Gira para atrás. Un retroceso temporal, como los de la Hechos 1.');await j.yo('Lo paro. Así no tornea nada. Alguien conectó mal el tablero.')}else await j.yo('Sigue girando al revés. Es cosa del tablero.');return}
   await j.yo('Velocidad: media. Avance: automático. Planilla: ninguna.');
   j.marcar('taller.torno');j.sonar('torno');await j.esperar(1500);
   await j.decir('tuky','¡Se prendió solo! ¡Aristóteles! ¡Todo lo que se mueve es movido por otro!');
   await j.decir('tuky','No entro. Si entro, se corta la magia.');
   j.marcar('taller.pasos',false);
   await j.yo('Tiene la oreja pegada a la puerta. Ahora puedo hacer ruido y prender la luz.')}
+Juego.revista('taller',1,{x:206,y:104,pie:[212,136],nombre:'una Hechos abajo del banco',mirar:'Abajo del banco hay una Hechos número 1. Tal como decía el rumor.',hallar:'La número 1. En la página dos hay un gráfico con retrocesos temporales.'});
 Ronda.armar('taller',{puerta:'puerta',oye:'Se escucha a alguien discutir solo, y perder. Es Tuky, pegado a la puerta. No abro.',quieto:gira,luzNo:j=>!j.marca('taller.fusible')&&'No prende. Falta un fusible en el tablero.',
   entrada:[266,131,-1],vidrio:[288,53,18,22],abierta:g=>Aula.puerta(g,284,true),luz:[273,78],pieLuz:[262,134],
   escondite:{nombre:'atrás del torno',zona:[112,96,50,22],pie:[136,132],mirar:'Entre las dos patas del torno entra uno. Entra más si no come.'}});

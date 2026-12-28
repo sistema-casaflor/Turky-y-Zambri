@@ -35,9 +35,7 @@ Juego.sala('laboratorio',{
     if(j.tiene('fusible'))return j.yo('Tengo el fusible. El conducto de ventilación llega al taller. Es una función, y esta vez va para adelante.');
     return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
   cosas:{
-    ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[288,53,18,22],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',
-      hablar:async j=>{await j.yo('(con voz de fuente de alimentación) Mmmmmmm.');await j.decir('ferrando','Cincuenta hertz. Todo normal.');await j.decir('ferrando','Y el que me vuelva a gritar en el pasillo, que se prepare. Lo voy a buscar. Siempre voy.')},
-      empujar:'Se cae solo.',agarrar:'No.',usar:'Es de solo lectura.',abrir:'Se abre solo, en los recreos.'},
+    ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[288,53,18,22],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',empujar:'Se cae solo.',agarrar:'No.',usar:'Es de solo lectura.',abrir:'Se abre solo, en los recreos.'},
     puerta:{nombre:'puerta del laboratorio',zona:[282,46,34,72],pie:[262,132],salida:true,mirar:j=>j.yo(libre(j)?'Despejada. Del otro lado está el pasillo de la biblioteca.':'La única salida. Del otro lado se escuchan unas zapatillas.'),
       abrir:async j=>{if(!j.marca('laboratorio.paquete'))return j.yo('No me voy sin el paquete. Sigue en la pecera.');j.sonar('puerta');await j.irA('biblioteca',284,136,-1)}},
     conducto:{zona:[20,26,26,16],pie:[34,130]},
