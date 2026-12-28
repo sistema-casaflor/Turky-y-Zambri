@@ -6,12 +6,12 @@ const A=Arte,{Pincel,azar}=Dibujo;
 const {pieza,caja,TINTA}=A;
 const Aula=window.Aula={
   // abierta: true, o 'der' si la hoja abre para la derecha
-  puerta(g,x,abierta,cartel){pieza(g,[[x-5,45],[x+31,43.2],[x+29.6,119],[x-3,119]],'#5c4490',1.6);g.v([[x-3.4,46],[x+29.6,44.4]],.9,'#9c80d0');
+  // Dos metros al lado de alguien de uno setenta: de 24 a 118 de alto
+  puerta(g,x,abierta,ancho=1.14){A.agrandar(g,x+13,ancho,1.25,()=>{pieza(g,[[x-5,45],[x+31,43.2],[x+29.6,119],[x-3,119]],'#5c4490',1.6);g.v([[x-3.4,46],[x+29.6,44.4]],.9,'#9c80d0');
     if(abierta){g.poli([[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#24206c');g.poli([[x+6,60],[x+26,58],[x+25.4,118.4],[x+6,118.4]],'#3c3c9c');g.poli([[x+6,106],[x+25.8,105],[x+25.4,118.4],[x+6,118.4]],'#6c5cb8');const d=abierta==='der',E=v=>d?x*2+26-v:v;pieza(g,[[E(x-.6),48.6],[E(x+7),54],[E(x+7),122],[E(x+.4),118.4]],'#a84838',1.2);g.e(E(x+5.4),88,1.2,1.4,'#ffd45c');return}
     pieza(g,[[x-.6,48.6],[x+26.4,47.4],[x+25.4,118.4],[x+.8,118.4]],'#d87838',1.2);g.poli([[x+22.6,47.6],[x+26.4,47.4],[x+25.4,118.4],[x+22,118.4]],'#a84838');
     const v=[[x+3.6,53.6,1],[x+22,52.6,1],[x+21.6,75,1],[x+4,75.6,1]];pieza(g,v,'#2c4c8c',1.2);g.en(v,()=>{g.poli([[x+13,51],[x+18,51],[x+9,77],[x+4,77]],'#4c7cbc')});
-    g.poli([[x+4.6,82],[x+20.6,81.4],[x+20,112],[x+5.4,112]],'#a84838');g.poli([[x+6,83.6],[x+20.6,83],[x+20,112],[x+6.8,112]],'#c4643c');g.e(x+23,86.4,1.9,1.9,TINTA);g.e(x+23,86,1.4,1.4,'#ffd45c');
-    if(cartel)Aula.cartel(g,x+13,37,cartel)},
+    g.poli([[x+4.6,82],[x+20.6,81.4],[x+20,112],[x+5.4,112]],'#a84838');g.poli([[x+6,83.6],[x+20.6,83],[x+20,112],[x+6.8,112]],'#c4643c');g.e(x+23,86.4,1.9,1.9,TINTA);g.e(x+23,86,1.4,1.4,'#ffd45c')})},
   // cartel centrado en x, apenas torcido
   cartel(g,x,y,t,c='#fffae0',tinta='#4c3880'){const w=t.length*5.6+7;pieza(g,[[x-w/2,y-3.6],[x+w/2,y-5],[x+w/2,y+5],[x-w/2+.4,y+6]],c,1.2);g.x.save();g.x.translate(x-w/2+4,y-2.4);g.x.rotate(-1/w);A.letras(g,t,0,0,tinta);g.x.restore()},
   ventana(g,x,y,w=34,h=40,rejas){const q=[[x-.8,y+.6,1],[x+w+.6,y-.8,1],[x+w,y+h,1],[x,y+h,1]];g.v([...q,q[0]],7,TINTA);g.v([...q,q[0]],5,'#ffe4b0');g.f(q,'#24307c');g.en(q,()=>{g.f([[x-4,y+h*.62],[x+w*.4,y+h*.5],[x+w+4,y+h*.6],[x+w+4,y+h+4],[x-4,y+h+4]],'#3c50a8');A.luna(g,x+w*.7,y+h*.26,4.4,'#4c60b8');for(const[a,b]of[[.2,.2],[.42,.36],[.15,.45],[.5,.12]])g.e(x+w*a,y+h*b,.6,.6,'#e0e8ff')});

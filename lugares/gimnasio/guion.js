@@ -42,10 +42,10 @@ Juego.sala('gimnasio',{
     await j.decir('rizo','Amén.');await j.decir('marquevichi','Es Rizo. Sube a rezar para que no se caiga. Hasta ahora viene funcionando.')},
   pista:async j=>j.yo(j.marca('gimnasio.salvo')?'Lo mío está entre las bolsas. Por el conducto puedo preguntar quién necesita algo.':!puente(j)?(j.tiene('tablon')?'Tengo un tablón y hay un agujero. Es la primera obra que se termina acá.':'Hay que cruzar el agujero. Ese tablón contra la columna tiene el largo justo.'):falta(j)?'El puente está. Pero cruzar sin ver dónde piso es donar el cuerpo a la obra. Necesito luz.':!j.marca('gimnasio.embolsado')?(j.tiene('bolsa')?'Una bolsa vacía y un paquete. Se usa una cosa con la otra.':'¿Qué hay acá que nadie haya movido desde 1996? Las bolsas de cemento. Y una está vacía.'):'Ya parece una bolsa de cemento. Va con las otras.'),
   cosas:{
-    rizo:{nombre:'Rizo, del otro lado',zona:[288,53,18,22],pie:[262,136],mirar:'Rizo, el cura. Tiene las manos juntas y mira para arriba. Donde tendría que estar el techo.',
+    rizo:{nombre:'Rizo, del otro lado',zona:[287,37,20,28],pie:[262,136],mirar:'Rizo, el cura. Tiene las manos juntas y mira para arriba. Donde tendría que estar el techo.',
       hablar:async j=>{if(j.cuenta('gimnasio.rizo')%2){await j.yo('(con voz de viga) Crrrrac.');await j.decir('rizo','¡Amén!');return j.yo('Ese fue con signos de admiración.')}
         await j.yo('(con voz de albañil) ¿Usted cree que esto aguanta?');await j.decir('rizo','…');await j.decir('rizo','Amén.');return j.yo('Lo pensó demasiado.')},empujar:'Con lo que se mueve este piso, mejor que nadie empuje a nadie.',agarrar:'No.',usar:'Ya está haciendo lo que puede.'},
-    puerta:{nombre:'puerta de la escalera',zona:[284,46,32,72],pie:[260,136],salida:true,mirar:'Da a la escalera. Es la única parte del tercer piso que tiene puerta. No tiene pared del otro costado, pero tiene puerta.'},
+    puerta:{nombre:'puerta de la escalera',zona:[278,26,40,92],pie:[260,136],salida:true,mirar:'Da a la escalera. Es la única parte del tercer piso que tiene puerta. No tiene pared del otro costado, pero tiene puerta.'},
     conducto:{zona:[238,70,20,16],pie:[246,130],mirar:'El caño de ventilación. Llega a todo el colegio. Acá arriba ventila de sobra.'},
     tablon:{si:j=>!j.marca('gimnasio.tablon'),nombre:'tablón',zona:[108,68,18,52],pie:[126,132],mirar:'Un tablón apoyado en una columna. O una columna apoyada en un tablón. Prefiero no averiguarlo.',agarrar:async j=>{j.marcar('gimnasio.tablon');j.dar('tablon');await j.yo('Lo saqué. La columna sigue. Menos mal.')},usar:'Primero lo tengo que agarrar.',empujar:'Acá empujar es una decisión muy seria.'},
     hueco:{nombre:j=>puente(j)?'tablón sobre el agujero':'agujero del piso',zona:[44,121,66,34],pie:[118,138],mirar:j=>j.yo(puente(j)?'Un puente. Es la obra mejor terminada del tercer piso.':'Un agujero. Se ve el aula de abajo. En el aula de abajo hay otro agujero.'),usar:j=>j.yo(puente(j)?'Aguanta. Del otro lado está el paquete.':'¿Saltar? El reglamento no lo prohíbe. La gravedad, sí.'),agarrar:'Un agujero no se agarra. Se hereda.',
@@ -64,7 +64,7 @@ async function cruzar(j){
   if(!await Ronda.hayLuz(j,'Con la linterna no veo si piso el tablón o la idea del tablón. Para cruzar, necesito luz.'))return;
   await j.caminar(46,137);j.sonar('agarrar');await Juego.sacarPaquete(j,'gimnasio','Lo tengo. El tablón hizo un ruido que prefiero no repetir.');await j.caminar(124,138)}
 Ronda.armar('gimnasio',{puerta:'puerta',oye:'Del otro lado hay alguien rezando bajito por las vigas. Es Rizo. No abro.',
-  entrada:[266,131,-1],vidrio:[288,53,18,22],abierta:g=>Aula.puerta(g,284,true),luz:[270,78],pieLuz:[260,134],luzNombre:'llave de la lamparita de obra',
+  entrada:[266,131,-1],vidrio:[287,37,20,28],abierta:g=>Aula.puerta(g,284,true),luz:[265,78],pieLuz:[260,134],luzNombre:'llave de la lamparita de obra',
   escondite:{nombre:'atrás de la mezcladora',zona:[134,84,34,36],pie:[150,130],mirar:'La mezcladora. Entra uno atrás. Adentro también, pero hay que querer mucho a las revistas.'},
   dibujaConducto:[236,70]});
 }
