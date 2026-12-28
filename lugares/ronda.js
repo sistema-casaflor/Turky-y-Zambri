@@ -78,9 +78,9 @@ async function luz(j){const s=donde(),d=docente(j,s);
 async function esconder(j){const s=donde(),d=docente(j,s);
   if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
   oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
-  // visita: lo que hace el docente si encuentra algo que le dejaron a propósito
-  if(!await CFG[s].visita?.(j,d))for(const f of FRASES[d].nada)await j.decir(d,f);
-  j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;await j.yo('Se fue. No respiré en todo ese tiempo.')}
+  // visita: lo que hace el docente si encuentra algo que le dejaron a propósito. Devuelve qué pasa después de que se va
+  const luego=await CFG[s].visita?.(j,d);if(!luego)for(const f of FRASES[d].nada)await j.decir(d,f);
+  j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;if(luego)return luego();await j.yo('Se fue. No respiré en todo ese tiempo.')}
 async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
   entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
   if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
