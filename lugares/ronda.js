@@ -8,8 +8,9 @@
 // Cada lugar se suma al final de su guión con Ronda.armar('patio',{...}).
 {
 const A=Arte,{Pincel}=Dibujo;
-const DOCENTE={laboratorio:'ferrando',taller:'tuky',biblioteca:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo'};
-const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'biblioteca',fridel:'patio',marquevichi:'gimnasio'};
+const DOCENTE={laboratorio:'ferrando',taller:'tuky',computacion:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo',primero:'joan',talleres:'tuky',
+  get segundo(){return Juego._().E.marcas['laboratorio.libre']?'elisa':'ferrando'}};
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'computacion',fridel:'patio',marquevichi:'gimnasio'};
 const CFG={},FRASES={
   ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
   tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
@@ -30,7 +31,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
   async ruido(j,quien){const s=donde();if(quien)j.marcar(s+'.'+quien);const d=docente(j,s);if(!d)return;j.marcar(s+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Viene para acá. Hay que esconderse.')},
   // las cosas que comparten todos los lugares, y los avisos
   armar(id,c){CFG[id]=c;const s=Juego.salas[id],fondo=s.fondo,encima=s.encima,vivo=s.vivo,pista=s.pista,[dx,dy,dir]=c.entrada;
-    s.gente={};for(const q of['ferrando',DOCENTE[id]])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
+    s.gente={};for(const q of['ferrando',DOCENTE[id],...(c.docentes||[])])s.gente[q]={x:dx,y:dy,dir,si:()=>entra===q};
     s.sinTuky=()=>oculto;
     s.fondo=(g,j)=>{Aula.clara=j.marca(id+'.luz');try{fondo(g,j)}finally{Aula.clara=false}
       const[x,y]=c.luz,si=j.marca(id+'.luz');A.caja(g,x-.5,y-.5,8,11,'#fffae0',{s:'#d0c0d8',i:.4,b:1.2});g.v([[x+3.4,y+3],[x+3.4,y+7]],3,A.TINTA);g.e(x+3.4,y+(si?3:7),1.7,1.7,si?'#ffd45c':'#e8304c')};
@@ -81,7 +82,7 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
   return{larralde:m('laboratorio.salvo')?'Lo mío, fichado.':m('laboratorio.libre')?'Ferrando se fue. Tengo la puerta libre.':'Ferrando no se mueve de mi puerta. A Ferrando siempre lo sacamos de la misma manera: gritando.',
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
-    santamaria:m('biblioteca.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
+    santamaria:m('computacion.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
     fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
     marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
