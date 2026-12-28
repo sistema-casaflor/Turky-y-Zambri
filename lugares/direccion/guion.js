@@ -10,6 +10,7 @@ Juego.objeto('llaveDireccion',{nombre:'llave de la dirección',icono:p=>{const L
 Juego.sala('direccion',{
   inicio:[96,136],piso:[20,126,262,150],ambiente:{musica:'biblioteca',lluvia:0},
   brillos:()=>[[58,40,44,'#8fa4ff',.45,1,6]],
+  gente:Object.fromEntries(['joan','ferrando','rizo','elisa','tuky'].map(q=>[q,{x:258,y:134,dir:-1,si:()=>Ronda.trae===q}])),
   fondo(g,j){const {pieza,caja,TINTA}=A;
     A.muro(g,{alto:['#a83c5c','#cc5464','#782858','#48184c'],bajo:['#7c3c50','#5c2848'],zocalo:'#34123c',filo:'#9c5480',moldura:'#e89c58',lx:174});for(let i=0;i<11;i++)if(i!==9&&i!==10)g.v([[8+i*29,72],[8+i*29,108]],1,'#5c2848');A.tablas(g,'#a85848','#b86850','#702c40');
     Aula.ventana(g,40,24,36,36,true);Aula.conducto(g,96,20);
@@ -30,7 +31,10 @@ Juego.sala('direccion',{
   async alEntrar(j){
     // acomoda a los que están, para que no se pisen
     const E=Juego._().E;presos(j).forEach((q,i)=>j.llevar(q,{x:lugar(i+1)[0],y:136,dir:1}));if(E.y<126)E.y=136;if(j.x>84&&j.x<108)E.x=lugar(0)[0];
-    if(!j.marca('direccion.visto')){j.marcar('direccion.visto');await j.narrar('Dirección. La puerta se cierra con llave.');
+    const d=Ronda.trae,cerro=!!d;
+    if(d){await j.esperar(400);await j.decir(d,{joan:'Sentate. Conocés el banco.',ferrando:'Cierro con llave. ¿Dónde está la llave? Ah. La tengo en la mano.',rizo:'Amén.',elisa:'Cierro con llave. Dos vueltas. Perdón.',tuky:'Dos vueltas de llave. Sartre decía que estamos condenados a ser libres. Mañana, a las siete y media.'}[d]);
+      Ronda.trae=null;j.sonar('puerta');await j.esperar(400);j.sonar('tornillo');await j.narrar('Del otro lado, la llave da dos vueltas.')}
+    if(!j.marca('direccion.visto')){j.marcar('direccion.visto');if(!cerro)await j.narrar('Dirección. La puerta está cerrada con llave.');
       await j.yo('Estoy preso. En un colegio. De noche. Redundante.');await j.yo('La llave de repuesto cuelga ahí arriba. La ponen alta a propósito.')}
     if(presos(j).length&&!j.marca('direccion.juntos')){j.marcar('direccion.juntos');await j.decir(presos(j)[0],'¿Vos también?');await j.yo('Vine a buscarte. Ese era el plan. Creo.')}},
   pista:async j=>j.yo(j.tiene('llaveDireccion')?'Tengo la llave. La puerta está ahí.':!colgada(j)?'La llave la tiene uno de los nuestros. Por el conducto pasa.':presos(j).length?'Somos más de uno. Si uno hace patita, el otro llega a la llave.':'La llave está alta y solo no llego. Con otro que me haga patita, sí. Alguien se tendría que dejar atrapar.'),
