@@ -93,7 +93,7 @@ Juego.sala('vereda',{
 async function charla(j){
   const n=+(j.cuenta('entrada.charlas'));
   if(n===1){await L(j,'¿Ya está? Ah, no. Seguís afuera. Bueno, vas muy bien.');await L(j,'¿Eran pruebas escritas u orales?');await G(j,'Impresas. Digo… escritas. Muy escritas.')}
-  else if(n===2){await G(j,'¿Qué hacés con un mapa del tesoro?');await L(j,'Es la guía de calles.');await G(j,'Tiene una calavera.');await L(j,'Es Haedo.')}
+  else if(n===2){await G(j,'¿Qué hacés con un mapa del tesoro?');await L(j,'Es la guía de calles.');await G(j,'Tiene una calavera.');await L(j,'Es Ciudadela.')}
   else if(n===3){await G(j,'¿Por qué tenés una antorcha?');await L(j,'Se quemó la luz del auto.');await G(j,'¡Qué práctica sos!')}
   else if(n===4){await G(j,'¿Quiénes eran esos señores que salieron corriendo?');await L(j,'Contrabandistas de reliquias. Preguntaban la hora.');await G(j,'Qué amables.')}
   else await L(j,'Acá, todo tranquilo. No mires el baúl.');
