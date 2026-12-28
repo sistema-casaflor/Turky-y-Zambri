@@ -32,7 +32,7 @@ A.agrandar(g,174,1.1,1.1,()=>{    Aula.silla(g,159,62,'#e8304c','#a01c4c');pieza
     // acomoda a los que están, para que no se pisen
     const E=Juego._().E;presos(j).forEach((q,i)=>j.llevar(q,{x:lugar(i+1)[0],y:136,dir:1}));if(E.y<126)E.y=136;if(j.x>84&&j.x<108)E.x=lugar(0)[0];
     const d=Ronda.trae,cerro=!!d;
-    if(d){await j.esperar(400);await j.decir(d,{joan:'Sentate. Conocés el banco.',ferrando:'Cierro con llave. ¿Dónde está la llave? Ah. La tengo en la mano.',rizo:'Amén.',elisa:'Cierro con llave. Dos vueltas. Perdón.',tuky:'Dos vueltas de llave. Sartre decía que estamos condenados a ser libres. Mañana, a las siete y media.'}[d]);
+    if(d){await j.esperar(400);await j.decir(d,{joan:'Sentate. Conocés el banco.',ferrando:'Cierro con llave. ¿Dónde está la llave? Ah. La tengo en la mano.',rizo:'Quedate acá, hijo. Y pensá.',elisa:'Cierro con llave. Dos vueltas. Perdón.',tuky:'Dos vueltas de llave. Sartre decía que estamos condenados a ser libres. Mañana, a las siete y media.'}[d]);
       Ronda.trae=null;j.sonar('puerta');await j.esperar(400);j.sonar('tornillo');await j.narrar('Del otro lado, la llave da dos vueltas.')}
     if(!j.marca('direccion.visto')){j.marcar('direccion.visto');if(!cerro)await j.narrar('Dirección. La puerta está cerrada con llave.');
       await j.yo('Estoy preso. En un colegio. De noche. Redundante.');await j.yo('La llave de repuesto cuelga ahí arriba. La ponen alta a propósito.')}

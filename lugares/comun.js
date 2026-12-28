@@ -109,6 +109,6 @@ Juego.repartir=async j=>{
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
   await j.cambiar('larralde')};
-// Presentación de cada lugar, una sola vez. autor: quién lo sigue escribiendo.
-Juego.expediente=async(j,lugar,n,titulo,autor)=>{if(j.marca(lugar+'.visto'))return false;await j.narrar(`Expediente secreto n.º ${n}: ${titulo}. Esta parte la continúa ${autor}.`);j.marcar(lugar+'.visto');return true};
+// ¿es la primera vez que se entra? No muestra nada: el cartel con el número lo sacó Bat
+Juego.expediente=async(j,lugar)=>{if(j.marca(lugar+'.visto'))return false;j.marcar(lugar+'.visto');return true};
 }
