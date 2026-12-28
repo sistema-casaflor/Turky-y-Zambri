@@ -62,6 +62,7 @@ Juego.sala('patio', {
 4. `lugares/entrada/` es el ejemplo completo: diálogos con opciones, objetos que se combinan y dibujo.
 
 Un lugar puede ser más ancho que la pantalla: con `ancho: 950` la cámara sigue al que se maneja, y todas las medidas son las del lugar entero. El ejemplo es el patio. Doble clic en el piso: va corriendo.
+Lo que está más adelante que el que camina, como el árbol de la vereda, va también en `delante: [{ y: 138, forma: g => … }]`: `y` es dónde apoya en el piso, y `forma` lo mismo que se dibujó en el fondo.
 Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotando. Una función es una escena.
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.

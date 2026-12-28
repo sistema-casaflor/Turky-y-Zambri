@@ -40,6 +40,7 @@ A.platano=(g,x,base,k,alto)=>{const R=azar(7),y=f=>base-alto*f,T='#a89478',S='#6
   for(let i=0;i<9;i++){const f=R()*.36;g.e(x+(R()*6-2.4)*k,y(f+.04),(1+R())*k,(1.6+R()*1.6)*k,R()<.5?'#d8c8a0':'#7c6480',.3)}
   copa([[-36,.8,10],[-18,.99,12],[4,1.04,14],[28,.94,11],[-26,.66,6]],'#d8683c');copa([[-39,.84,5],[-20,1.04,7],[2,1.1,8],[26,1,6]],'#ffa848')};
 A.escudo=(g,x,y)=>{const es=[[x,y+1],[x+8,y-.6],[x+16,y],[x+15.8,y+9],[x+8.6,y+18.6],[x+1,y+10]];pieza(g,es,'#fffae0',1.6)};
+A.arbolVereda=g=>A.platano(g,133,138,.9,126);
 const puerta=(g,x,y,w,h,s)=>{pieza(g,[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],s?'#1f8c7c':'#2cae90',1.1);for(let j=0;j<2;j++){const a=y+3+j*(h/2-1),k=h/2-5;g.poli([[x+2.4,a],[x+w-2.4,a],[x+w-2.4,a+k],[x+2.4,a+k]],'#15605f');g.poli([[x+3.6,a+1.4],[x+w-2.4,a+1.4],[x+w-2.4,a+k],[x+3.6,a+k]],s?'#1a7a70':'#229480')}};
 // ventana con reja: devuelve el vidrio, para poder prenderla
 const vidrio=(x,y,w,h)=>{const k=Math.sin(x)*1.3;return[[x-k,y,1],[x+w-k*.6,y-k*.4,1],[x+w,y+h,1],[x,y+h,1]]};
@@ -80,7 +81,7 @@ A.calle=g=>{
   // luz del farol, plana
   g.x.globalAlpha=.4;g.f([[0,118,1],[70,118],[120,128],[96,141,1],[0,141,1]],'#ffb04c');g.x.globalAlpha=1;
   // cantero, hojas y rejilla
-  pieza(g,[[114,133],[150,133],[155,141.4],[109,141.4]],'#7c4450',1.2);g.f([[117,134.4,1],[147.4,134.4,1],[151,140,1],[113,140,1]],'#4c2444');A.platano(g,133,138,.9,126);
+  pieza(g,[[114,133],[150,133],[155,141.4],[109,141.4]],'#7c4450',1.2);g.f([[117,134.4,1],[147.4,134.4,1],[151,140,1],[113,140,1]],'#4c2444');A.arbolVereda(g);
   for(let i=0;i<34;i++)g.e(84+R()*112,124+R()*22,1.5,.8,['#d8683c','#ffa848','#a83c50'][R()*3|0],R()*3);
   pieza(g,[[161,125.6],[183,125.6],[186.6,134.6],[159.6,134.6]],'#180c30',1.2);for(let i=0;i<6;i++)g.v([[163.6+i*3.4,126],[162.8+i*4.1,134]],1.1,'#a8a0d8');
   // de noche, pero con color

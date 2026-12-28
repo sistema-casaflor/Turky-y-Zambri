@@ -248,15 +248,18 @@ $('reiniciar').onclick=()=>{const b=$('reiniciar');if(b.dataset.ok){J.volverAlTi
 J.volverAlTitulo=()=>{E=nuevo();modo='titulo';borrarPartida();location.reload()};
 
 // ---------- dibujo ----------
-let ant=0,npaso=0;
+let ant=0,npaso=0,capas=[];
+// Lo que está adelante del que camina más atrás, como el árbol de la vereda: delante:[{y:dónde apoya, si, forma:g=>…}].
+// Se recorta del fondo ya pintado, con su misma luz, y se dibuja en su turno: tapa a los que están más arriba en la pantalla.
+const recortar=s=>(s.delante||[]).filter(d=>!d.si||d.si(j)).map(d=>{const p=new Pincel(ancho());d.forma(p,j);p.x.globalCompositeOperation='source-in';p.x.imageSmoothingEnabled=false;p.x.drawImage(fondo.c,0,0,p.w,p.h);return{y:d.y,capa:p}});
 function andar(dt){if(!caminando)return;const c=caminando,dx=c.x-E.x,dy=c.y-E.y,d=Math.hypot(dx,dy),v=dt*(c.corre?.13:.062);if(Math.abs(dx)>1)E.dir=dx>0?1:-1;if(d<=v){E.x=c.x;E.y=c.y;caminando=null;c.fin?.();return}E.x+=dx/d*v;E.y+=dy/d*v;const n=Math.floor(reloj/(c.corre?180:300));if(n!==npaso){npaso=n;Sonido.fx('paso')}}
 function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);ant=ahora;if(congelado()){requestAnimationFrame(cuadro);return}
   reloj+=real;const t=reloj;for(const a of alarmas.filter(a=>a.fin<=t)){cancelar(a);a.f()}g.limpiar();
   if(modo==='titulo'&&presenta!==null){if(t-presenta>J.duraPresentacion)saltear();else J.dibujarPresentacion(g,t-presenta)}else if(modo==='titulo')J.dibujarTitulo(g,t,t-corte);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
-  else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel(ancho());s.fondo(fondo,j)}
+  else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel(ancho());s.fondo(fondo,j);capas=recortar(s)}
     g.ox=seguirlo(dt);g.x.save();g.x.translate(-g.ox,0);g.pegar(fondo);s.vivo?.(g,t,j);
-    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,corre:q.id===E.quien?!!caminando?.corre:!!q.corre,tentado:q.tentado,codea:q.codea,j});
+    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.push(...capas);l.sort((a,b)=>a.y-b.y);
+    for(const q of l){if(q.capa){g.pegar(q.capa);continue}const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,corre:q.id===E.quien?!!caminando?.corre:!!q.corre,tentado:q.tentado,codea:q.codea,j});
       // escala: [ancho, alto], para el que está lejos o agachado. marco: el hueco por el que se lo ve
       const poner=()=>q.escala?g.parar(p,q.x,q.y,(q.dir??1)<0,...q.escala):g.pegar(p,q.x-Dibujo.PX,q.y-Dibujo.PY,(q.dir??1)<0);if(q.marco)g.porEl(q.marco,poner);else poner()}
     s.encima?.(g,t,j);g.x.restore();g.ox=0;if(cerca)cerca(g,t-corte);
