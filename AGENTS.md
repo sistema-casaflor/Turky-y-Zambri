@@ -67,6 +67,7 @@ El estilo es de dibujito animado de aventura gráfica de los noventa: contorno o
 - Las medidas son siempre las de la escena, 320 × 160, y se pueden usar decimales: por dentro se pinta al doble (640 × 320).
 - El pincel (`motor/dibujo.js`): `g.f(puntos, color)` curva cerrada (`[x,y,1]` marca una esquina), `g.poli` con rectas, `g.v(puntos, grosor, color)` trazo, `g.e(cx, cy, rx, ry, color)` elipse, `g.r` rectángulo, `g.luz` y `g.grad`.
 - `Aula` (`lugares/comun.js`) tiene lo que se repite: `puerta`, `ventana`, `mesa`, `silla`, `conducto`, `cartel`, `paquete`. `Arte` (`lugares/entrada/arte.js`) tiene `pieza` (forma con contorno), `muro`, `damero`, `tablas`, `piedra` y `letras`.
+- Todo va a la medida de los personajes: una puerta mide unos 95 puntos, con el dintel cerca de y=24. `A.agrandar(g, x, kx, ky, f)` dibuja algo más grande, apoyado en el piso; si se usa, acomodar también la `zona`.
 - Los personajes miden unos 60 puntos y están en `motor/personajes.js`. Todo se tiene que entender a oscuras, con la linterna y en un celular.
 
 ## Probar antes de subir
