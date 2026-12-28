@@ -65,7 +65,7 @@ A.calleViva=(g,t)=>{// hojas que caen y alguien que pasa con una luz por el segu
   const k=t%15000;if(k<4200){const x=125+k/4200*150;[[118],[160],[196],[232],[276]].forEach(([w])=>{const a=Math.max(w,x-9),b=Math.min(w+26,x+9);if(b>a)for(let y=22;y<42;y++)for(let X=a|0;X<b;X++)if(Math.hypot(X-x,y-32)<9&&(X-w)%3!==2)g.p(X,y,Math.hypot(X-x,y-32)<5?'#fff2b0':'#c9a24c')})}};
 
 // ---------- el hall ----------
-A.hall=(g,cayeron,carpeta)=>{const R=azar(11);
+A.hall=(g,cayeron)=>{const R=azar(11);
   g.r(0,0,320,118,'#cdbb94');g.grad(0,0,320,66,['#a8987c','#c3b18c','#d3c199']);g.grad(0,66,320,52,['#8aa6cc','#7a96c0']);g.r(0,64,320,3,'#e6e2d2');g.r(0,67,320,1,'#51658e');g.r(0,112,320,6,'#4a5474');
   for(let i=0;i<60;i++)g.r(R()*320,R()*62,2+R()*6,1,'#bba981');
   // piso de granito brilloso
@@ -79,18 +79,27 @@ A.hall=(g,cayeron,carpeta)=>{const R=azar(11);
   const copa=(x,y,k=1)=>{g.poli([[x,y],[x+7*k,y],[x+5*k,y+6*k],[x+2*k,y+6*k]],'#e8b83e');g.r(x+3*k,y+6*k,1,3*k,'#b07f22');g.r(x+1,y+9*k,5*k,2,'#3a2620');g.p(x+1,y+1,'#fff2b0')};
   if(cayeron){g.r(110,86,9,3,'#e8b83e');g.r(126,86,8,3,'#c9ced8');copa(112,77,.8);g.r(134,107,9,3,'#e8b83e');g.r(118,107,6,3,'#e8b83e')}else{copa(109,77);copa(121,74,1.2);copa(135,78);copa(113,97);copa(131,97)}
   g.r(106,70,1,40,'#7f98c4');g.l(140,71,128,109,'#40557e');g.l(142,71,130,109,'#40557e');
-  if(carpeta){g.r(118,62,20,4,'#c9ad5e');g.r(120,61,17,1,'#f3f1e4');g.r(127,62,2,4,'#a8323a')}
+  if(cayeron){for(const[x,y]of[[112,119],[121,121],[129,118],[138,122],[146,120],[117,123],[133,124]]){g.poli([[x,y],[x+4,y-1],[x+2,y+2]],'#cfe2f4');g.p(x+1,y,'#fff')}g.poli([[106,70],[116,70],[109,80],[112,88],[106,94]],'#9fb6dc');g.poli([[148,70],[139,70],[144,82],[141,90],[148,98]],'#9fb6dc')}
   // preceptoría y timbre
   g.r(163,44,32,74,'#4b5878');g.r(166,48,26,70,'#7f5a3c');g.r(166,48,1,70,'#ad8056');g.r(170,52,18,22,'#3b4a68');g.l(174,73,184,53,'#7088b4');g.r(170,80,18,30,'#6b4930');g.r(187,84,3,2,'#e6c45c');
   g.r(168,40,22,5,'#e8e6da');g.r(170,42,18,1,'#4a5474');g.o(179,30,6,6,'#a8323a');g.o(178,29,3,3,'#e0705c');g.r(178,22,2,3,'#555b70');
   // escudo
   A.escudo(g,144,40);
-  // ventana al patio, con reja trabajada
-  g.r(204,34,34,46,'#e9e7da');g.grad(207,37,28,40,['#1a2450','#2c3a78','#40508c']);g.o(227,45,4,4,'#f0ecd0');for(let y=0;y<4;y++)for(let x=0;x<3;x++){const X=211+x*9.5,Y=42+y*10;g.l(X-4,Y,X,Y-4,'#e9e7da');g.l(X,Y-4,X+4,Y,'#e9e7da');g.l(X+4,Y,X,Y+4,'#e9e7da');g.l(X,Y+4,X-4,Y,'#e9e7da');g.p(X,Y,'#e9e7da')}g.r(202,80,38,3,'#b5b3a8');
-  // escalera
-  for(let i=0;i<10;i++){const x=246+i*9,y=110-i*9;g.r(x,y,90,9,'#b9b2a4');g.r(x,y,90,2,'#ece7da');g.r(x,y,1,9,'#7d7a80')}
-  g.poli([[262,118],[320,60],[320,118]],'#17182a');g.poli([[262,118],[320,60],[320,64],[266,118]],'#8a8478');
-  for(let i=0;i<9;i++)g.r(250+i*9,82-i*9,1,28,'#3b4562');g.l(248,82,320,10,'#8c5a34');g.l(248,83,320,11,'#5a3622');g.r(246,78,4,34,'#8c5a34');
+  // la arcada: del otro lado se ve el patio
+  const px=256;g.r(236,56,40,62,'#e2d6b8');g.grad(239,60,34,44,['#141c48','#2c3a78','#4a5698']);g.o(266,67,3,3,'#f3ecc8');for(const[x,y]of[[245,66],[251,72],[259,64]])g.p(x,y,'#c8d0f0');
+  g.r(239,86,34,18,'#5b5578');for(let i=0;i<4;i++)g.r(242+i*8,90,5,6,'#1a2046');g.grad(239,104,34,14,['#6b6480','#8c84a0']);g.r(250,80,1,25,'#c9ced8');g.r(246,76,9,7,'#e8e8ee');g.r(248,79,5,3,'#c0392f');g.o(262,111,2,2,'#d9722e');
+  for(let y=0;y<18;y++){const h=Math.round(17-Math.sqrt(Math.max(0,289-(17-y)*(17-y))));g.r(239,58+y,h,1,'#cdbb94');g.r(273-h,58+y,h,1,'#cdbb94');g.p(239+h,58+y,'#fff3d2');g.p(272-h,58+y,'#a8906a')}
+  g.r(236,75,3,43,'#e2d6b8');g.r(273,75,3,43,'#e2d6b8');g.r(235,74,5,2,'#fff3d2');g.r(272,74,5,2,'#fff3d2');
+  // el hueco de abajo de la escalera
+  g.r(276,82,15,36,'#a08c68');g.r(278,86,13,32,'#0c0e1c');g.r(279,85,12,1,'#0c0e1c');g.r(278,117,13,1,'#23263a');
+  // las dos escaleras, de frente
+  const tramo=(x,y,w,n,alto,d)=>{for(let i=0;i<n;i++){const X=Math.round(x+i*d),W=Math.round(w-i*d*2),Y=y-(i+1)*alto,k=i/n;g.r(X,Y,W,alto,k<.35?'#b9b2a4':k<.7?'#a8a194':'#989286');g.r(X,Y,W,2,'#f0ebde');g.r(X,Y+2,W,1,'#857f78')}
+    for(const s of[0,1]){const a=s?x+w:x-1,b=s?x+w-n*d:x-1+n*d;for(let i=0;i<=n;i++)g.r(Math.round(a+(b-a)*i/n),y-i*alto-10,1,10,'#3b4562');g.l(a,y-10,b,y-n*alto-10,'#8c5a34');g.l(a,y-9,b,y-n*alto-9,'#5a3622')}};
+  // arriba: el descanso y el tramo del medio
+  g.r(196,48,124,2,'#8d7a5c');g.r(234,4,44,46,'#7d6e58');tramo(236,50,40,6,7,1);g.r(242,0,28,8,'#1a1c30');
+  g.r(194,50,126,6,'#d8d0be');g.r(194,50,126,1,'#fff8e6');g.r(194,55,126,1,'#7d7a80');
+  for(let x=197;x<233;x+=4)g.r(x,40,1,10,'#3b4562');g.r(196,39,38,2,'#8c5a34');for(let x=280;x<320;x+=4)g.r(x,40,1,10,'#3b4562');g.r(278,39,42,2,'#8c5a34');
+  tramo(197,118,37,9,7,.6);tramo(292,118,37,9,7,.6);g.r(195,107,3,11,'#8c5a34');g.r(234,107,2,11,'#8c5a34');g.r(290,107,3,11,'#8c5a34');
   // luz de la calle
   g.luz(20,120,60,'#ffb060',.5,.5,6)};
 // Oscuridad con linterna. luz=[x,y] o null.

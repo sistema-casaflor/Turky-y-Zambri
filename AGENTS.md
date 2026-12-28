@@ -16,7 +16,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
-- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga y la confesión en el auto.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los cinco hasta que llegan los profesores.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
@@ -91,18 +91,20 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 ## Reglas de la casa
 
 - Los profesores son personajes de ficción: se usan solo los apodos y nombres del juego, nunca apellidos reales.
-- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las travesuras de 6to.
+- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de 6to.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
 
 ## Lo que ya se sabe de la historia
 
-- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar "las pruebas", pero va a sacar las revistas "Hechos", porque sabe que la número 3 sale mañana. Adentro, hablando solo, se le escapa la verdad. "Pruebas" vale por exámenes y por evidencia. Elisa se dio cuenta desde el principio y no lo dice.
-- Encuentra también las pruebas de verdad. Los cinco contestaron «Ver Hechos, n.º 3», una revista que todavía no salió.
-- Encuentra a los cinco repartiendo la número 3: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
-- Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto. Alguien tocó el timbre, y estaban todos en el hall.
-- Tuky les saca los tres originales y se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés. El chiste es el error técnico, nunca la vida de los profesores. Los cinco se escapan.
-- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida y va a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis). Esos apodos son provisorios.
-- Hay cinco paquetes de la número 3, uno por lugar. Cada alumno tiene que pasar el suyo a un escondite mejor, con un profesor cuidando la puerta "de frente". Nadie pierde por tardar.
+- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto la iba a dejar abajo de los pupitres. Lo dice apenas entra.
+- Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
+- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los cinco, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
+- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca y la preceptoría". Se escapan al patio.
+- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar al Dire (alto y pelado), a Bit (técnicas digitales, más gordo, de traje y corbata, pelo negro corto) y a Amén (catequesis, bajito, regordete, piel colorada, pelo negro). Esos apodos son provisorios.
+- Entran todos con el colegio a oscuras y ahí empieza el juego de los cinco. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
+- La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
+- En la planta baja están la preceptoría, dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
+- Hay un paquete de copias en cada lugar, con un profesor cuidando la puerta "de frente". En principio nadie pasa. Nadie pierde por tardar.
 
 | Lugar | Lo continúa | Cuida | El paquete termina en |
 |---|---|---|---|
@@ -114,7 +116,5 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 
 - La ayuda entre dos, ya hecha: Larralde manda un fusible por el conducto, Torriani prende el torno, Bit va a ver y Larralde sale a la biblioteca.
 - Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
-- Falta recuperar los tres originales, bajo llave en la sala de profesores, que todavía no existe.
-- Las revistas las firman "Los Profetas". Nadie admite quiénes son, y cada lugar deja un rastro: remaches, una hoja en la fotocopiadora, tinta en el timbre.
+- Las que sacó Tuky están bajo llave en la sala de profesores, que todavía no existe.
 - Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
-- Quién las hace y quién tocó el timbre lo deciden entre los cinco.

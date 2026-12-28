@@ -17,37 +17,40 @@ const Aula=window.Aula={
 };
 
 // ---------- los otros profesores (inventados, con apodos provisorios) ----------
-const profe=(n,nombre,color,{pelo,pelado,piel='#e6b48e',saco,sacoS,pant='#3a4058',camisa='#f0ede0',corbata,extra})=>Juego.personaje(n,{nombre,color,alto:53,dibujar(p,{t,habla}){
-  p.r(20,44,4,15,pant);p.r(25,44,4,15,pant);p.r(19,59,6,3,'#1c1620');p.r(25,59,7,3,'#1c1620');
-  p.poli([[17,24],[31,24],[32,47],[16,47]],saco);p.r(16,28,3,19,sacoS);p.poli([[24,23],[29,23],[27,36]],camisa);if(corbata)p.r(26,25,2,10,corbata);
-  p.r(15,25,4,16,sacoS);p.r(15,41,3,3,piel);p.r(29,25,4,16,saco);p.r(30,41,3,3,piel);
-  p.r(23,20,4,4,piel);p.r(20,10,11,11,piel);p.r(31,14,2,3,piel);p.r(20,14,2,4,'#00000022');
-  if(!pelado){p.r(19,8,12,4,pelo);p.r(19,9,3,8,pelo)}else p.r(19,13,3,5,pelo);
-  p.r(24,13,2,2,'#1f1a24');p.r(28,13,2,2,'#1f1a24');p.r(26,18,4,habla?2:1,'#6e2a30');extra?.(p,t);Dibujo.contorno(p,'#0c0a18')}});
-profe('dire','el Dire','#c8d0ff',{pelado:true,pelo:'#8d8f9c',saco:'#23283c',sacoS:'#171b2c',corbata:'#8a2a34',extra:p=>{p.r(23,11,3,1,'#8d8f9c');p.r(27,11,3,1,'#8d8f9c')}});
-profe('bit','Bit','#a0ffb0',{pelo:'#5c4634',saco:'#dfe4ea',sacoS:'#b4bcc8',extra:(p,t)=>{p.r(23,12,4,1,'#222');p.r(27,12,4,1,'#222');p.r(23,15,8,1,'#222');p.r(29,30,2,3,'#3f78b8');p.p(30,29,Math.floor(t/500)%2?'#ff4a4a':'#6a2020')}});
-profe('amen','Amén','#fff3b0',{pelo:'#b8b2a8',saco:'#6a4a7a',sacoS:'#513860',extra:p=>{p.r(26,30,1,6,'#e8c65a');p.r(24,32,5,1,'#e8c65a')}});
+// alto: en puntos, de los pies a la cabeza. panza: cuánto se ensancha de cada lado.
+const profe=(n,nombre,color,{alto=53,panza=0,pelo,pelado,piel='#e6b48e',saco,sacoS,pant='#3a4058',camisa='#f0ede0',corbata,extra})=>Juego.personaje(n,{nombre,color,alto,dibujar(p,{t,habla}){
+  const d=53-alto,c=47+Math.round(d*.4),b=panza,H=d;                  // d: cuánto baja la cabeza. c: dónde termina el saco
+  p.r(20-(b>>1),c-3,4+(b>>1),62-c,pant);p.r(25,c-3,4+(b>>1),62-c,pant);p.r(19-(b>>1),59,6,3,'#1c1620');p.r(25+(b>>1),59,7,3,'#1c1620');
+  p.poli([[17,24+H],[31,24+H],[32+b,c-8],[31+b,c],[17-b,c],[16-b,c-8]],saco);p.poli([[17,26+H],[19,26+H],[19-b,c],[16-b,c]],sacoS);
+  p.poli([[24,23+H],[29,23+H],[27+(b>>1),36+H]],camisa);if(corbata)p.r(26,25+H,2,10,corbata);
+  p.r(15-b,25+H,4,16,sacoS);p.r(15-b,41+H,3,3,piel);p.r(29+b,25+H,4,16,saco);p.r(30+b,41+H,3,3,piel);if(b){p.r(16-b,24+H,4+b,4,sacoS);p.r(28,24+H,4+b,4,saco)}
+  p.r(23,20+H,4,4,piel);p.r(20,10+H,11,11,piel);if(b)p.r(21,19+H,11,3,piel);p.r(31,14+H,2,3,piel);p.r(20,14+H,2,4,'#00000022');
+  if(!pelado){p.r(19,8+H,12,4,pelo);p.r(19,9+H,3,8,pelo)}else p.r(19,13+H,3,5,pelo);
+  p.r(24,13+H,2,2,'#1f1a24');p.r(28,13+H,2,2,'#1f1a24');p.r(26,18+H,4,habla?2:1,'#6e2a30');extra?.(p,t,H);Dibujo.contorno(p,'#0c0a18')}});
+profe('dire','el Dire','#c8d0ff',{alto:59,pelado:true,pelo:'#8d8f9c',saco:'#23283c',sacoS:'#171b2c',corbata:'#8a2a34',extra:(p,t,H)=>{p.r(23,11+H,3,1,'#8d8f9c');p.r(27,11+H,3,1,'#8d8f9c');p.r(23,10+H,3,1,'#fbe0c4')}});
+profe('bit','Bit','#a0ffb0',{alto:53,panza:4,pelo:'#17141c',saco:'#4d5670',sacoS:'#3a4259',pant:'#333a50',corbata:'#2f6fae',extra:(p,t,H)=>{p.r(31,29+H,2,3,'#dfe4ea');p.p(32,28+H,Math.floor(t/500)%2?'#ff4a4a':'#6a2020')}});
+profe('amen','Amén','#fff3b0',{alto:46,panza:3,piel:'#dc8068',pelo:'#17141c',saco:'#6a4a7a',sacoS:'#513860',extra:(p,t,H)=>{p.r(27,30+H,1,6,'#e8c65a');p.r(25,32+H,5,1,'#e8c65a');p.r(28,16+H,2,1,'#c9604e')}});
 
 // ---------- cómo contesta cada uno cuando no hay nada especial ----------
 Juego.respuestas('cieri',{mirar:['Lo miro. Consta en actas.','Pertenece al colegio. O sea que lo pagamos nosotros.'],agarrar:['Si lo agarro, mañana hay una cuota para reponerlo.'],usar:['No figura en el reglamento cómo se usa.'],abrir:['Cerrado. Como la contabilidad.'],hablar:['No declara.'],empujar:['Pesa más que un gimnasio. Y el gimnasio no lo hicieron por el peso.'],con:['Probé la combinación. Resultado negativo. Lo anoto.']});
-Juego.respuestas('fridel',{mirar:['Lo observé once segundos. No hizo nada sospechoso. Eso es sospechoso.','Tomo nota: es exactamente lo que parece.'],agarrar:['No. Primero hay que ver si es una prueba o un mueble.'],usar:['Lo intenté según el método científico. No anda.'],abrir:['No abre. Tercer caso documentado esta noche.'],hablar:['No contesta. Es un testigo difícil.'],empujar:['Se movió cero milímetros. Error estimado: cero.'],con:['Son dos hechos aislados. No hay relación. Por ahora.']});
+Juego.respuestas('fridel',{mirar:['Lo observé once segundos. No hizo nada sospechoso. Eso es sospechoso.','Tomo nota: es exactamente lo que parece.'],agarrar:['No. Hoy la idea es que haya menos huellas mías.'],usar:['Lo intenté según el método científico. No anda.'],abrir:['No abre. Tercer caso documentado esta noche.'],hablar:['No contesta. Es un testigo difícil.'],empujar:['Se movió cero milímetros. Error estimado: cero.'],con:['Son dos hechos aislados. No hay relación. Por ahora.']});
 Juego.respuestas('larralde',{mirar:['Sin tensión. Me refiero a la eléctrica.','No tiene leds. Pierdo el interés.'],agarrar:['No lo agarro sin saber qué voltaje tiene.'],usar:['Le falta algo. Casi siempre es masa.'],abrir:['Circuito abierto sería lo contrario. Está cerrado.'],hablar:['No responde. Puede ser la impedancia.'],empujar:['Alta resistencia. Color marrón, negro, naranja.'],con:['No son compatibles. Uno de los dos va a terminar echando humo.']});
 Juego.respuestas('santamaria',{mirar:['Así, a primera vista, es un objeto. Por eso mismo desconfío.','En un cuento, esto aparecería de nuevo al final.'],agarrar:['Lo dejo. Todo narrador sabe cuándo no tocar algo.'],usar:['No encuentro el uso. Tampoco le encuentro la metáfora.'],abrir:['No se abre. Queda a interpretación del lector.'],hablar:['Guarda silencio. Escribe mejor que yo.'],empujar:['Se resiste. Un personaje secundario con carácter.'],con:['Lo junté y no pasó nada. Nota al pie: insistir.']});
 Juego.respuestas('torriani',{mirar:['Bien hecho no está. Pero está hecho.','Tolerancia: más o menos un metro.'],agarrar:['Está abulonado. Y mal.'],usar:['Se podría usar, si estuviera terminado. Como el gimnasio.'],abrir:['No cede. Con una barreta es otra conversación.'],hablar:['No habla. Las máquinas avisan con ruidos.'],empujar:['Lo muevo dos milímetros. Con dos kilos de cartón, estas paredes no me ofrecen garantías.'],con:['No encastra. Se puede limar, pero no hoy.']});
 
 // ---------- los cinco escondites ----------
-// Cada uno dejó un paquete de la número 3 en su lugar. Está mal escondido: hay que sacarlo y ponerlo donde no lo encuentre el profesor.
+// Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
 // Nadie pierde por tardar. Con los cinco a salvo termina lo hecho hasta ahora.
 const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio'];
 Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.r(3,6,18,14,'#ececec');p.r(3,6,18,1,'#fff');p.r(5,8,14,3,'#4a4a55');for(let y=13;y<19;y+=2)p.r(6,y,11,1,'#8a8f9c');p.r(3,20,18,2,'#b5b3a8');p.r(11,6,2,16,'#a8323a')},
-  mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Sale mañana. Si nadie la encuentra hoy.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
+  mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
 Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
 Juego.salvar=async(j,lugar,...textos)=>{
   const van=LUGARES.filter(l=>l===lugar||j.marca(l+'.salvo')).length;
   j.sonar('hallazgo');for(const t of textos)await j.yo(t);
   if(van<5){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?'Un paquete a salvo. Faltan cuatro.':van===4?'Cuatro paquetes a salvo. Falta uno solo.':`Van ${van} paquetes a salvo. Faltan ${5-van}.`)}
-  await j.narrar('Cinco paquetes, cinco lugares, ningún profesor enterado. Zambri dice que no vio nada.');
-  await j.narrar('Falta recuperar los tres originales. Están en la sala de profesores, bajo llave.');
+  await j.narrar('Cinco paquetes, cinco lugares y ni una sola huella. Zambri declara que no vio nada.');
+  await j.narrar('Faltan las que les sacó Tuky. Están en la sala de profesores, bajo llave.');
   j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
 
 // ---------- el conducto une el laboratorio y el taller ----------
@@ -61,8 +64,6 @@ Juego.repartir=async j=>{
   const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'biblioteca',x:170,y:136},fridel:{sala:'patio',x:130,y:138}};
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
-  await j.narrar('Veinte minutos después, Zambri volvió con refuerzos. Hay que encontrar cinco paquetes. Les dio una sola orden:');
-  await j.narrar('«Cada uno cuida una puerta. De frente. Y no se den vuelta por nada».');
   await j.cambiar('larralde')};
 // Presentación de cada lugar, una sola vez. autor: quién lo sigue escribiendo.
 Juego.expediente=async(j,lugar,n,titulo,autor)=>{if(j.marca(lugar+'.visto'))return false;await j.narrar(`Expediente secreto n.º ${n}: ${titulo}. Esta parte la continúa ${autor}.`);j.marcar(lugar+'.visto');return true};

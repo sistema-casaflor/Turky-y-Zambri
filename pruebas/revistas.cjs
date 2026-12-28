@@ -5,7 +5,7 @@ const caso=async(width,height,partida)=>{const{p,fin}=await abrir({width,height}
   const st=()=>p.evaluate(()=>({...Hechos._(),menu:Juego._().menu,pausa:Juego._().pausa,ocupado:Juego._().ocupado}));
   const foto=q=>p.screenshot({path:`${__dirname}/capturas/revista_${q}_${width}.png`});
   const cargo=()=>p.waitForFunction(()=>{const i=[...document.querySelectorAll('#hechos img')];return i.length&&i.every(a=>a.complete&&a.naturalWidth===1240)},null,{timeout:8000});
-  await p.evaluate(d=>localStorage.setItem('tuky-y-zambri',JSON.stringify(d)),{sala:'hall',x:138,y:140,dir:1,inv:['hechos3','hechos2','linterna'],marcas:Object.fromEntries(['cayo','luz','pruebas','salieron','todoLuz','requisa'].map(k=>['entrada.'+k,true]))});
+  await p.evaluate(d=>localStorage.setItem('tuky-y-zambri',JSON.stringify(d)),{sala:'hall',x:138,y:140,dir:1,inv:['hechos3','hechos2','linterna'],marcas:Object.fromEntries(['cayo','luz','objetivo'].map(k=>['entrada.'+k,true]))});
   await p.reload();await p.click('#seguir');await p.waitForTimeout(300);
   for(const r of[3,2,1]){if(r>1){await p.click('[data-v=abrir]');await p.click(`#inv [data-o=hechos${r}]`)}else await p.evaluate(()=>{Hechos.leer(1)});
     const vistas=[];for(;;){await cargo();const s=await st();vistas.push(s.vista.join('-'));if(r===1||vistas.length===1)await foto(r+'_'+s.vista.join('-'));if(await p.isDisabled('#hechos .sigue'))break;await p.click('#hechos .sigue')}
