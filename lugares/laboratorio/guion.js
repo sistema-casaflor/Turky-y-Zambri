@@ -27,7 +27,7 @@ A.agrandar(g,130,1.11,1.11,()=>{    pieza(g,[[78,96],[183,96],[181,118.6],[80,11
   async alEntrar(j){if(!await Juego.expediente(j,'laboratorio',8,'el laboratorio','Larralde'))return;
     await j.decir('larralde','Estado de situación: las copias de acá las dejé en la pecera de vidrio. Transparente. No fue mi mejor cálculo.');
     await j.decir('ferrando','Uno, diez, once, cien… ¡Ay! Estoy bien. Era el matafuegos.');
-    await j.decir('larralde','Es Ferrando. Da vueltas del otro lado de la puerta. Si me ve, me manda a dirección. Linterna, y nada más.');
+    await j.decir('larralde','Es Ferrando. Da vueltas del otro lado de la puerta. Si ve una luz, entra. Y si me ve, a dirección. Linterna, y nada más.');
     await j.narrar('La luz grande se ve desde el pasillo. Prendela solo para lo que haga falta. Después, apagala o escondete.');
     await j.narrar('Ahora podés elegir a cualquiera de los seis: tocá su cara, abajo.')},
   pista:async j=>{

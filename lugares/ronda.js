@@ -16,7 +16,7 @@ const CFG={},FRASES={
   ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
   tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
   elisa:{luz:'¡Me parece que veo una luz! ¡Lo digo fuerte, por si alguien la quiere apagar!',voy:'¡Voy a entrar! ¡Estoy por entrar! ¡Tengo la mano en el picaporte!',nada:['Entré. Qué lástima, no hay nadie.','Y debajo de esa mesa no miro, porque me duele la cintura.'],preso:['Yo no quería verte. Avisé tres veces.','Ahora te tengo que llevar. A dirección. Caminá despacio, que quizás te me escapás.']},
-  rizo:{luz:'¿Amén?',voy:'Amén, amén, amén…',nada:['¿Amén?','Amén.'],preso:['¡Amén!']},
+  rizo:{luz:'¿Una luz? Yo no prendí ninguna vela.',voy:'Voy, voy. Despacito, pero voy.',nada:['Me pareció ver una luz.','No era la del Señor.'],preso:['Te encontré, hijo. Vamos a conversar.']},
   joan:{luz:'¿Quién está gastando luz?',voy:'Voy a entrar. Con la factura en la mano.',nada:['Nadie. Pero la luz la paga alguien.','Lo cargo en la cuota.'],preso:['Muy bien. A dirección.','Es acá al lado. Es mi oficina. La conocés.']}};
 // Los docentes no conversan con los chicos: están escondidos. Lo que se puede hacer es escucharlos hablar solos.
 // Cada grupo es un rato de escucha: lo que dice el docente y, al final, lo que piensa el que escucha. Va rotando.
@@ -24,8 +24,8 @@ const SOLOS={
   ferrando:[['Las resistencias tienen polaridad. Lo digo yo. Que lo publiquen.','Ya lo publicamos.'],['Eeeh… no sé. No fui yo. Pregúntenle a otro.','Está practicando para cuando le pregunten.'],['Este anda, este anda, este también… Este no anda. Este tampoco. Ninguno.','Es sobre los leds. Todavía no lo superó.'],['Al que me vuelva a gritar en el pasillo lo voy a buscar. Corriendo. Siempre voy.','Lo sabemos. Contamos con eso.']],
   tuky:[['Una cosa es una cosa, y otra cosa es otra cosa.','Lleva media hora con eso. Va ganando la primera cosa.'],['Afuera, en la calle, se escucha a los pajaritos gritar.','Eso ya salió en la Hechos 3. No le cambiamos una coma.'],['Si uno recorre el interior del país, se da cuenta de que son todos argentinos.','Anotado. Otra vez.'],['Las experiencias parciales son experiencias que uno vive. Pero son parciales.','Habla solo y se queda con dudas.'],['Los extraterrestres no pudieron llegar. Se les habría echado a perder la comida.','Einstein no pensó en la vianda.']],
   elisa:[['Santamaría. Qué alumno insoportable. …Y qué bien escrita está la página dos.','Por suerte no la escuchó nadie. Salvo nosotros.'],['Los griegos habrían salido por la puerta y entrado con un caballo.','Tomo nota de la parte del caballo.'],['No vi a nadie. No estoy viendo a nadie. ¡Lo digo en voz alta para que conste!','Cuida mejor que nadie. A quién, no lo dice.'],['Si apareciera algo en griego, dejaría todo y lo leería. Es mi única debilidad.','Eso me puede servir.']],
-  rizo:[['Amén.','No había nadie. Lo dijo igual.'],['Amén… Amén. ¡Amén!','Es el mismo, pero con intención.'],['…','Está pensando. Se nota porque no dice «amén».']],
-  joan:[['Cuota de mantenimiento. ¿Qué mantiene? Se mantiene.','La revista lo preguntó dos números seguidos. Es la primera respuesta oficial.'],['Libretas del 97. Adentro dicen 1996. Tapa nueva, ocho pesos.','Expediente secreto número 3. Confesó.'],['Cincuenta centavos cada uno por las tizas. Para que aprendan.','Aprendimos. A escribirlo.'],['Un piso más pesa más que dos aulas. Lo dijo alguien. No me acuerdo si era arquitecto.','No figura ningún arquitecto. Ya nos fijamos.']]};
+  rizo:[['¿Apagué las velas? …¿Las había prendido?','Este es más peligroso que nosotros.'],['Hay que perdonarlos. Pero primero que aparezcan.','Por eso no aparecemos.'],['Catequesis, un peso. El perdón va aparte.','Lo del peso ya salió en la lista de precios. Lo otro es primicia.']],
+  joan:[['Cuota de mantenimiento. ¿Qué mantiene? Se mantiene.','La revista lo preguntó dos números seguidos. Es la primera respuesta oficial.'],['Libretas del 97. Adentro dicen 1996. Tapa nueva, ocho pesos.','Ya lo habíamos escrito nosotros. Ahora confesó.'],['Cincuenta centavos cada uno por las tizas. Para que aprendan.','Aprendimos. A escribirlo.'],['Un piso más pesa más que dos aulas. Lo dijo alguien. No me acuerdo si era arquitecto.','No figura ningún arquitecto. Ya nos fijamos.']]};
 async function escuchar(j){const s=donde(),d=DOCENTE[s];if(contagiado(s))return j.yo('No se escucha nada. Lo que hizo el Leprus lo tiene ocupado en otra parte.');
   const l=SOLOS[d],r=[...l[(j.cuenta(s+'.escucha')-1)%l.length]],piensa=r.pop();for(const t of r)await j.decir(d,t);await j.yo(`(en voz baja) ${piensa}`)}
 const num=k=>+Juego._().E.marcas[k]||0;
@@ -78,7 +78,7 @@ const vuelta=(j,q)=>{const m=Juego._().E.marcas['volver.'+q],sala=Juego.salas[m]
 
 // ---------- prender, esconderse, caer ----------
 async function luz(j){const s=donde(),d=docente(j,s);
-  if(j.marca(s+'.luz')){j.sonar('agarrar');const f=j.marca(s+'.ferrando');j.marcar(s+'.luz',false);if(f)return j.yo('Apagada. Pero los pasos siguen viniendo.');calma(j,s);if(d)await j.decir(d,{rizo:'Amén.',elisa:'¡Se apagó! ¡Qué suerte! Digo, qué lástima.',tuky:'Se fue la luz. Vuelvo a la caverna.',ferrando:'Cero. Me habré equivocado.',joan:'Así me gusta. Gasto cero.'}[d]);return}
+  if(j.marca(s+'.luz')){j.sonar('agarrar');const f=j.marca(s+'.ferrando');j.marcar(s+'.luz',false);if(f)return j.yo('Apagada. Pero los pasos siguen viniendo.');calma(j,s);if(d)await j.decir(d,{rizo:'Se apagó sola. Será una señal.',elisa:'¡Se apagó! ¡Qué suerte! Digo, qué lástima.',tuky:'Se fue la luz. Vuelvo a la caverna.',ferrando:'Cero. Me habré equivocado.',joan:'Así me gusta. Gasto cero.'}[d]);return}
   const no=CFG[s].luzNo?.(j);if(no)return j.yo(no);
   j.sonar('agarrar');j.marcar(s+'.luz');if(!docente(j,s))return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);if(j.cuenta('ronda.luces')===1)await j.yo('Me ven desde el pasillo. Hago una cosa, y apago o me escondo.')}
 async function esconder(j){const s=donde(),d=docente(j,s);
@@ -89,7 +89,7 @@ async function esconder(j){const s=donde(),d=docente(j,s);
   j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;if(luego)return luego();await j.yo('Se fue. No respiré en todo ese tiempo.')}
 async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
   j.historia();llega(d);j.sonar('puerta');await j.esperar(Juego.salas[s].ancho?1500:500);for(const f of FRASES[d].preso)await j.decir(d,f);
-  if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
+  if(d==='rizo')await j.yo('«Conversar» quería decir «a dirección».');
   if(j.tiene('llaveDireccion')){j.quitar('llaveDireccion');j.marcar('direccion.llave',false);await j.narrar('Le sacan la llave y la vuelven a colgar en dirección. Bien alta.')}
   j.marcar('volver.'+j.quien,s);Ronda.trae=d;try{await j.irA('direccion')}finally{Ronda.trae=null}}
 
@@ -100,7 +100,7 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
     santamaria:m('computacion.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
-    fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizzo dijo «amén» once veces. Ninguna fue igual.',
+    fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizzo pasó once veces. Las conté por la sotana.',
     marquevichi:m('tercero.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
   const presos=j.todos.filter(q=>j.esta(q,'direccion')).length,preso=s==='direccion';
@@ -152,7 +152,7 @@ function linterna(g,x,y,d){g.v([[x-d,y],[x+d*4,y-.4]],3.6,A.TINTA);g.v([[x-d,y],
 // Al docente no se lo ve. Se escucha algo del otro lado, y la palabra sale de la puerta para el que juega sin sonido.
 // Lejos: cada tanto y bajito. Cerca: más seguido, y se ve luz por abajo de la puerta. En la puerta: sin parar, y se ven los pies.
 const SUENA={ferrando:[['pasos','TAC TAC TAC'],['choque','PUM'],['pasos','TAC TAC'],['llaves','CLIN CLIN']],tuky:[['pasos','TOC TOC TOC'],['murmullo','MMM'],['pasos','TOC TOC'],['tos','EJEM']],elisa:[['tos','COF COF'],['pasos','TIC TIC TIC'],['tos','EJEM EJEM'],['llaves','CLIN CLIN']],
-  rizo:[['murmullo','AMEN'],['pasos','FRU FRU'],['murmullo','AMEN AMEN'],['pasos','FRU FRU']],joan:[['llaves','CLIN CLIN CLIN'],['pasos','TAP TAP'],['tos','EJEM'],['pasos','TAP TAP TAP']]};
+  rizo:[['pasos','FRU FRU'],['llaves','TIQUI TIQUI'],['pasos','FRU FRU FRU'],['murmullo','PSS PSS PSS']],joan:[['llaves','CLIN CLIN CLIN'],['pasos','TAP TAP'],['tos','EJEM'],['pasos','TAP TAP TAP']]};
 const CADA=[6500,2600,1100],FUERZA=[.3,.65,1.1];let vez='',sono=null;
 function ruidos(g,t,j,id){const c=CFG[id];if(!c.vidrio||contagiado(id))return;const q=j.marca(id+'.ferrando')?'ferrando':vigila(j,id)?DOCENTE[id]:null;if(!q)return;
   const[x,y,w]=c.vidrio,p=Math.min(2,num(id+'.pasos')),n=Math.floor(t/CADA[p]),k=id+p+n,X=x+w/2,lejos=Math.abs(Juego._().E.x-X)>260;

@@ -189,23 +189,19 @@ async function plan(j){
 // Entran los profesores, a oscuras. Después de esto se elige personaje.
 async function llegada(j){
   await j.narrar('Veinte minutos después.');j.sonar('puerta');await j.esperar(400);
-  await j.decir('joan','¿Quién apagó la luz?');
-  await j.decir('ferrando','Está en cero.');
-  await j.decir('rizo','Amén.');
+  await G(j,'¿Quién apagó la luz?');
+  await L(j,'¿Quién podría ser, amorcito? Qué misterio, ¿no?');
   await G(j,'Juro que están por aquí.');
   await G(j,'Yo vine a buscar unas evaluaciones y los encontré con unas revistas debajo de la escalera.');
   await G(j,'No recuerdo quiénes estaban, estoy nervioso.');
   await G(j,'Torriani y Santamaría estaban seguro. Y Leandro Cieri…');
   await G(j,'Y creo que Carabota, o esos chicos nuevos que les dicen «los papis». No recuerdo.');
   await j.decir('joan','Le creemos, Gerardo. Usted sería incapaz de mentir.');
-  await L(j,'Sí, es incapaz.');await j.esperar(1100);
-  await L(j,'Es cierto…');
-  await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
-  await j.decir('joan','Si se ve una luz, se entra. Y al que se encuentre, a dirección.');
-  await L(j,'¿Presos? ¡Qué barbaridad! ¿Y hasta cuándo?');
-  await j.decir('joan','Hasta que venga un padre.');
-  await L(j,'Entonces aviso en voz alta: ¡ojalá que nadie prenda la luz!');
-  await j.decir('rizo','Amén.');
+  await L(j,'Sí, es incapaz.');
+  await j.decir('rizo','Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
+  await j.decir('joan','Estoy ansioso de encontrar a cada uno de ellos y dejarlos encerrados en dirección hasta la madrugada.');
+  await L(j,'¿Presos? ¡Qué barbaridad! ¿Y si viene un padre?');
+  await j.decir('joan','Hasta que venga algún padre, podremos disfrutar del castigo: tengo puesta una cámara oculta.');
   j.marcar('entrada.escaparon');await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
