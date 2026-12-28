@@ -47,7 +47,7 @@ for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n),d=Mat
   // la salida: asoma agachado por el hueco, se endereza y camina a su lugar
   const n0=ORDEN.indexOf(n),rato=()=>sale===null?1e9:ahora()-sale-n0*TURNO,largo=Math.hypot(x0-AFUERA[0],y0-AFUERA[1])/.075;
   const donde=()=>{const t=rato(),a=Math.max(0,Math.min(1,t/ASOMA)),b=Math.max(0,Math.min(1,(t-ASOMA)/largo));return b>=1?null:b>0?[AFUERA[0]+(x0-AFUERA[0])*b,AFUERA[1]+(y0-AFUERA[1])*b]:[HUECO[0]+(AFUERA[0]-HUECO[0])*a,HUECO[1]+(AFUERA[1]-HUECO[1])*a]};
-  const ver=(k,get)=>Object.defineProperty(q,k,{enumerable:true,get});
+  const ver=(k,get)=>Object.defineProperty(q,k,{enumerable:true,configurable:true,get});
   ver('x',()=>donde()?.[0]??x0+lado*Math.min(d,paso()));ver('y',()=>donde()?.[1]??y0-sube());
   ver('dir',()=>corre!==null&&paso()>0?lado:rato()>ASOMA&&donde()&&x0>AFUERA[0]?1:-1);
   ver('anda',()=>paso()>0||!!donde());ver('corre',()=>paso()>0);
@@ -56,6 +56,33 @@ for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n),d=Mat
   q.si=j=>m(j,'salieron')&&!m(j,'planearon')&&(!m(j,'corrieron')||m(j,'seFue')&&volvieron)&&y0-sube()>104&&rato()>0}
 async function correr(j){sale=null;corre=ahora();for(let i=0;i<13;i++){j.sonar('paso');await j.esperar(170)}}
 async function asomar(j){volvieron=true;sale=ahora();j.marcar('entrada.salieron');for(let i=0;i<ORDEN.length;i++){j.sonar('paso');await j.esperar(TURNO)}await j.esperar(900);sale=null}
+
+// ---------- se tientan ----------
+// Se aguantan la risa, y cada vez les cuesta más. tentados: quién y con cuánta fuerza, de 1 a 3.
+// Un codazo dura medio segundo: el que lo da saca el codo y el de al lado, a la derecha, salta en el lugar.
+const tentados=new Map(),codazos=new Map(),CODAZO=520;
+const golpe=n=>{const c=codazos.get(n),t=c===undefined?1e9:ahora()-c;return t>=0&&t<CODAZO?t:null};
+const antesDe=n=>ORDEN[ORDEN.indexOf(n)-1];
+for(const n of ORDEN){const q=hall.gente[n],get=k=>Object.getOwnPropertyDescriptor(q,k).get,x=get('x'),y=get('y'),escala=get('escala'),k=ORDEN.indexOf(n);
+  const da=()=>golpe(n),recibe=()=>k?golpe(antesDe(n)):null,salta=()=>{const t=recibe();return t!==null&&t>130&&t<360};
+  const ver=(p,g)=>Object.defineProperty(q,p,{enumerable:true,configurable:true,get:g});
+  ver('tentado',()=>tentados.get(n)||0);ver('codea',()=>{const t=da();return t!==null&&t>60&&t<330});
+  ver('x',()=>x()+(q.codea?3.5:0)+(salta()?4:0));ver('y',()=>y()-(salta()?2.5:0));
+  // al tercer ataque, algunos se doblan
+  ver('escala',()=>escala()||(q.tentado>2&&k%2===0?[1.03,.93+.03*Math.sin(ahora()/90+k)]:null))}
+const serios=()=>{tentados.clear();codazos.clear()};
+const tentar=(f,...ns)=>{for(const n of ns)tentados.set(n,f)},codear=(j,n,en=0)=>{codazos.set(n,ahora()+en);j.sonar('tela')};
+const uf=(j,n,t)=>{j.sonar('pfff');return j.decir(n,t)};
+const RISAS=[
+  // la «prueba»
+  async j=>{tentar(1,'larralde');await j.esperar(350);tentar(1,'fridel');await uf(j,'fridel','Pfff…');tentar(1,'torriani','marquevichi');await j.decir('cieri','Shhh.');tentar(1,'cieri','santamaria');await j.esperar(800)},
+  // «A buscar unas pruebas»
+  async j=>{tentar(2,'marquevichi','santamaria');tentar(1,'torriani','fridel');await uf(j,'marquevichi','Jjj… jjj…');codear(j,'fridel');codear(j,'cieri',240);await j.esperar(800)},
+  // «Por eso me cuesta encontrarlas»
+  async j=>{tentar(2,...ORDEN);await uf(j,'torriani','Pffffjjj…');codear(j,'santamaria');await j.esperar(650)},
+  // «Mantenimiento»: los codazos van de punta a punta, y los liga el último
+  async j=>{tentar(3,...ORDEN);j.sonar('pfff');await j.esperar(500);ORDEN.slice(0,-1).forEach((n,i)=>codear(j,n,i*210));await j.esperar(210*ORDEN.length+150);await j.decir(ORDEN.at(-1),'¡Ay!');await j.esperar(250)}];
+async function tentarse(j,n){await RISAS[n](j)}
 
 // ---------- quién se ve en cada escena ----------
 const llegaron=j=>m(j,'planearon')&&!m(j,'escaparon');
@@ -73,10 +100,11 @@ vereda.encima=(g,t,j)=>{if(!m(j,'seFue'))return encima(g,t,j);if(!auto)return;
 // ---------- el encuentro ----------
 async function encuentro(j){
   await j.decir('fridel','¿Y usted a qué vino, profe?');
-  await G(j,'A buscar unas pruebas.');
-  await j.decir('cieri','Si no nos tomó ninguna prueba.');
-  await G(j,'Por eso me cuesta encontrarlas. ¿Y ustedes?');
-  await j.decir('larralde','Mantenimiento.');
+  await G(j,'A buscar unas pruebas.');await tentarse(j,1);
+  await j.decir('cieri','Pero creo que usted hace mucho que no toma ninguna prueba, Gerardo.');
+  await G(j,'Por eso me cuesta encontrarlas.');await tentarse(j,2);
+  await G(j,'¿Y ustedes a qué vienen?');serios();
+  await j.decir('larralde','Mantenimiento.');await tentarse(j,3);serios();
   await G(j,'¿Y qué es eso que tienen abajo del brazo?');
   await j.decir('santamaria','El otro brazo, profe.');
   await j.decir('torriani','Un apunte. De conocimiento de los materiales.');
@@ -114,9 +142,9 @@ async function avisar(j){
   await L(j,'No me digas. ¿Ahora pongo la cara?');
   await G(j,'Vine a sacar una revista. «Hechos», se llama. Los de sexto B la iban a dejar abajo de los pupitres.');
   await L(j,'¿Una revista? ¿En este colegio? Primera noticia.');
-  await G(j,'Tenés una adentro de la Odisea.');
-  await L(j,'Es un señalador.');
-  await G(j,'¡Los encontré a los seis con la número 3 abajo del brazo! ¡Y se me escaparon al patio!');
+  await G(j,'Creo que tenés una dentro del libro de Romero.');
+  await L(j,'Emmm… ah, creí que era un señalador…');
+  await G(j,'¡Encontré a un montón de alumnos con la número 3 abajo del brazo! ¡Y se me escaparon al patio!');
   await L(j,'¡Qué barbaridad, Gerardo! ¡Odio a Santamaría! ¡Lo odio!');
   await G(j,'Todavía no te dije quiénes eran.');
   await L(j,'Es un odio preventivo. Y tu gráfico, el de la número 1… ¡qué vergüenza!');
@@ -127,11 +155,7 @@ async function avisar(j){
   await G(j,'Hay que buscar las copias… Por aquí cerca viven Ferrando, Joan y Rizzo.');
   await G(j,'¿Qué te parece si vamos a buscarlos y les decimos que los chicos entraron al colegio a medianoche?');
   await L(j,'Me parece bien, amor. Por fin ponés mano dura con esos delincuentes menores de edad.');
-  await L(j,'Eso sí: a esta hora Rizzo está rezando y Ferrando está apagado.');
-  await G(j,'¡Que lo reinicien!');
-  await L(j,'Vamos por el camino corto: Haedo, Morón y Troya.');
-  await G(j,'¿Eso no es dar una vuelta?');
-  await L(j,'Ulises tardó diez años en volver. Yo calculo veinte minutos. Cerrá la puerta, que voy prendiendo el auto.');
+  await L(j,'Cerrá la puerta, que voy prendiendo el auto.');
   await j.fundido(()=>{auto='quieto';j.marcar('entrada.seFue')});
   await j.caminar(98,124);j.mirarA(-1);
   auto='risa';await L(j,'Jajaja.');
@@ -165,27 +189,23 @@ async function plan(j){
 // Entran los profesores, a oscuras. Después de esto se elige personaje.
 async function llegada(j){
   await j.narrar('Veinte minutos después.');j.sonar('puerta');await j.esperar(400);
-  await j.decir('joan','¿Quién apagó la luz?');
-  await j.decir('ferrando','Está en cero.');
-  await j.decir('rizo','Amén.');
+  await G(j,'¿Quién apagó la luz?');
+  await L(j,'¿Quién podría ser, amorcito? Qué misterio, ¿no?');
   await G(j,'Juro que están por aquí.');
   await G(j,'Yo vine a buscar unas evaluaciones y los encontré con unas revistas debajo de la escalera.');
   await G(j,'No recuerdo quiénes estaban, estoy nervioso.');
   await G(j,'Torriani y Santamaría estaban seguro. Y Leandro Cieri…');
   await G(j,'Y creo que Carabota, o esos chicos nuevos que les dicen «los papis». No recuerdo.');
   await j.decir('joan','Le creemos, Gerardo. Usted sería incapaz de mentir.');
-  await L(j,'Sí, es incapaz.');await j.esperar(1100);
-  await L(j,'Es cierto…');
-  await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
-  await j.decir('joan','Si se ve una luz, se entra. Y al que se encuentre, a dirección.');
-  await L(j,'¿Presos? ¡Qué barbaridad! ¿Y hasta cuándo?');
-  await j.decir('joan','Hasta que venga un padre.');
-  await L(j,'Entonces aviso en voz alta: ¡ojalá que nadie prenda la luz!');
-  await j.decir('rizo','Amén.');
+  await L(j,'Sí, es incapaz.');
+  await j.decir('rizo','Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
+  await j.decir('joan','Estoy ansioso de encontrar a cada uno de ellos y dejarlos encerrados en dirección hasta la madrugada.');
+  await L(j,'¿Presos? ¡Qué barbaridad! ¿Y si viene un padre?');
+  await j.decir('joan','Hasta que venga algún padre, podremos disfrutar del castigo: tengo puesta una cámara oculta.');
   j.marcar('entrada.escaparon');await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
-window.Revistas={encuentro,asomar,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
+window.Revistas={encuentro,asomar,tentarse,serios,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
   seguir:j=>j.historia()||m(j,'escaparon')?Juego.repartir(j):m(j,'planearon')?llegada(j):m(j,'seFue')?plan(j):salir(j)};
 const entrar=vereda.alEntrar;
 vereda.alEntrar=j=>{if(!m(j,'corrieron'))return entrar(j);j.historia();return avisar(j)};

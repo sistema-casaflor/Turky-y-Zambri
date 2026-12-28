@@ -19,7 +19,7 @@ await p.click('[data-v=abrir]');await item('walkman');await libre();
 await item('chicle');await item('antena');await libre();
 await p.click('#pista');await libre();
 await item('cana');await cosa(null,'rejilla');await cosa(null,'luz');await foto('j2');
-await p.click('#ver');await foto('j3');await p.click('#ver');
+await foto('j3');
 await cosa(null,'puerta');await cosa('hablar','elisa',['luz','sombrero','chau']);await item('pilas');await item('linterna');await libre();
 await cosa(null,'puerta');
 s=await st();console.log(s.E.sala);
@@ -29,7 +29,7 @@ await cosa(null,'salida');await cosa(null,'copas');for(const c of['cartelera','d
 await cosa('agarrar','copas');s=await st();if(!s.E.marcas['entrada.ruido']){process.exitCode=1;console.log('MAL no hubo ruido')}
 await p.mouse.move(b[0]+b[2]*.6,b[1]+b[2]*.3);await p.waitForTimeout(200);await foto('h3');await p.click('#pista');await libre();
 // el encuentro y todo lo que sigue, con una foto en las escenas principales
-const q=cosa(null,'fondo'),hechas=new Set();let listo=false;q.finally(()=>listo=true);const escenas={'El otro brazo, profe.':'r1','¡Que nadie se mueva!':'r2','De la bronca. Subí.':'r3','Está en cero.':'r4','Hasta que venga un padre.':'r5'};
+const q=cosa(null,'fondo'),hechas=new Set();let listo=false;q.finally(()=>listo=true);const escenas={'El otro brazo, profe.':'r1','¡Que nadie se mueva!':'r2','De la bronca. Subí.':'r3','¿Quién apagó la luz?':'r4','¿Presos? ¡Qué barbaridad! ¿Y si viene un padre?':'r5'};
 while(!listo){const v=(await st()).voz,n=escenas[v];if(n&&!hechas.has(n)){hechas.add(n);await foto(n)}await p.waitForTimeout(25)}await q;
 }
 else{await p.evaluate(()=>localStorage.setItem('tuky-y-zambri',JSON.stringify({sala:'hall',x:44,y:132,dir:1,inv:[],marcas:Object.fromEntries(['cayo','luz','objetivo','copas','ruido','salieron','todoLuz','requisa','leyo','corrieron','seFue'].map(k=>['entrada.'+k,true]))})));await p.reload();await p.evaluate(async()=>{const d=JSON.parse(localStorage.getItem('tuky-y-zambri'));Object.assign(Juego._().E,d)});await p.evaluate(()=>{Juego.correr(()=>Juego.repartir(Juego.api))});await p.waitForTimeout(300);await libre()}

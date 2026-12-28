@@ -146,7 +146,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 
 ## Reglas de la casa
 
-- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizzo, con dos zetas), nunca otros nombres ni apellidos. La única excepción la pidió Bat: Elisa le dice a Tuky «Gerardo», «Gerardito» o «amor», nunca «Tuky».
+- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizzo, con dos zetas), nunca otros nombres ni apellidos. La única excepción la pidió Bat: Elisa le dice a Tuky «Gerardo», «Gerardito» o «amor», nunca «Tuky». Cieri también le dice «Gerardo» una vez, en el encuentro.
 - El curso es siempre «sexto B».
 - El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de sexto B.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
@@ -157,7 +157,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
 - Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los seis, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi, de 6to B del industrial.
 - Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el tercer piso que se cae". En la escuela no hay gimnasio: no nombrarlo. El tercer piso quedó a medio hacer. Se escapan al patio.
-- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizzo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizzo contesta casi siempre «amén».
+- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizzo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizzo no dice «amén»: Bat pidió sacarlos todos.
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real y está guardada: Bat la quiere usar en otro momento, así que por ahora el juego no la nombra. Destrozaron un banco en mil pedazos, Elisa fue a buscar al preceptor y a los pocos minutos estaba entero, porque lo cambiaron por otro («Magistralmente. No se notaba ni una marca.» «¿Te estás riendo?» «Es alergia.»). No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
