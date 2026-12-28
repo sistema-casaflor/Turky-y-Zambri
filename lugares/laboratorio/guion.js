@@ -35,7 +35,7 @@ Juego.sala('laboratorio',{
     if(!j.marca('laboratorio.paquete'))return j.yo('Primero, el paquete. Está en la pecera de vidrio, a la vista de cualquiera que entre.');
     if(!j.marca('laboratorio.cajon'))return j.yo('Trobi se quedó sin luz: le falta un fusible. Acá sobran, en la cajonera. Para encontrarlo tengo que prender la luz un segundo.');
     if(j.tiene('fusible'))return j.yo('Tengo el fusible. El conducto de ventilación llega al taller. Es una función, y esta vez va para adelante.');
-    return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
+    j.marcar('laboratorio.tapado');return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
   cosas:{
     ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[288,53,18,22],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',
       hablar:async j=>{await j.yo('(con voz de fuente de alimentación) Mmmmmmm.');await j.decir('ferrando','Cincuenta hertz. Todo normal.');await j.decir('ferrando','Y el que me vuelva a gritar en el pasillo, que se prepare. Lo voy a buscar. Siempre voy.')},

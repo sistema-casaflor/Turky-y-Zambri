@@ -9,13 +9,14 @@ const cosa=async(v,id,pick)=>{if(v)await p.click(`[data-v=${v}]`);const r=await 
 const item=(id)=>p.click(`#inv [data-o=${id}]`);
 await foto('t');await p.click('#empezar');await p.waitForTimeout(400);await libre();await foto('j1');
 await cosa('abrir','puerta');await cosa('agarrar','antenaAuto');
-await cosa('hablar','elisa',['chicle','luz','historia','cuatro','cuatro','sombrero','filo','miedo','fe','chau']);for(const _ of [2,3,4,5])await cosa('hablar','elisa',['chau']);await cosa('agarrar','antenaAuto');
+await cosa('hablar','elisa',['historia','calzoncillo','cuatro','filo','miedo','fe','chau']);const ops=await p.evaluate(()=>[...document.querySelectorAll('#opciones button')].map(b=>b.dataset.k));if(ops.includes('chicle')||ops.includes('luz'))process.exitCode=1,console.log('MAL adelanta la solución');
+for(const _ of [2,3,4])await cosa('hablar','elisa',['chau']);await cosa('agarrar','rejilla');await cosa('hablar','elisa',['chicle','chau']);await cosa('agarrar','antenaAuto');
 await p.click('[data-v=abrir]');await item('walkman');await libre();
-await item('pilas');await item('linterna');await libre();
 await item('chicle');await item('antena');await libre();
 await p.click('#pista');await libre();
 await item('cana');await cosa(null,'rejilla');await cosa(null,'luz');await foto('j2');
 await p.click('#ver');await foto('j3');await p.click('#ver');
+await cosa(null,'puerta');await cosa('hablar','elisa',['luz','sombrero','chau']);await item('pilas');await item('linterna');await libre();
 await cosa(null,'puerta');
 let s=await st();console.log(s.E.sala);
 const b=await p.evaluate(()=>{const b=document.getElementById('escena').getBoundingClientRect();return[b.left,b.top,b.width]});
@@ -64,7 +65,7 @@ await cosa(null,'puerta');s=await st();ver('salen los dos, cada uno a lo suyo',s
 // con la llave en la mano, se rescata a otro por el conducto
 await pasarA('santamaria');await cosa('abrir','puerta',['si']);await pasarA('fridel');await item('llaveDireccion');await cosa(null,'conducto',['santamaria']);await pasarA('santamaria');await usa('llaveDireccion','puerta');s=await st();ver('la llave llega por el conducto',s.E.sala==='computacion'&&s.E.inv.includes('llaveDireccion'));
 // si cae el que tiene la llave, la vuelven a colgar
-await cosa('usar','fotocopiadora');await cosa('usar','mesa');s=await st();ver('la llave vuelve a su clavo',s.E.sala==='direccion'&&!s.E.inv.includes('llaveDireccion')&&!s.E.marcas['direccion.llave']);
+await cosa('usar','impresora');await cosa('usar','pc');s=await st();ver('la llave vuelve a su clavo',s.E.sala==='direccion'&&!s.E.inv.includes('llaveDireccion')&&!s.E.marcas['direccion.llave']);
 for(const[q,d]of[['cieri','puerta'],['torriani','puerta'],['larralde','puerta'],['marquevichi','puerta'],['fridel','porton']]){await pasarA(q);await cosa('abrir',d,['si'])}await foto('d5');await cosa('agarrar','llave',['torriani']);await foto('d6');await cosa(null,'puerta');s=await st();ver('si caen los seis, también se sale',!Object.values(s.E.otros).some(o=>o.sala==='direccion')&&s.E.sala==='patio');
 // el grito entre todos deja libre el laboratorio, y trae a Ferrando
 await cosa('hablar','conducto',['grito']);s=await st();ver('Ferrando sale a buscarlos',s.E.marcas['laboratorio.libre']&&s.E.marcas['patio.ferrando']);await escondo();ver('y no encuentra a nadie',(await st()).E.sala==='patio'&&!await m('patio.ferrando'));
