@@ -5,26 +5,17 @@ const A=Arte,{Pincel}=Dibujo,G=(j,t)=>j.decir('tuky',t),L=(j,t)=>j.decir('elisa'
 const m=(j,k)=>j.marca('entrada.'+k);
 const hall=Juego.salas.hall,vereda=Juego.salas.vereda;
 
-// ---------- las tapas ----------
-// Son provisorias: solo la tapa, dibujada acá. Para poner otra, cambiar el dibujo de su número.
-const TAPAS={
-  1:{papel:'#e9e4d2',tinta:'#2b2b38',dibujo:(p,c)=>{p.poli([[18,86],[26,92],[54,58],[49,54]],c);p.l(52,55,62,42,c);p.l(53,56,63,43,c);p.r(14,88,9,9,c);for(let i=0;i<14;i++)p.r(62+Math.sin(i*.9)*3,39-i,2,1,c)}},          // soldador
-  2:{papel:'#f0d9a0',tinta:'#5a2f22',dibujo:(p,c)=>{for(let i=0;i<10;i++){const a=i*Math.PI/5;p.o(40+Math.cos(a)*21,66+Math.sin(a)*21,4,4,c)}p.o(40,66,19,19,c);p.o(40,66,8,8,'#f0d9a0');p.o(40,66,3,3,c)}},             // engranaje
-  3:{papel:'#bcd6e6',tinta:'#1f2f5c',dibujo:(p,c)=>{for(let x=8;x<72;x++){const y=66-Math.round(Math.sin(x*.28)*16);p.r(x,y,2,3,c)}p.r(8,66,64,1,c);p.r(8,40,1,52,c)}},                                                        // osciloscopio
-};
-const TAPA=n=>{const t=TAPAS[n],p=new Pincel(80,112);p.r(0,0,80,112,t.papel);for(let i=0;i<70;i++)p.p((i*37)%80,(i*53)%112,'#00000022');
-  p.r(5,5,70,22,t.tinta);let x=7;for(const l of'HECHOS'){const q=new Pincel(6,8);A.letras(q,l,0,0,t.papel);p.x.drawImage(q.c,x,9,12,16);x+=11}
-  A.letras(p,'N '+n,8,31,t.tinta);t.dibujo(p,t.tinta);A.letras(p,'SEXTO',8,101,t.tinta);A.letras(p,n+' DE 3',45,101,t.tinta);
-  p.r(1,26,1,7,'#8a8f9c');p.r(1,78,1,7,'#8a8f9c');p.r(0,0,1,112,'#00000033');return p};
-const img=n=>`<img alt="Tapa de la revista Hechos, número ${n}" src="${TAPA(n).c.toDataURL()}">`;
+// ---------- las revistas ----------
+// Las páginas de verdad están en lugares/revistas/. Acá va solo el dibujito del inventario: el color del título y el número en puntos.
+const TAPAS={1:'#8a8a90',2:'#17171c',3:'#4a4a55'};
+const img=n=>`<img alt="Tapa de la revista Hechos, número ${n}" src="${Hechos.ruta(n,1)}">`;
+const leerla=n=>j=>Hechos.leer(n);
 for(const n of[1,2,3])Juego.objeto('hechos'+n,{nombre:'Hechos n.º '+n,
-  icono:p=>{const t=TAPAS[n];p.r(5,3,14,19,t.papel);p.r(5,3,14,1,'#ffffff');p.r(6,5,12,4,t.tinta);p.r(8,6,8,1,t.papel);p.o(12,14,3,3,t.tinta);p.r(5,22,14,1,'#0b0817')},
-  mirar:j=>j.tarjeta('revista',img(n)),
-  abrir:'Primero las encuentro todas. Después me indigno, en orden.',usar:'No sé usarla. Creo que se lee.',
+  icono:p=>{p.r(5,2,14,20,'#ececec');p.r(5,2,14,1,'#ffffff');p.r(6,4,12,4,TAPAS[n]);p.r(8,5,8,1,'#ececec');for(let i=0;i<n;i++)p.r(13-n*2+i*4,10,2,2,'#a8323a');for(let y=14;y<21;y+=2)p.r(7,y,10-(y*3)%4,1,'#8a8f9c');p.r(5,22,14,1,'#0b0817')},
+  mirar:leerla(n),abrir:leerla(n),usar:leerla(n),
   conNada:'Prefiero no mezclarla con nada. Es evidencia.'});
 
-// La nota central. Por ahora van solo el título y el gráfico: el texto llega con la revista de verdad,
-// y mientras tanto Tuky lo tapa con la mano.
+// La nota de la página 2, vista por Tuky: la tapa con la mano. Entera se lee abriendo la número 1 desde el inventario.
 const pagina=(g,t)=>{const T='#2b2b38',V='#1f6a48';g.r(0,0,320,160,'#0b0d20');g.r(44,14,232,136,'#05060f');g.r(48,10,112,136,'#e9e4d2');g.r(160,10,112,136,'#f3efe0');g.grad(150,10,10,136,['#d5ceb6','#c2bba2']);
   A.letras(g,'EL ORGASMO',58,18,T);A.letras(g,'COSMICO',58,26,T);g.r(58,35,90,1,T);
   for(let y=41;y<138;y+=4)for(const x of[58,105])g.r(x,y,34+(y*7+x)%9,1,'#8a8f9c');
@@ -108,7 +99,8 @@ async function aparecen(j){
   await j.decir('torriani','Un apunte, profe. De conocimiento de los materiales.');
   j.dar('hechos1');await G(j,'Acá dice «Hechos».');
   await j.decir('larralde','Materiales hechos.');
-  await G(j,'«Número 1 de 3». Santo Tomás tenía cinco vías para probar que Dios existe. Para probar que hay dos revistas más, a mí me alcanza con restar.');
+  await G(j,'«Número 01, coleccionable». Santo Tomás tenía cinco vías para probar que Dios existe. Para probar que hay más revistas, a mí me alcanza con «coleccionable».');
+  await j.decir('torriani','Pero no tiene cómo saber que son tres, profe.');
   await G(j,'¡Todos en fila! ¡Por orden alfabético!');
   await j.decir('santamaria','¿Por apellido o por apodo?');
   await j.fundido(()=>j.marcar('entrada.requisa'));
@@ -121,7 +113,7 @@ async function leer(j){
   await j.tarjeta('revista',[1,2,3].map(img).join(''));
   await G(j,'Buen papel. Buenos remaches. Estoy casi orgulloso.');
   await G(j,'Nota central: «El orgasmo cósmico». Mirá qué interesante. Citan mi clase sobre…');
-  j.sonar('papel');await j.primerPlano(pagina,'Página doce. Con gráfico y todo.');
+  j.sonar('papel');await j.primerPlano(pagina,'Página dos. Con gráfico y todo.');
   await G(j,'¡No se lee más! ¡Ese gráfico es MÍO!');
   await j.decir('larralde','Tal cual estaba en el pizarrón, profe. No le tocamos nada.');
   await j.decir('cieri','La curva sube, llega arriba y vuelve para atrás.');

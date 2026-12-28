@@ -17,6 +17,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga.
+- `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
 ## Teclas
@@ -87,7 +88,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron. Fridel, el quinto, entregó la suya en blanco.
 - Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
 - Alguien tocó el timbre, y estaban todos en el hall.
-- Los chicos tenían las tres revistas "Hechos", hechas por ellos en el taller. No hay copias. Por ahora se ve solo la tapa, dibujada en `revistas.js`.
+- Los chicos tenían las tres revistas "Hechos", hechas por ellos en el taller. No hay copias. Son las de verdad, restauradas, y se leen enteras desde el inventario.
 - Tuky las encuentra, se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, y se las lleva. El chiste es el error técnico, nunca la vida de los profesores. Elisa sale en el auto a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis), por el camino más largo.
 - Los cinco escapan, cada uno por su lado, para recuperarlas. Ahí termina lo hecho. Los apodos Bit y Amén son provisorios.
 - Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
