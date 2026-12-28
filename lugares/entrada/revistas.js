@@ -15,14 +15,18 @@ for(const n of[1,2,3])Juego.objeto('hechos'+n,{nombre:'Hechos n.º '+n,
   conNada:'Prefiero no mezclarla con nada. Es evidencia.'});
 
 // La nota de la página 2, vista por Tuky: la tapa con la mano. Entera se lee abriendo la número 1 desde el inventario.
+const CURVA=[[177,107],[181,95],[186,78],[191,60],[196,48],[202,42.4],[209,41],[232,41.6],[224.4,62],[239,63.6],[229,84],[245,85.6],[236,101],[251,102.6],[245,108]],LARGO=CURVA.slice(1).reduce((s,[x,y],i)=>s+Math.hypot(x-CURVA[i][0],y-CURVA[i][1]),0);
 const pagina=(g,t)=>{const T='#2b2b38',V='#1f6a48';g.r(0,0,320,160,'#0b0d20');g.r(44,14,232,136,'#05060f');g.r(48,10,112,136,'#e9e4d2');g.r(160,10,112,136,'#f3efe0');g.grad(150,10,10,136,['#d5ceb6','#c2bba2']);
   A.letras(g,'EL ORGASMO',58,18,T);A.letras(g,'COSMICO',58,26,T);g.r(58,35,90,1,T);
   for(let y=41;y<138;y+=4)for(const x of[58,105])g.r(x,y,34+(y*7+x)%9,1,'#8a8f9c');
-  // el gráfico: la curva sube, llega arriba y vuelve para atrás en el tiempo
+  // el gráfico, como en la revista: sube, se queda arriba y baja en serrucho hasta el eje. Cada diente es un rato que vuelve para atrás
   g.r(176,24,1,84,T);g.r(176,108,86,1,T);g.poli([[173,27],[176.5,20],[180,27]],T);g.poli([[259,105],[267,108.5],[259,112]],T);A.letras(g,'TIEMPO',226,114,T);
-  const c=k=>k<.6?[178+k/.6*64,106-Math.pow(k/.6,2.2)*70]:[242-Math.sin((k-.6)/.4*1.75)*50+4*Math.sin((k-.6)/.4*3.1),36+Math.pow((k-.6)/.4,1.5)*40];
-  const n=Math.min(1,t/900);for(let k=0;k<n;k+=.004){const[x,y]=c(k);g.r(x,y,2,2,V)}
-  if(n===1){const[x,y]=c(1);g.poli([[x-6,y+1],[x+2,y-4],[x+2,y+6]],V)}
+  for(let y=36;y<108;y+=6)g.r(222,y,1,3,'#8a8f9c');
+  const n=Math.min(1,t/1500)*LARGO;let l=0;const tr=[CURVA[0]];
+  for(let i=1;i<CURVA.length&&l<n;i++){const[a,b]=CURVA[i-1],[c,d]=CURVA[i],h=Math.hypot(c-a,d-b),f=Math.min(1,(n-l)/h);tr.push([a+(c-a)*f,b+(d-b)*f]);l+=h}
+  g.v(tr.map(p=>[...p,1]),2.2,V);
+  if(t>1500){g.x.save();g.x.translate(204,14);g.x.scale(.92,1);A.letras(g,'RETROCESOS',0,0,'#c8283c');A.letras(g,'TEMPORALES',0,8,'#c8283c');g.x.restore();
+    for(const[x,y]of[[240,60],[246,82],[252,99]]){const X=258,Y=32;for(let k=0;k<.9;k+=.16)g.v([[X+(x-X)*k,Y+(y-Y)*k],[X+(x-X)*(k+.07),Y+(y-Y)*(k+.07)]],.8,'#c8283c');g.poli([[x,y+1],[x+1,y-4],[x+4,y-2]],'#c8283c')}}
   for(let y=126;y<140;y+=4)g.r(172,y,78+(y*5)%11,1,'#8a8f9c');
   const y=Math.max(0,150-Math.max(0,t-500)*.16)|0,X=-62;             // sube la mano
   const D=(ps,c,w=5)=>{const q=ps.map(([x,Y,e])=>[x+X,Y+y,e]);g.v([...q,q[0]],w,A.TINTA);g.f(q,c)},pi='#f6bd8c',ps='#d18a6a';
@@ -103,7 +107,7 @@ async function avisar(j){
   await L(j,'¡Qué barbaridad, Gerardo! ¡Odio a Santamaría! ¡Lo odio!');
   await G(j,'Todavía no te dije quiénes eran.');
   await L(j,'Es un odio preventivo. Y tu gráfico, el de la número 1, ¿estaba bien hecho?');
-  await G(j,'El de ellos, sí.');
+  await G(j,'Impecable. Lo miré veinte veces y no le encuentro el error.');
   await G(j,'San Agustín necesitó trece libros para sus Confesiones. A mí me salió en un minuto.');
   await L(j,'Él tenía más para contar.');
   await G(j,'¡Y hay más copias, por todo el colegio! Hay que buscar a Joan, el director. Y a Ferrando, el de técnicas digitales. Y al cura, a Rizo.');
@@ -160,7 +164,7 @@ async function llegada(j){
   j.marcar('entrada.escaparon');await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
-window.Revistas={encuentro,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
+window.Revistas={encuentro,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
   seguir:j=>j.historia()||m(j,'escaparon')?Juego.repartir(j):m(j,'planearon')?llegada(j):m(j,'seFue')?plan(j):salir(j)};
 const entrar=vereda.alEntrar;
 vereda.alEntrar=j=>{if(!m(j,'corrieron'))return entrar(j);j.historia();return avisar(j)};

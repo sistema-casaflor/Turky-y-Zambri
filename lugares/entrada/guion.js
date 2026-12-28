@@ -152,7 +152,9 @@ Juego.sala('hall',{
     await G(j,'Hay un rumor. Los chicos la van a dejar esta noche en las aulas, abajo de los pupitres. Y eso no puede pasar. No después de lo que pasó con la primera.');
     j.historia(false);j.dar('hechos1',false);j.dar('hechos2',false);await G(j,'Acá la tengo. Número 1, página dos: «El orgasmo cósmico».');
     await Revistas.mostrar(j);
-    await G(j,'¡Un gráfico MÍO! Sube, llega arriba y vuelve para atrás. ¡En el tiempo! Desde que salió no puedo mirar un reloj de frente.');
+    await G(j,'Leo una y otra vez y no entiendo por qué está mal el gráfico.');
+    await G(j,'Uno se empeña en enseñarles las grandes verdades de la vida a estos mocosos, y luego te pagan así…');
+    await G(j,'¡Qué bronca! ¡Tengo que quemar esas malditas revistas!');
     await G(j,'San Agustín no pudo explicar qué es el tiempo. Yo por lo menos lo dibujé.');
     await G(j,'A Elisa le dije «las pruebas». Santo Tomás decía que mentir está mal siempre. Pero esto prueba que se burlan de mí. No mentí: fui impreciso.');
     j.marcar('entrada.objetivo');
