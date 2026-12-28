@@ -135,8 +135,8 @@ async function avisar(j){
   await j.fundido(()=>{auto='quieto';j.marcar('entrada.seFue')});
   await j.caminar(98,124);j.mirarA(-1);
   auto='risa';await L(j,'Jajaja.');
-  await L(j,'El tiempo… para atrás… ¡Jajajaja!');
-  await L(j,'Ay, Bato. No sé si aplazarte o ponerte un diez.');
+  await L(j,'La mujer intermitente… ¡Jajajaja!');
+  await L(j,'No sé si denunciarlos o llenarlos de positivos.');
   await G(j,'Pobre. Se la escucha llorar desde acá.');
   auto='quieto';await j.caminar(200,130);
   await G(j,'¿Estabas llorando?');
