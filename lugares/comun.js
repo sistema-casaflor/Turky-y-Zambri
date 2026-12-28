@@ -17,25 +17,53 @@ const Aula=window.Aula={
 };
 
 // ---------- los otros profesores (nombres de ficción) ----------
-// alto: en puntos, de los pies a la cabeza. panza: cuánto se ensancha de cada lado.
-const profe=(n,nombre,color,{alto=53,panza=0,pelo,pelado,piel='#e6b48e',saco,sacoS,pant='#3a4058',camisa='#f0ede0',corbata,extra})=>Juego.personaje(n,{nombre,color,alto,dibujar(p,{t,habla}){
-  const d=53-alto,c=47+Math.round(d*.4),b=panza,H=d;                  // d: cuánto baja la cabeza. c: dónde termina el saco
-  p.r(20-(b>>1),c-3,4+(b>>1),62-c,pant);p.r(25,c-3,4+(b>>1),62-c,pant);p.r(19-(b>>1),59,6,3,'#1c1620');p.r(25+(b>>1),59,7,3,'#1c1620');
-  p.poli([[17,24+H],[31,24+H],[32+b,c-8],[31+b,c],[17-b,c],[16-b,c-8]],saco);p.poli([[17,26+H],[19,26+H],[19-b,c],[16-b,c]],sacoS);
-  p.poli([[24,23+H],[29,23+H],[27+(b>>1),36+H]],camisa);if(corbata)p.r(26,25+H,2,10,corbata);
-  p.r(15-b,25+H,4,16,sacoS);p.r(15-b,41+H,3,3,piel);p.r(29+b,25+H,4,16,saco);p.r(30+b,41+H,3,3,piel);if(b){p.r(16-b,24+H,4+b,4,sacoS);p.r(28,24+H,4+b,4,saco)}
-  p.r(23,20+H,4,4,piel);p.r(20,10+H,11,11,piel);if(b)p.r(21,19+H,11,3,piel);p.r(31,14+H,2,3,piel);p.r(20,14+H,2,4,'#00000022');
-  if(!pelado){p.r(19,8+H,12,4,pelo);p.r(19,9+H,3,8,pelo)}else p.r(19,13+H,3,5,pelo);
-  p.r(24,13+H,2,2,'#1f1a24');p.r(28,13+H,2,2,'#1f1a24');p.r(26,18+H,4,habla?2:1,'#6e2a30');extra?.(p,t,H);Dibujo.contorno(p,'#0c0a18')}});
-// Joan, el director: gordo, de traje y corbata, pelo negro corto.
-profe('joan','Joan','#c8d0ff',{alto:54,panza:5,pelo:'#17141c',saco:'#2b3148',sacoS:'#1d2235',pant:'#23283c',corbata:'#8a2a34',extra:(p,t,H)=>{p.r(23,11+H,3,1,'#17141c');p.r(27,11+H,3,1,'#17141c');p.r(26,35+H,3,1,'#c9b98a')}});
+const FILO='#1c1444',{ciclo,piernas,brazo,ojo,guino,boca,cabeza,aclarar}=Cuerpo;
+// Joan, el director: un trompo de traje. Hombros enormes, piernitas y papada.
+Juego.personaje('joan',{nombre:'Joan',color:'#c8d0ff',alto:68,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,110),Y=f===null?(Math.sin(t/800)>.3?-.5:0):-Math.abs(Math.sin(f))*1.2,sw=f===null?0:Math.sin(f)*4,c='#4a5490',s='#2a2a60',pi='#f4b48c',ps='#c87868';
+  brazo(p,[13,-42+Y],[17-sw*.3,-32+Y],[15-sw,-22+Y],{tela:s,piel:ps,g:6});
+  piernas(p,f,{alto:17,sep:5,g:7,c:'#3c4478',s:'#24244e',pie:'#38203c',pieS:'#1e1030',largo:10,paso:5});
+  p.fs([[-10,-46+Y],[0,-49+Y],[11,-46+Y],[17,-36+Y],[18,-25+Y],[13,-15+Y],[0,-13+Y],[-14,-15+Y],[-18,-25+Y],[-16,-37+Y]],c,s,4,-.6);
+  p.f([[0,-49+Y,1],[10,-47+Y,1],[9.4,-36+Y],[7,-27+Y,1]],'#fdf6e0');p.f([[4,-46+Y,1],[7,-46+Y,1],[9.4,-33+Y],[8,-27+Y,1],[5.4,-32+Y]],'#c8284c');p.v([[5,-39+Y],[8,-40+Y]],1.2,'#ffd45c');p.v([[5.6,-35+Y],[8.8,-36+Y]],1.2,'#ffd45c');
+  p.v([[-1,-48+Y],[2,-37+Y],[7,-27+Y]],2.6,aclarar(c,.18));p.v([[11,-46+Y],[11,-36+Y],[8.4,-27+Y]],2,s);p.e(8.6,-23+Y,1,1,'#ffd45c');p.f([[-9,-39+Y,1],[-4.6,-40+Y,1],[-4.6,-37+Y,1],[-9,-36+Y,1]],'#fdf6e0');
+  cabeza(p,2,-46+Y,{t,habla},()=>{
+    p.e(-6.6,-10,2,2.6,ps);p.fs([[-9,-3],[-7,-9],[-5.6,-16],[0,-19],[6,-16],[7,-10],[10,-4],[7,1],[0,2.6],[-6,1.4]],pi,ps,2.6,-.6);
+    p.v([[-4,-.4],[2,1.2],[7.4,-.6]],.9,ps);
+    p.f([[-7.4,-8,1],[-7.6,-15],[-4,-20.4],[2,-21.4],[7.6,-18],[7.6,-14.6,1],[3,-17],[-2,-16],[-4.6,-12],[-5,-8,1]],'#1e1430');p.v([[-5,-15],[-1,-19],[4,-19]],1,'#5c4c94');
+    const q=guino(t,3)?1:.3;ojo(p,6.4,-11.4,1.9,2.3,null,{parp:q,piel:pi,mira:.4});ojo(p,1,-11.4,2.3,2.6,null,{parp:q,piel:pi,mira:.8});
+    p.v([[-1.8,-14.4],[1,-14.8],[3,-13.6]],1.7,'#1e1430');p.v([[5,-13.6],[7,-14.6],[8.6,-14]],1.7,'#1e1430');
+    boca(p,5,-3.4,habla,{w:5.6});p.fs([[3.6,-10],[6,-10.4],[10,-7.6],[9,-5],[4.4,-5.2]],pi,ps,.6,-.9)});
+  brazo(p,[-12,-42+Y],[-18+sw*.3,-32+Y],habla&&Math.floor(t/480)%2?[-6,-32+Y]:[-16+sw,-21+Y],{tela:c,piel:pi,g:6.6,filo:'#1e1c4c',puno:'#fdf6e0'})}});
 // Ferrando, de técnicas digitales: pelado, medio alto, de sport y con zapatillas. Torpe: un cordón siempre desatado.
-profe('ferrando','Ferrando','#a0ffb0',{alto:57,pelado:true,pelo:'#6a5a50',saco:'#2f7fae',sacoS:'#215e86',camisa:'#f0ede0',pant:'#39415e',extra:(p,t,H)=>{
-  p.r(26,25+H,1,18,'#e8e8ee');p.l(18,26+H,16,42,'#e8e8ee');p.l(31,26+H,31,42,'#e8e8ee');p.r(21,47,1,12,'#e8e8ee');p.r(28,47,1,12,'#e8e8ee');
-  p.r(18,59,8,3,'#f4f4f0');p.r(25,59,8,3,'#f4f4f0');p.r(20,59,3,1,'#d8443a');p.r(27,59,3,1,'#d8443a');p.r(33,60+Math.floor(t/400)%2,3,1,'#fff');
-  p.r(22,10+H,4,1,'#fbe0c4');p.r(23,12+H,3,1,'#6a5a50');p.r(27,11+H,3,1,'#6a5a50');p.r(18,29+H,1,4,'#e8a03a')}});
+Juego.personaje('ferrando',{nombre:'Ferrando',color:'#a0ffb0',alto:70,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,90),Y=f===null?(Math.sin(t/560)>.4?-.5:0):-Math.abs(Math.sin(f))*1.8,sw=f===null?0:Math.sin(f)*7,c='#1fae9c',s='#147078',pi='#fcc69c',ps='#d88c74';
+  brazo(p,[6,-43+Y],[10-sw*.4,-34+Y],[9-sw,-24+Y],{tela:s,piel:ps,g:5});
+  piernas(p,f,{alto:27,sep:3.6,g:6.2,c:'#3c68b4',s:'#28407c',pie:'#fffdf2',pieS:'#c0c4e0',largo:12,suela:'#ff5c4c',paso:10});
+  if(f===null){p.v([[-4.6,-26],[-5.8,-6]],1,'#fffdf2');p.v([[6,-3],[11,-1.4],[12+Math.sin(t/300),-.6]],.8,'#ff5c4c')}
+  p.v([[0,-44+Y],[1.4,-51+Y]],5,ps);
+  p.fs([[-6.6,-45+Y],[0,-47+Y],[7,-45+Y],[8.4,-37+Y],[8,-25+Y],[7,-24+Y,1],[-7.4,-23+Y,1],[-8.4,-27+Y],[-8,-38+Y]],c,s,2.4,-.4);
+  p.f([[-.6,-47+Y,1],[5.4,-46.6+Y,1],[3.6,-40+Y,1]],'#fffdf2');p.v([[3.8,-40+Y],[4.4,-25+Y]],.9,'#fffdf2');p.v([[-1.4,-47+Y],[1,-42.6+Y],[3.6,-40+Y]],1.8,s);p.v([[-7,-25+Y],[0,-24+Y],[7,-25+Y]],2.2,s);p.v([[1,-45+Y],[3,-36+Y],[5,-45.4+Y]],.7,'#ffd45c');p.e(3,-35+Y,1.3,1.3,'#ff5c4c');
+  cabeza(p,1.6,-48+Y,{t,habla},()=>{
+    // cabeza de huevo: toda frente
+    p.e(-6,-7.6,2.2,3,ps);p.fs([[-5,-3],[-6.6,-9],[-6.8,-16],[-3,-21.4],[3,-22],[7,-17],[6.6,-9],[6,-3],[2.6,.4],[-1.6,0]],pi,ps,2.2,-.7);p.e(1.4,-18.6,2.6,1.4,'#fff0d8',-.3);
+    p.f([[-7,-5.6,1],[-8.4,-9],[-7.6,-13,1],[-5.4,-11],[-5,-6.4,1]],'#7c5444');
+    const q=guino(t,2)?1:0;ojo(p,6.4,-11,2.4,3.1,null,{parp:q,piel:pi,mira:.3,pup:1});ojo(p,.8,-11,3,3.5,null,{parp:q,piel:pi,mira:.5,pup:1});p.v([[-2,-15.6],[.6,-17],[2.8,-16]],1.3,'#7c5444');p.v([[5,-16],[7,-16.8],[8.8,-15.4]],1.3,'#7c5444');
+    boca(p,4.6,-3.4,habla,{w:5.4});p.fs([[4,-9],[6.4,-9.4],[11,-7],[10,-4.6],[4.6,-5]],'#ffb498',ps,.5,-.9)});
+  brazo(p,[-6,-42.6+Y],[-10+sw*.4,-34+Y],habla&&Math.floor(t/380)%2?[-1,-39+Y]:[-8+sw,-24+Y],{tela:c,piel:pi,g:5,filo:FILO});p.v([[-7.6,-41+Y],[-11+sw*.4,-34+Y]],.9,'#fffdf2')}});
 // Rizo, el cura, que da catequesis: bajito, regordete, colorado, pelo negro.
-profe('rizo','Rizo','#fff3b0',{alto:46,panza:3,piel:'#dc8068',pelo:'#17141c',saco:'#2a2632',sacoS:'#1b1822',pant:'#1f1c28',camisa:'#2a2632',extra:(p,t,H)=>{p.r(24,23+H,5,2,'#f4f2ea');p.r(27,30+H,1,6,'#e8c65a');p.r(25,32+H,5,1,'#e8c65a');p.r(28,16+H,2,1,'#c9604e')}});
+Juego.personaje('rizo',{nombre:'Rizo',color:'#fff3b0',alto:51,dibujar(p,{t,habla,anda}){
+  const f=ciclo(t,anda,75),Y=f===null?(Math.sin(t/720)>.3?-.4:0):-Math.abs(Math.sin(f))*1.4,sw=f===null?0:Math.sin(f)*3,c='#4c3c78',s='#2a1e4c',pi='#f48c74',ps='#c05060';
+  brazo(p,[9,-26+Y],[12,-20+Y],[11-sw,-13+Y],{tela:s,piel:ps,g:4.8});
+  piernas(p,f,{alto:10,sep:4,g:5.6,c:'#3c2c60',s:'#24183e',pie:'#38203c',pieS:'#1e1030',largo:9,paso:4});
+  p.fs([[-7,-29+Y],[0,-31+Y],[8,-29+Y],[12,-20+Y],[12,-11+Y],[8,-6+Y],[-8,-6+Y],[-13,-11+Y],[-12,-21+Y]],c,s,3,-.8);
+  p.v([[-3,-30+Y],[2,-28.6+Y],[7,-30+Y]],2.6,'#fffdf2');p.v([[1,-28+Y],[4,-20+Y],[7.4,-28+Y]],.7,'#ffd45c');p.v([[4.4,-20+Y],[4.8,-13+Y]],1.6,'#ffd45c');p.v([[2.6,-17.6+Y],[6.6,-17.8+Y]],1.6,'#ffd45c');
+  cabeza(p,1.6,-29+Y,{t,habla},()=>{
+    p.e(-7.4,-8,2,2.6,ps);p.fs([[-7.6,-3],[-8,-9],[-5,-15],[1,-17],[7,-15],[8.8,-9],[8.4,-3],[4,.6],[-3.6,.6]],pi,ps,2.4,-.6);
+    p.f([[-7.4,-7,1],[-9.4,-12],[-7,-18],[0,-21],[6,-19.4],[9,-15],[8,-12.6,1],[4,-15.4],[-1,-14.4],[-4.6,-11.6],[-5.4,-7,1]],'#1e1430');p.v([[-6,-13.4],[-2.4,-17.6],[3,-18]],1,'#5c4c94');
+    p.e(-1.6,-4.8,2.2,1.6,'#ff5c5c');p.e(8,-4.6,1.4,1.4,'#ff5c5c');
+    const q=guino(t,5)?1:.2;ojo(p,6.6,-9,1.9,2.2,null,{parp:q,piel:pi,mira:.3,pup:.9});ojo(p,1.4,-9,2.2,2.4,null,{parp:q,piel:pi,mira:.6,pup:.9});p.v([[-1,-12.2],[2,-13]],1.4,'#1e1430');p.v([[5.8,-12.8],[8,-12.2]],1.4,'#1e1430');
+    boca(p,4.6,-2.6,habla,{w:4.4});p.e(6.4,-6,2.3,1.9,'#ff7468');p.e(6.8,-6.8,.8,.6,'#ffc0a8')});
+  if(habla||f!==null)brazo(p,[-8,-26+Y],[-13,-20+Y],[-8+sw,-13+Y],{tela:c,piel:pi,g:5,filo:FILO});else brazo(p,[-8,-26+Y],[-12,-17+Y],[2,-14+Y],{tela:c,piel:pi,g:5,filo:FILO})}});
 
 // ---------- cómo contesta cada uno cuando no hay nada especial ----------
 Juego.respuestas('cieri',{mirar:['Lo miro. Consta en actas.','Pertenece al colegio. O sea que lo pagamos nosotros.'],agarrar:['Si lo agarro, mañana hay una cuota para reponerlo.'],usar:['No figura en el reglamento cómo se usa.'],abrir:['Cerrado. Como la contabilidad.'],hablar:['No declara.'],empujar:['Pesa más que un gimnasio. Y el gimnasio no lo hicieron por el peso.'],con:['Probé la combinación. Resultado negativo. Lo anoto.']});

@@ -128,10 +128,10 @@ const P=Juego.alumnos.map(a=>a[0]),M=(j,k)=>j.marca('entrada.'+k);
 Juego.sala('hall',{
   inicio:[44,132],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
   // Los cinco salen de abajo de la escalera. Cómo corren está en revistas.js.
-  gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(240+i*62/(P.length-1)),y:i%2?133:128,dir:-1,si:j=>M(j,'salieron')}]))},
+  gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(218+i*88/(P.length-1)),y:i%2?133:128,dir:-1,si:j=>M(j,'salieron')}]))},
   fondo:(g,j)=>A.hall(g,M(j,'copas')),
   encima(g,t,j){
-    if(M(j,'salieron')&&!j.tiene('hechos3')&&!M(j,'seFue'))for(const n of['santamaria','torriani']){const q=this.gente[n];g.r(q.x-10,q.y-31,8,11,'#0c0a18');g.r(q.x-9,q.y-30,6,9,'#ececec');g.r(q.x-8,q.y-29,4,2,'#4a4a55')}
+    if(M(j,'salieron')&&!j.tiene('hechos3')&&!M(j,'seFue'))for(const n of['santamaria','torriani']){const q=this.gente[n];g.poli([[q.x-14,q.y-37],[q.x-3,q.y-39],[q.x-1,q.y-24],[q.x-12,q.y-22]],'#1a1030');g.poli([[q.x-13,q.y-36],[q.x-4,q.y-37.8],[q.x-2,q.y-25],[q.x-11,q.y-23]],'#fffae0');g.v([[q.x-11,q.y-33.6],[q.x-5,q.y-34.6]],1.8,'#403058');g.v([[q.x-10,q.y-29.6],[q.x-4.4,q.y-30.4]],.8,'#9c8cb8')}
     if(M(j,'todoLuz'))return;
     const llegan=M(j,'planearon'),l=llegan?[120,100]:M(j,'salieron')?[272,106]:M(j,'luz')?Juego.raton:null;
     A.noche(g,llegan?[50,104]:[j.x,104],l,llegan?82:M(j,'salieron')?48:31)},

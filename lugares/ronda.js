@@ -104,7 +104,7 @@ async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')retu
   j.sonar('tela');await j.yo(`Va por el conducto: ${n}.`);await j.decir(q,'¡Recibido!')}
 
 // ---------- dibujo ----------
-const P=new Pincel(48,64),S=new Pincel();
+const S=new Pincel();
 function oscuridad(g,t,j,id){const E=Juego._().E,dir=E.dir,x=E.x+dir*9,y=E.y-24;
   if(!j.marca(id+'.luz')){
     const q=entra&&Juego.salas[id].gente?.[entra],color=Juego.salas[id].penumbra||'rgba(6,8,26,.81)';
@@ -118,6 +118,6 @@ function linterna(g,x,y,d){g.r(d>0?x-3:x-2,y,5,2,'#d8d24a');g.r(d>0?x+2:x-3,y-1,
 function sombra(g,t,j,id){const c=CFG[id];if(!c.vidrio)return;const q=j.marca(id+'.ferrando')?'ferrando':vigila(j,id)?DOCENTE[id]:c.quieto?.(j)?DOCENTE[id]:null;if(!q)return;
   const[x,y,w,h]=c.vidrio,p=num(id+'.pasos'),fijo=p>1||(!vigila(j,id)&&!p),f=(t/(p?5200:11000))%1,k=fijo?.5:f<.5?f*2:2-f*2,X=Math.round(x+w/2+(k-.5)*(w+70)+(fijo?Math.sin(t/300):0)),dir=f<.5?1:-1;
   if(!fijo&&(X<x-26||X>x+w+26))return;
-  P.limpiar();Juego.personajes[q].dibujar(P,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,48,64,'rgba(14,16,40,.72)');P.x.globalCompositeOperation='source-over';
-  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#c9a85a');cx.globalAlpha=1;g.pegar(P,X-24,y+h-(c.busto||26),dir<0);cx.restore()}
+  const P=Dibujo.figura(q,{t,anda:!fijo});P.x.globalCompositeOperation='source-atop';P.r(0,0,P.w,P.h,'rgba(14,16,40,.72)');P.x.globalCompositeOperation='source-over';
+  const cx=g.x;cx.save();cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.globalAlpha=.85;g.o(X+dir*10,y+h-4,16,14,'#c9a85a');cx.globalAlpha=1;g.pegar(P,X-Dibujo.PX,y+h-(c.busto||26)-(Dibujo.PY-Juego.personajes[q].alto)+4,dir<0);cx.restore()}
 }
