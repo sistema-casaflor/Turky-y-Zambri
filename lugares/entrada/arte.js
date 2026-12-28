@@ -169,9 +169,9 @@ A.agrandar(g,179,1.05,1.18,()=>{  pieza(g,[[161.4,46,1],[195.6,43,1],[193.6,119,
   g.luz(24,78,34,'#ff9a3c',.4,1.1,5)};
 // Oscuridad con linterna. luz=[x,y] o null.
 const N=new Pincel();
-A.noche=(g,desde,luz,r=30,{calle=true,color='rgba(16,8,52,.84)'}={})=>{const x=N.x;N.limpiar();x.globalCompositeOperation='source-over';x.fillStyle=color;x.fillRect(0,0,320,160);x.globalCompositeOperation='destination-out';
+A.noche=(g,desde,luz,r=30,{calle=true,color='rgba(16,8,52,.84)'}={})=>{const x=N.x,foco=luz;desde=[desde[0]-g.ox,desde[1]];if(luz)luz=[luz[0]-g.ox,luz[1]];N.limpiar();x.globalCompositeOperation='source-over';x.fillStyle=color;x.fillRect(0,0,320,160);x.globalCompositeOperation='destination-out';
   if(luz){const[a,b]=luz,[c,d]=desde,an=Math.atan2(b-d,a-c)+Math.PI/2;x.globalAlpha=.22;N.poli([[c,d],[a+Math.cos(an)*r*.8,b+Math.sin(an)*r*.8],[a-Math.cos(an)*r*.8,b-Math.sin(an)*r*.8]],'#000');[[1.25,.25],[1,.55],[.8,.7],[.6,.9]].forEach(([k,f])=>{x.globalAlpha=f;N.o(Math.round(a),Math.round(b),Math.round(r*k),Math.round(r*k*.92),'#000')})}
-  x.globalAlpha=.3;N.e(desde[0],desde[1]-2,31,46,'#000');x.globalAlpha=.4;N.e(desde[0],desde[1]-2,24,41,'#000');if(calle){x.globalAlpha=.3;N.poli([[36,50],[96,160],[8,160],[4,50]],'#000')}x.globalAlpha=1;x.globalCompositeOperation='source-over';g.pegar(N);if(luz)g.luz(luz[0]|0,luz[1]|0,r+4|0,'#ffe08a',.35,.92,5)};
+  x.globalAlpha=.3;N.e(desde[0],desde[1]-2,31,46,'#000');x.globalAlpha=.4;N.e(desde[0],desde[1]-2,24,41,'#000');if(calle){x.globalAlpha=.3;N.poli([[36,50],[96,160],[8,160],[4,50]],'#000')}x.globalAlpha=1;x.globalCompositeOperation='source-over';g.pegar(N,g.ox);if(luz)g.luz(foco[0]|0,foco[1]|0,r+4|0,'#ffe08a',.35,.92,5)};
 
 // ---------- título: la cuadra entera ----------
 let T,TA;
@@ -189,5 +189,5 @@ A.titulo=(g,t,desde=1e5)=>{const W=i=>44+i*15.6;if(!T){T=new Pincel();const q=T,
   q.x.globalCompositeOperation='multiply';q.poli([[37,63],[267,63],[270,139],[320,139],[320,160],[0,160],[0,139],[37,139]],'#b4a8f0');q.x.globalCompositeOperation='source-over';
   q.v([[22,149],[21,100],[23,62],[34,57]],3.4,TINTA);q.v([[22,149],[21,100],[23,62],[34,57]],1.8,'#7c5cb0');pieza(q,[[31,56],[43,55],[45,60],[29,61]],'#7c5cb0',1.2);q.e(37,61,6,2.4,'#fff2b0');q.x.globalAlpha=.26;q.f([[31,61,1],[43,61,1],[78,150,1],[4,150,1]],'#ffc45c');q.x.globalAlpha=1;q.luz(38,64,40,'#ff9a3c',.7,1,8);TA=new Pincel();A.platano(TA,92,148,.6,84)}
   g.pegar(T);const k=t%9000;if(k<5200){const i=Math.floor(k/5200*14),a=W(i);g.poli([[a+.6,98],[a+10,97.8],[a+10,107],[a+.8,107]],'#ffe070');for(let n=1;n<4;n++)g.v([[a+10.6*n/4,98],[a+10.6*n/4,107]],.6,'#c86c34')}g.pegar(TA);
-  g.e(219,155,14,2,'#1c1448');g.e(253,155.6,12,2,'#1c1448');g.pegar(Dibujo.figura('tuky',{t}),216-36,155-80);g.pegar(Dibujo.figura('elisa',{t}),254-36,155.6-80,true);A.letrasTitulo(g,desde)};
+  g.e(219,155,14,2,'#1c1448');g.e(253,155.6,12,2,'#1c1448');g.pegar(Dibujo.figura('tuky',{t}),216-Dibujo.PX,155-Dibujo.PY);g.pegar(Dibujo.figura('elisa',{t}),254-Dibujo.PX,155.6-Dibujo.PY,true);A.letrasTitulo(g,desde)};
 }

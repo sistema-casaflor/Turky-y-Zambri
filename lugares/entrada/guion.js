@@ -137,10 +137,10 @@ Juego.sala('hall',{
   gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(218+i*88/(P.length-1)),y:i%2?133:128,dir:-1,si:j=>M(j,'salieron')}]))},
   fondo:(g,j)=>A.hall(g,M(j,'copas')),
   encima(g,t,j){
-    if(M(j,'salieron')&&!j.tiene('hechos3')&&!M(j,'seFue'))for(const n of['santamaria','torriani']){const q=this.gente[n];g.poli([[q.x-14,q.y-37],[q.x-3,q.y-39],[q.x-1,q.y-24],[q.x-12,q.y-22]],'#1a1030');g.poli([[q.x-13,q.y-36],[q.x-4,q.y-37.8],[q.x-2,q.y-25],[q.x-11,q.y-23]],'#fffae0');g.v([[q.x-11,q.y-33.6],[q.x-5,q.y-34.6]],1.8,'#403058');g.v([[q.x-10,q.y-29.6],[q.x-4.4,q.y-30.4]],.8,'#9c8cb8')}
+    if(M(j,'salieron')&&!j.tiene('hechos3')&&!M(j,'seFue'))for(const n of['santamaria','torriani']){const q=this.gente[n];if(q.anda)continue;g.poli([[q.x-14,q.y-37],[q.x-3,q.y-39],[q.x-1,q.y-24],[q.x-12,q.y-22]],'#1a1030');g.poli([[q.x-13,q.y-36],[q.x-4,q.y-37.8],[q.x-2,q.y-25],[q.x-11,q.y-23]],'#fffae0');g.v([[q.x-11,q.y-33.6],[q.x-5,q.y-34.6]],1.8,'#403058');g.v([[q.x-10,q.y-29.6],[q.x-4.4,q.y-30.4]],.8,'#9c8cb8')}
     if(M(j,'todoLuz'))return;
     const llegan=M(j,'planearon'),l=llegan?[120,100]:M(j,'salieron')?[272,106]:M(j,'luz')?Juego.raton:null;
-    A.noche(g,llegan?[50,104]:[j.x,104],l,llegan?82:M(j,'salieron')?48:31)},
+    A.noche(g,llegan?[50,104]:[j.x,104],l,llegan?82:M(j,'salieron')?64:31)},
   async alEntrar(j){
     if(M(j,'corrieron')||M(j,'seFue')||M(j,'escaparon'))return Revistas.seguir(j); // cerró en el medio
     if(M(j,'copas')&&!M(j,'ruido'))return ruido(j);
@@ -194,7 +194,7 @@ async function ruido(j){
 async function final(j){
   if(!M(j,'ruido'))return M(j,'copas')?ruido(j):G(j,'Meto la mano y… No. Primero reviso donde hay luz.');
   j.historia();await G(j,'¿Quién anda ahí? Les aviso que soy filósofo y puedo hacer preguntas toda la noche.');
-  j.sonar('hallazgo');j.marcar('entrada.salieron');await j.esperar(900);
+  j.sonar('hallazgo');await j.caminar(190,136);j.mirarA(1);await Revistas.asomar(j);
   await j.decir('cieri','Tuky… digo, profe. No es lo que parece.');
   await G(j,'¿Y a ustedes qué les parece que parece?');
   await j.decir('santamaria','¿Eso entra en la prueba?');

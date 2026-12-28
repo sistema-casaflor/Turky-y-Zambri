@@ -37,7 +37,7 @@ A.agrandar(g,130,1.11,1.11,()=>{    pieza(g,[[78,96],[183,96],[181,118.6],[80,11
     if(j.tiene('fusible'))return j.yo('Tengo el fusible. El conducto de ventilación llega al taller. Es una función, y esta vez va para adelante.');
     j.marcar('laboratorio.tapado');return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
   cosas:{
-    ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[287,37,20,28],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',empujar:'Se cae solo.',agarrar:'No.',usar:'Es de solo lectura.',abrir:'Se abre solo, en los recreos.'},
+    ferrando:{si:j=>!libre(j),nombre:'ruidos del otro lado',zona:[287,37,20,28],pie:[262,134],mirar:'No se ve nada. Se escuchan unas zapatillas que van, vuelven y se llevan algo por delante. Es Ferrando, de técnicas digitales.',empujar:'Se cae solo. Se acaba de escuchar.',agarrar:'Es un ruido. Ocupa cero.',usar:'Es de solo escucha.',abrir:'Mejor que ese ruido se quede del otro lado.'},
     puerta:{nombre:'puerta del laboratorio',zona:[278,26,40,92],pie:[262,132],salida:true,mirar:j=>j.yo(libre(j)?'Despejada. Por acá se pasa a computación.':'La única salida. Del otro lado se escuchan unas zapatillas.'),
       abrir:async j=>{if(!j.marca('laboratorio.paquete'))return j.yo('No me voy sin el paquete. Sigue en la pecera.');j.sonar('puerta');await j.irA('computacion',284,136,-1)}},
     conducto:{zona:[20,26,26,16],pie:[34,130]},

@@ -97,7 +97,7 @@ fases:()=>{const C=['#a86838','#241a28','#e8304c'],N=['marrón','negro','rojo'],
     if(e.elegido===i){e.elegido=null;return m.di('Lo dejo donde estaba.')}
     const k=e.elegido;[e.o[i],e.o[k]]=[e.o[k],e.o[i]];e.elegido=null;Sonido.fx('tornillo');m.di('Cambiados. Falta levantar la llave.')}})},
 
-// ---------- gimnasio: dos lamparitas ----------
+// ---------- tercer piso: dos lamparitas ----------
 // En paralelo cada una recibe los 220 y alumbra a pleno. En serie se los reparten: alumbran poco y desde el pasillo no se ve.
 // Devuelve 'fuerte' o 'suave'.
 lamparas:()=>{const B={F:[34,52],N:[34,96],a:[134,92],b:[172,92],c:[236,92],d:[274,92]},NOMBRE={F:'vivo de la línea',N:'neutro de la línea',a:'primera lámpara, izquierda',b:'primera lámpara, derecha',c:'segunda lámpara, izquierda',d:'segunda lámpara, derecha'};
@@ -124,7 +124,7 @@ lamparas:()=>{const B={F:[34,52],N:[34,96],a:[134,92],b:[172,92],c:[236,92],d:[2
     if(r.corto){Sonido.fx('trueno');return m.di('¡Pum! Vivo con neutro, sin nada en el medio. Saltó la térmica. La térmica es lo único que mantienen.')}
     e.on=1;Sonido.fx('agarrar');
     if(!r.l[0]&&!r.l[1]){m.di('Nada. La corriente tiene que salir del vivo, pasar por la lámpara y volver al neutro.');await m.esperar(700);e.on=0;return}
-    if(r.l[0]===1||r.l[1]===1){m.di((r.l[0]&&r.l[1]?'En paralelo: 220 para cada una.':'Una sola, con los 220.')+' A pleno. Se ve hasta de la estación. Con esto, Rizo sube.');await m.esperar(3000);return m.fin('fuerte')}
+    if(r.l[0]===1||r.l[1]===1){m.di((r.l[0]&&r.l[1]?'En paralelo: 220 para cada una.':'Una sola, con los 220.')+' A pleno. Se ve hasta de la estación. Con esto, Rizzo sube.');await m.esperar(3000);return m.fin('fuerte')}
     m.di('En serie: se reparten los 220 y alumbran poquito. Se ve el piso. Desde el pasillo, no se ve nada.');await m.esperar(3000);m.fin('suave')}})},
 
 // ---------- computación: la PC y el mensaje en clave ----------

@@ -7,8 +7,8 @@ const LEPRUS={
   laboratorio:{nombre:'LABORATORIO',pasa:'En el laboratorio, los displays empezaron a contar para atrás. Ferrando los está retando de a uno.'},
   taller:{nombre:'TALLER',pasa:'En el taller, la máquina del pañol contesta «una cosa es una cosa». Tuky le dijo «y otra cosa es otra cosa». Van a estar un rato.'},
   preceptoria:{nombre:'PRECEPTORIA',pasa:'En preceptoría, la cuota de equipamiento figura en cero pesos. Joan la está corrigiendo a mano, alumno por alumno.'},
-  patio:{nombre:'PATIO',pasa:'En el patio, el parlante dice «amén» cada cuatro segundos. Rizo le contesta siempre.'},
-  gimnasio:{nombre:'GIMNASIO',pasa:'En la obra, un cartel luminoso avisa que el gimnasio se inaugura mañana. Rizo está dando las gracias.'}};
+  patio:{nombre:'PATIO',pasa:'En el patio, el parlante dice «amén» cada cuatro segundos. Rizzo le contesta siempre.'},
+  tercero:{nombre:'TERCER PISO',pasa:'En la obra, un cartel luminoso avisa que el tercer piso se inaugura mañana. Rizzo está dando las gracias.'}};
 // una computadora de 1998: monitor de tubo y teclado
 const Puesto=(g,x,y,k)=>{const {pieza,TINTA}=A,P=l=>l.map(([a,b,c])=>[x+a*k,y+b*k,c]);pieza(g,P([[8,24],[20,24],[23,31],[5,31]]),'#b8ac9c',1.2);pieza(g,P([[0,1],[27,0],[27.6,24],[.6,25]]),'#e8e0d0',1.5);g.poli(P([[23,.6],[27,.2],[27.4,23.6],[23.4,24]]),'#b8ac9c');
   const v=P([[3,4],[21.6,3.4],[21.6,19],[3.4,19.6]]).map(p=>[p[0],p[1],1]);pieza(g,v,'#1c3468',1.2);g.en(v,()=>g.poli(P([[13,2],[18,2],[9,21],[4,21]]),'#34549c'));g.e(x+24.6*k,y+21*k,.9,.9,'#2cd070')};
@@ -43,7 +43,7 @@ A.agrandar(g,254,1.1,1.1,()=>{    Aula.mesa(g,238,97,33,18,'#e8a058','#7c3c58');
     await j.decir('elisa','No hay nadie. Lo digo en voz alta, por si alguien pregunta.')},
   pista:async j=>j.yo(j.quien==='larralde'?(j.marca('laboratorio.salvo')?'Mi paquete está fichado. Más oficial que eso, no hay.':'El fichero de disquetes no lo abre nadie. Mi paquete va ahí, pero con luz: hay que leer las letras.'):pistaBato(j)),
   cosas:{
-    elisa:{nombre:'Elisa, del otro lado',zona:[9,37,20,28],pie:[62,134],mirar:'Zambri. Vigila el pasillo con un libro abierto. En el libro hay una lupa, y en la lupa, un mapa. No pregunto.',con:{paquete:dejar},empujar:'Ni en un cuento fantástico.',agarrar:'No.',usar:'Zambri no se usa. Se cita, con fecha.'},
+    elisa:{nombre:'ruidos del otro lado',zona:[9,37,20,28],pie:[62,134],mirar:'No se ve a nadie. Se escucha pasar una página, y después una tos muy educada. Es Zambri.',con:{paquete:dejar},empujar:'Ni en un cuento fantástico.',agarrar:'Un ruido no se agarra. Se escucha.',usar:'Zambri no se usa. Se cita, con fecha.'},
     puerta:{nombre:'puerta de computación',zona:[0,26,38,92],pie:[72,132],salida:true,mirar:'La puerta principal. Del otro lado hay una profesora de historia. O sea, siglos de vigilancia.',con:{paquete:dejar}},
     regalo:{si:falta,nombre:'el regalo',zona:[36,102,22,20],pie:[70,132],mirar:'Un paquete contra la puerta, con tapa en griego. Si fuera Zambri, no me podría resistir.',agarrar:async j=>{if(j.quien!=='santamaria')return j.yo('Es la trampa de Bato. No la toco.');j.marcar('computacion.regalo',false);j.dar('paquete');await j.yo('Me lo llevo de vuelta. Un narrador también se arrepiente.')}},
     pasillo:{nombre:'puerta al laboratorio',zona:[284,26,34,92],pie:[288,134],salida:true,mirar:'Comunica con el laboratorio, por adentro. Compartían un cable.',abrir:async j=>{if(!j.marca('laboratorio.libre'))return j.yo('Por ahí anda Ferrando, contando en voz alta. Va por once mil. En binario, es menos.');if(j.quien!=='larralde'&&!j.marca('laboratorio.salio'))return j.yo('Ferrando se fue. Espero acá: el que tiene que llegar es Larry. Es lo que pide el capítulo.');j.sonar('puerta');await j.irA('laboratorio',258,134,-1)}},
