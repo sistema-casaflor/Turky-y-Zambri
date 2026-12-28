@@ -60,8 +60,8 @@ Juego.personaje('ferrando',{nombre:'Ferrando',color:'#a0ffb0',alto:70,dibujar(p,
     const q=guino(t,2)?1:0;ojo(p,6.4,-11,2.4,3.1,null,{parp:q,piel:pi,mira:.3,pup:1});ojo(p,.8,-11,3,3.5,null,{parp:q,piel:pi,mira:.5,pup:1});p.v([[-2,-15.6],[.6,-17],[2.8,-16]],1.3,'#7c5444');p.v([[5,-16],[7,-16.8],[8.8,-15.4]],1.3,'#7c5444');
     boca(p,4.6,-3.4,habla,{w:5.4});p.fs([[4,-9],[6.4,-9.4],[11,-7],[10,-4.6],[4.6,-5]],'#ffb498',ps,.5,-.9)});
   brazo(p,[-6,-42.6+Y],[-10+sw*.4,-34+Y],habla&&Math.floor(t/380)%2?[-1,-39+Y]:[-8+sw,-24+Y],{tela:c,piel:pi,g:5,filo:FILO});p.v([[-7.6,-41+Y],[-11+sw*.4,-34+Y]],.9,'#fffdf2')}});
-// Rizo, el cura, que da catequesis: bajito, regordete, colorado, pelo negro.
-Juego.personaje('rizo',{nombre:'Rizo',color:'#fff3b0',alto:51,dibujar(p,{t,habla,anda}){
+// Rizzo, el cura, que da catequesis: bajito, regordete, colorado, pelo negro.
+Juego.personaje('rizo',{nombre:'Rizzo',color:'#fff3b0',alto:51,dibujar(p,{t,habla,anda}){
   const f=ciclo(t,anda,75),Y=f===null?(Math.sin(t/720)>.3?-.4:0):-Math.abs(Math.sin(f))*1.4,sw=f===null?0:Math.sin(f)*3,c='#4c3c78',s='#2a1e4c',pi='#f48c74',ps='#c05060';
   brazo(p,[9,-26+Y],[12,-20+Y],[11-sw,-13+Y],{tela:s,piel:ps,g:4.8});
   piernas(p,f,{alto:10,sep:4,g:5.6,c:'#3c2c60',s:'#24183e',pie:'#38203c',pieS:'#1e1030',largo:9,paso:4});
