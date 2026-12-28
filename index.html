@@ -17,6 +17,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Pixelify+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="lugares/revistas/revistas.css">
 </head>
 <body>
 <main>
@@ -31,13 +32,17 @@
   </div>
   <section id="abajo">
     <p id="frase">&nbsp;</p>
+    <div id="caras" role="group" aria-label="Elegir personaje" hidden></div>
     <div id="panel" hidden><div id="verbos"></div><div id="inv" aria-label="Inventario"></div></div>
     <div id="opciones" hidden></div>
     <div id="final" hidden></div>
+    <button id="volver" hidden>Seguir recorriendo</button>
     <nav><button id="pista">Filosofar (pista)</button><button id="ver">Ver objetos</button><button id="pausar">Pausa</button><button id="abrir-menu">Menú</button><button id="sonido">Sonido: sí</button><button id="reiniciar">Reiniciar</button></nav>
   </section>
 </main>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menú del juego" hidden><div></div></div>
+<!-- El visor de las revistas va antes del motor -->
+<script src="lugares/revistas/visor.js"></script>
 <script src="motor/dibujo.js"></script>
 <script src="motor/sonido.js"></script>
 <script src="motor/motor.js"></script>
@@ -47,15 +52,23 @@
 <script src="lugares/entrada/arte.js"></script>
 <script src="lugares/entrada/guion.js"></script>
 <script src="lugares/entrada/revistas.js"></script>
-<!-- Lugar 2: libre -->
+<!-- Dibujos que comparten los lugares, y los otros profesores -->
+<script src="lugares/comun.js"></script>
 
-<!-- Lugar 3: libre -->
+<!-- Lugar 2: taller -->
+<script src="lugares/taller/guion.js"></script>
 
-<!-- Lugar 4: libre -->
+<!-- Lugar 3: laboratorio -->
+<script src="lugares/laboratorio/guion.js"></script>
 
-<!-- Lugar 5: libre -->
+<!-- Lugar 4: biblioteca -->
+<script src="lugares/biblioteca/guion.js"></script>
 
-<!-- Lugar 6: libre -->
+<!-- Lugar 5: patio -->
+<script src="lugares/patio/guion.js"></script>
+
+<!-- Lugar 6: preceptoria -->
+<script src="lugares/preceptoria/guion.js"></script>
 
 <!-- Fin de los lugares -->
 <script src="creditos.js"></script>

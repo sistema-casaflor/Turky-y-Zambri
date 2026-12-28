@@ -9,7 +9,9 @@ const J={salas:{},objetos:{},personajes:{}};
 J.sala=(i,d)=>J.salas[i]=d;J.objeto=(i,d)=>J.objetos[i]=d;J.personaje=(i,d)=>J.personajes[i]=d;
 
 const CLAVE='tuky-y-zambri';
-const nuevo=()=>({sala:null,x:0,y:0,dir:1,inv:[],marcas:{}});
+// quien: a quién se maneja. otros: dónde quedaron los demás, con sus cosas. grupo: los que se pueden elegir abajo.
+// Las marcas son de todos: lo que hace uno, lo saben todos los lugares.
+const nuevo=()=>({sala:null,x:0,y:0,dir:1,inv:[],marcas:{},quien:'tuky',otros:{},grupo:null});
 let E=nuevo(),verbo=null,item=null,sobre=null,ocupado=false,avanzar=null,habla=null,modo='titulo',fondo=null,claveFondo='',caminando=null,flash=0,cerca=null,corte=0;
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=$('escena'),cx=cv.getContext('2d'),g=new Pincel();
@@ -35,7 +37,7 @@ const MENU=[
   ['Continuar',()=>{abrirMenu(null);if(modo==='titulo'&&leer())$('seguir').click()}],
   ['Atajos',()=>abrirMenu('atajos')],
 ];
-const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente']];
+const ATAJOS=[['Punto  ( . )','Pasar rápido el diálogo'],['Espacio','Poner y sacar la pausa'],['Esc','Abrir y cerrar este menú'],['Clic derecho','Mirar algo directamente'],['1 a 5','Cambiar de personaje, cuando se pueda']];
 const PAGINAS={
   principal:()=>['Menú',[],MENU],
   atajos:()=>['Atajos',ATAJOS.map(([k,t])=>{const d=document.createElement('p'),b=document.createElement('kbd');b.textContent=k;d.append(b,t);return d}),[['Volver',()=>abrirMenu('principal')]]],
@@ -57,7 +59,8 @@ $('abrir-menu').onclick=()=>abrirMenu('principal');
 let guardado='',ultimo=0;
 const enPartida=()=>(modo==='juego'||modo==='creditos')&&!!E.sala;
 const guardar=()=>{if(!enPartida())return;const s=JSON.stringify(E);if(s===guardado)return;try{localStorage.setItem(CLAVE,s);guardado=s}catch{}};
-const completar=d=>d&&J.salas[d.sala]?{...nuevo(),...d,inv:(d.inv||[]).filter(o=>J.objetos[o]),marcas:d.marcas||{}}:null;
+const conocidos=inv=>(inv||[]).filter(o=>J.objetos[o]);
+const completar=d=>d&&J.salas[d.sala]?{...nuevo(),...d,inv:conocidos(d.inv),marcas:d.marcas||{},otros:Object.fromEntries(Object.entries(d.otros||{}).map(([k,o])=>[k,{...o,inv:conocidos(o.inv)}]))}:null;
 const leer=()=>{for(const c of[CLAVE,'cuatro-del-fondo'])try{const d=completar(JSON.parse(localStorage.getItem(c)));if(d)return d}catch{}return null};
 const sePuedeGuardar=()=>{try{localStorage.setItem(CLAVE+'-prueba','1');localStorage.removeItem(CLAVE+'-prueba');return true}catch{return false}};
 const borrarPartida=()=>{guardado='';for(const c of[CLAVE,'cuatro-del-fondo'])try{localStorage.removeItem(c)}catch{}};
@@ -70,6 +73,18 @@ const ayuda=()=>{$('frase').textContent=AYUDA};
 // ---------- lo que usa cada guión ----------
 const j={
   get x(){return E.x},
+  // ---------- varios personajes ----------
+  get quien(){return E.quien},
+  // habla el que se está manejando
+  yo:t=>j.decir(E.quien,t),
+  // ¿está en este lugar? (sirve para el que se maneja y para los demás)
+  esta:(q,s=E.sala)=>q===E.quien?E.sala===s:E.otros[q]?.sala===s,
+  // le pasa una cosa a otro, si está en ese lugar
+  pasar:(o,a,s)=>{if(!E.inv.includes(o)||!j.esta(a,s))return false;E.otros[a].inv.push(o);j.quitar(o);return true},
+  // arma el grupo que se puede elegir: {id:{sala,x,y,dir,inv}}
+  grupo:g=>{E.otros={...E.otros,...g};E.grupo=Object.keys(g);guardar()},
+  // pasa a manejar a otro
+  async cambiar(a){if(a===E.quien||!J.salas[E.otros[a]?.sala])return;await j.fundido(()=>{const{sala,x,y,dir,inv}=E,o=E.otros[a];delete E.otros[a];E.otros[E.quien]={sala,x,y,dir,inv};Object.assign(E,{dir:1,inv:[]},o,{quien:a});modo='juego';caminando=null;sobre=null;Sonido.ambiente(val(J.salas[E.sala].ambiente)||{});pintarInv();guardar();vista()});await sala().alEntrar?.(j)},
   marca:m=>!!E.marcas[m],
   marcar:(m,v=true)=>{E.marcas[m]=v;guardar()},
   // suma uno y devuelve cuántas veces pasó
@@ -105,24 +120,27 @@ const NADA={
   agarrar:['Eso es de la cooperadora.','No me entra en el saco.'],
   usar:['No se me ocurre para qué.','Soy de los que rompen las cosas en teoría y en la práctica.'],
   abrir:['No se abre. Está en su derecho.'],
-  hablar:['Le hago preguntas, como Sócrates. No contesta, como mis alumnos.','Le hablo. Me presta más atención que mis pacientes.','No contesta. Igual que en los orales.'],
+  hablar:['Le hago preguntas, como Sócrates. A él por lo menos le contestaban.','Le hablo. Me presta más atención que mis alumnos.','No contesta. Igual que en los orales.'],
   empujar:['Santo Tomás habla de un primer motor que mueve todo sin moverse. Yo hago fuerza y no muevo nada.','No se mueve. Yo casi sí.','Si lo empujo, se cae. Si se cae, fui yo. Prefiero no empezar.'],
-  con:['Aristóteles hizo diez categorías y esto no entra en ninguna.','No. No tienen química. Ni terapia de pareja.','Son dos cosas que no se conocen y prefieren seguir así.','Es posible. Pero lo tendría que hacer otro.']
+  con:['Aristóteles hizo diez categorías y esto no entra en ninguna.','No. Empédocles decía que las cosas se juntan por amor. Estas dos, no.','Son dos cosas que no se conocen y prefieren seguir así.','Es posible. Pero lo tendría que hacer otro.']
 };
+// Cada personaje puede tener sus propias respuestas: Juego.respuestas('cieri',{mirar:[...],con:[...]})
+const NADAS={};J.respuestas=(q,d)=>NADAS[q]=d;
+const nada=v=>NADAS[E.quien]?.[v]||NADA[v];
 const vueltas={};
 const rotar=(k,a)=>a[(vueltas[k]=(vueltas[k]??-1)+1)%a.length];
-const responder=async(k,r)=>{r=Array.isArray(r)?rotar(k,r):r;if(typeof r==='function')await r(j);else await j.decir('tuky',r)};
+const responder=async(k,r)=>{r=Array.isArray(r)?rotar(k,r):r;if(typeof r==='function')await r(j);else await j.yo(r)};
 const correr=async f=>{if(ocupado)return;ocupado=true;document.body.classList.add('ocupado');try{await f()}finally{ocupado=false;document.body.classList.remove('ocupado');if(modo==='juego')guardar();frase()}};
 J.correr=correr;
 const cosas=()=>Object.entries(sala().cosas).filter(([,c])=>!c.si||c.si(j));
 async function actuar(id){const c=sala().cosas[id],v=verbo||(c.salida?'abrir':'mirar'),it=item;verbo=null;item=null;pintarVerbos();
   await correr(async()=>{const [px,py]=val(c.pie);await j.caminar(px,py);const z=val(c.zona);if(Math.abs(z[0]+z[2]/2-E.x)>3)E.dir=z[0]+z[2]/2>E.x?1:-1;
     if(await sala().antes?.(j,id,v,it))return;
-    if(it)await responder(id+it,c.con?.[it]||J.objetos[it].con?.[id]||J.objetos[it].conNada||NADA.con);
-    else await responder(id+v,c[v]||NADA[v])})}
+    if(it&&c.conTodo&&!c.con?.[it])await c.conTodo(j,it);else if(it)await responder(id+it,c.con?.[it]||J.objetos[it].con?.[id]||J.objetos[it].conNada||nada('con'));
+    else await responder(id+v,c[v]||nada(v))})}
 function tocarItem(id){if(ocupado)return;const o=J.objetos[id];
-  if(item&&item!==id){const a=item;item=null;verbo=null;pintarVerbos();correr(()=>responder(a+id,J.objetos[a].con?.[id]||o.con?.[a]||NADA.con));return}
-  if(verbo&&verbo!=='usar'){const v=verbo;verbo=null;pintarVerbos();correr(()=>responder(id+v,o[v]||(v==='abrir'?o.mirar:v==='agarrar'?'Ya lo tengo.':NADA[v])));return}
+  if(item&&item!==id){const a=item;item=null;verbo=null;pintarVerbos();correr(()=>responder(a+id,J.objetos[a].con?.[id]||o.con?.[a]||nada('con')));return}
+  if(verbo&&verbo!=='usar'){const v=verbo;verbo=null;pintarVerbos();correr(()=>responder(id+v,o[v]||(v==='abrir'?o.mirar:v==='agarrar'?'Ya lo tengo.':nada(v))));return}
   if(item===id){item=null;correr(()=>responder(id+'mirar',o.mirar));pintarVerbos();return}
   verbo='usar';item=id;pintarVerbos()}
 
@@ -132,10 +150,15 @@ function frase(){let t='';if(modo==='juego'&&!ocupado){const n=sobre&&sala().cos
   if(item)t=`Usar ${J.objetos[item].nombre} con ${n||'…'}`;else if(verbo)t=`${VERBOS.find(v=>v[0]===verbo)[1]} ${n||'…'}`;else t=n||'Tocá algo para mirarlo, o elegí un verbo'}$('frase').textContent=t||'\u00a0'}
 function pintarVerbos(){document.querySelectorAll('#verbos button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===verbo));document.querySelectorAll('#inv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===item));frase()}
 function pintarInv(){const n=$('inv');n.replaceChildren();E.inv.forEach(id=>{const o=J.objetos[id],b=document.createElement('button'),p=new Pincel(24,24);o.icono(p);b.append(p.c);b.dataset.o=id;b.title=o.nombre;b.setAttribute('aria-label',o.nombre);b.onclick=()=>tocarItem(id);b.onpointerenter=()=>{if(!ocupado&&!item)$('frase').textContent=o.nombre};b.onpointerleave=()=>{if(!ocupado)frase()};n.append(b)});pintarVerbos()}
-function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habla.quien];let x,y;if(habla.quien==='tuky'){x=E.x;y=E.y-p.alto}else{const q=sala().gente?.[habla.quien];x=q?q.x:160;y=q?q.y-p.alto:40}
+function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habla.quien];let x,y;if(habla.quien===E.quien){x=E.x;y=E.y-p.alto}else{const o=E.otros[habla.quien],q=o?.sala===E.sala?o:sala().gente?.[habla.quien];x=q?q.x:160;y=q?q.y-p.alto:40}
   const W=cv.clientWidth,H=cv.clientHeight,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(6,Math.min(W-w-6,x/320*W-w/2))+'px';d.style.top=Math.max(4,y/160*H-h-4)+'px'}
-function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t;$('panel').hidden=t||m;$('final').hidden=!m;$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
-function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:w<600?250:172;const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
+function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?250:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+// Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 5.
+const cambiarA=q=>{if(!ocupado&&modo==='juego'&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;correr(()=>j.cambiar(q))}};
+function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=new Pincel(48,64),c=new Pincel(24,20);d.dibujar(p,{t:200});c.x.drawImage(p.c,-12,-(62-d.alto-1));b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
+$('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};
+addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&E.grupo&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)cambiarA(E.grupo[e.key-1])});
 addEventListener('resize',()=>{medir();if(pausa)ubicarPausa()});
 J.raton=[160,80];
 const punto=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*160]};
@@ -163,10 +186,10 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
   if(modo==='titulo')J.dibujarTitulo(g,t);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
-    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j))l.push({id:'tuky',x:E.x,y:E.y,dir:E.dir});l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id==='tuky'?!!caminando:!!q.anda,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
+    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j))l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q});l.sort((a,b)=>a.y-b.y);
+    for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
     s.encima?.(g,t,j);if(cerca)cerca(g,t-corte);
-    if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien==='tuky')ubicarVoz()}
+    if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien===E.quien)ubicarVoz()}
   cx.drawImage(g.c,0,0);requestAnimationFrame(cuadro)}
 
 const seguir=async d=>{J.alSeguir?.(d);E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};

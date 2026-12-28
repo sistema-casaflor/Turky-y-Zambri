@@ -59,12 +59,8 @@ nav button:hover{color:var(--oro)}
 body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{display:none}
 /* papeles en primer plano */
 #tarjeta{position:absolute;left:50%;top:50%;width:70cqw;transform:translate(-50%,-50%) rotate(-1.2deg);color:#23283c;font-size:clamp(13px,2.5cqw,30px);line-height:1.2}
-.pruebas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
-.pruebas div{background:#f3f1e4 repeating-linear-gradient(#0000 0 1.5cqw,#b9cbe0 1.5cqw 1.7cqw);border-left:.4cqw solid #d98a8a;padding:1cqw;box-shadow:.8cqw .8cqw 0 #07050f99;text-align:center;font-size:max(10px,1.8cqw)}
-.pruebas div:nth-child(even){transform:translateY(1.6cqw) rotate(2deg)}
-.pruebas b{display:block;font:400 11cqw/1.15 Limelight,serif;color:#2c4c9c}
 #tarjeta.revista{width:max-content;display:flex;gap:2cqw}
-#tarjeta.revista img{height:44cqw;image-rendering:pixelated;box-shadow:.8cqw .8cqw 0 #07050f99}
+#tarjeta.revista img{height:44cqw;aspect-ratio:1240/1800;background:#eee;box-shadow:.8cqw .8cqw 0 #07050f99}
 #tarjeta.revista img:nth-child(2){transform:translateY(1cqw) rotate(2.4deg)}
 #tarjeta.revista:has(img+img) img{height:36cqw}
 @media(max-width:599px){
@@ -80,3 +76,12 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .lado #opciones{grid-template-columns:minmax(0,1fr)}.lado #frase{font-size:15px}.lado #opciones button{font-size:16px}
 @media(prefers-reduced-motion:reduce){#telon{transition:none}}
 @media(min-width:600px){#titulo div{align-self:flex-start;margin-left:4cqw}}
+/* las caras para elegir personaje */
+#caras{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:0 8px 6px}
+#caras button{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 4px;background:var(--violeta);font-size:17px;overflow:hidden}
+#caras canvas{height:50px;align-self:end}
+#caras button:hover{background:#3d3266}
+#caras button[aria-pressed=true]{background:var(--oro);color:var(--noche);font-weight:600}
+#volver{display:block;margin:4px auto;background:#a8323a;color:#fff3d6;font-weight:600;box-shadow:inset 0 3px #d25a50,inset 0 -3px #6d1c2c}
+@media(max-width:599px){#caras button{flex-direction:column;gap:0;font-size:13px;line-height:1}#caras canvas{height:38px;align-self:center}}
+.lado #caras button{font-size:0;gap:0}.lado #caras canvas{height:36px;align-self:center}

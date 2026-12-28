@@ -16,7 +16,8 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
-- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los cinco hasta que llegan los profesores.
+- `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
 ## Teclas
@@ -54,7 +55,7 @@ Juego.sala('patio', {
 3. Para llegar desde otro lugar: `await j.irA('patio')`. Para verlo sin jugar todo, abrir el juego y escribir `Juego.api.irA('patio')` en la consola del navegador.
 4. `lugares/entrada/` es el ejemplo completo: diálogos con opciones, objetos que se combinan y dibujo.
 
-Un texto suelto lo dice Tuky. Una lista de textos va rotando. Una función es una escena.
+Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotando. Una función es una escena.
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
 
@@ -71,6 +72,18 @@ npm test
 Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa, menú y partida guardada. También corre solo en cada Pull Request.
 Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un acertijo, hay que actualizar `pruebas/jugar.cjs`.
 
+## Varios personajes
+
+Desde la fuga se maneja a los cinco: abajo aparecen las caras (`#caras`), y con las teclas `1` a `5` también se cambia.
+
+- `j.yo('texto')` lo dice el personaje que se esté manejando. `j.quien` es su nombre interno (`'cieri'`, `'fridel'`…).
+- `j.esta('fridel', 'patio')` dice si alguien está en un lugar. `j.pasar('fusible', 'torriani', 'taller')` le da un objeto, si está ahí.
+- Cada uno tiene su inventario. Las marcas (`j.marcar`) son de todos: así lo que hace uno cambia el lugar de otro.
+- Las respuestas propias de cada personaje cuando no pasa nada especial están en `lugares/comun.js` (`Juego.respuestas`), junto con los dibujos que se comparten (`Aula`), el conducto y dónde empieza cada uno (`Juego.repartir`).
+- En una cosa, `conTodo:(j,objeto)=>…` recibe cualquier objeto que le usen encima.
+
+El ejemplo para copiar: `lugares/laboratorio/guion.js` y `lugares/taller/guion.js`.
+
 ## La partida guardada
 
 Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena, sacar un objeto (`j.quitar`) recién cuando ya no haga falta: si alguien cierra en el medio, vuelve a ese punto. `pruebas/guardado.cjs` lo controla.
@@ -78,17 +91,30 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 ## Reglas de la casa
 
 - Los profesores son personajes de ficción: se usan solo los apodos y nombres del juego, nunca apellidos reales.
-- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las travesuras de 6to.
-- Elisa habla de los griegos. Tuky cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
+- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de 6to.
+- Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
 
 ## Lo que ya se sabe de la historia
 
-- Es 1998, de noche. Tuky entra a buscar las pruebas de sexto. Elisa espera en el auto.
-- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron. Fridel, el quinto, entregó la suya en blanco.
-- Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
-- Alguien tocó el timbre, y estaban todos en el hall.
-- Los chicos tenían las tres revistas "Hechos", hechas por ellos en el taller. No hay copias. Por ahora se ve solo la tapa, dibujada en `revistas.js`.
-- Tuky las encuentra, se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, y se las lleva. El chiste es el error técnico, nunca la vida de los profesores. Elisa sale en el auto a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis), por el camino más largo.
-- Los cinco escapan, cada uno por su lado, para recuperarlas. Ahí termina lo hecho. Los apodos Bit y Amén son provisorios.
+- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto la iba a dejar abajo de los pupitres. Lo dice apenas entra.
+- Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
+- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los cinco, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
+- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca y la preceptoría". Se escapan al patio.
+- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar al Dire (alto y pelado), a Bit (técnicas digitales, más gordo, de traje y corbata, pelo negro corto) y a Amén (catequesis, bajito, regordete, piel colorada, pelo negro). Esos apodos son provisorios.
+- Entran todos con el colegio a oscuras y ahí empieza el juego de los cinco. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
+- La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
+- En la planta baja están la preceptoría, dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
+- Hay un paquete de copias en cada lugar, con un profesor cuidando la puerta "de frente". En principio nadie pasa. Nadie pierde por tardar.
+
+| Lugar | Lo continúa | Cuida | El paquete termina en |
+|---|---|---|---|
+| preceptoría | Cieri | el Dire | trámites pendientes, con sello |
+| patio | Fridel | Amén | el mástil |
+| laboratorio | Larralde | Bit | el fichero de la biblioteca |
+| biblioteca | Santamaría | Elisa | la cartera de Elisa |
+| taller | Torriani | Tuky | la pared de cartón |
+
+- La ayuda entre dos, ya hecha: Larralde manda un fusible por el conducto, Torriani prende el torno, Bit va a ver y Larralde sale a la biblioteca.
+- Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
+- Las que sacó Tuky están bajo llave en la sala de profesores, que todavía no existe.
 - Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
-- Quién fue y qué hay en el álef lo deciden entre los cinco.

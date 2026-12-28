@@ -66,7 +66,8 @@ const pibe=(n,color,rasgos)=>{const {h=0,ancho=0,pelo='#2a1c1c',piel='#e2a880',s
   p.r(20,Y+3,10,9,piel);p.r(21,Y+12,8,1,piel);p.r(30,Y+7,1,2,piel);p.r(20,Y+5,2,6,sombra);if(w)p.r(22,Y+12,8,1,piel);
   p.r(20,Y,10,3,pelo);p.r(19,Y+1,2,7,pelo);
   for(const x of[23,27]){p.r(x,Y+5,3,2,'#f7f6ea');p.r(x+1,Y+5,1,2,ojos);p.r(x,Y+4,3,1,'#3a261c')}
-  extra?.(p,Y,pelo,piel);p.r(25,Y+10,4,habla?2:1,'#7c2f35');contorno(p,'#0c0a18')}})};
+  extra?.(p,Y,pelo,piel);p.r(25,Y+10,4,habla?2:1,'#7c2f35');contorno(p,'#0c0a18')}});Juego.personajes[n].apodo=APODOS[n]};
+const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos'};
 const CELESTE='#2f8fe0';
 // Lean: el más alto, rubio, pelo hasta los hombros.
 pibe('cieri','#9fe0ff',{h:7,pelo:'#d9b04e',piel:'#ecbb94',ojos:CELESTE,extra:(p,Y,c)=>{p.r(18,Y+1,4,15,c);p.r(17,Y+8,2,7,c);p.r(20,Y-1,9,2,c);p.r(21,Y,6,1,'#f2d684');p.r(19,Y+4,1,11,'#b08a34');p.r(28,Y+1,3,2,c)}});
