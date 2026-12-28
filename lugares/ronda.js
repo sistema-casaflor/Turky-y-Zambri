@@ -24,7 +24,7 @@ const docente=(j,s)=>j.marca(s+'.ferrando')?'ferrando':vigila(j,s)?DOCENTE[s]:nu
 const calma=(j,s)=>{for(const m of['luz','pasos','ferrando'])if(j.marca(s+'.'+m))j.marcar(s+'.'+m,false)};
 const donde=()=>Juego._().E.sala;
 
-const Ronda=window.Ronda={CASA,
+const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a alguien a dirección, hasta que cierra con llave
   // ¿está prendida la luz? Si no, dice por qué hace falta.
   async hayLuz(j,texto){if(j.marca(donde()+'.luz'))return true;await j.yo(texto);return false},
   async ruido(j,quien){const s=donde();if(quien)j.marcar(s+'.'+quien);const d=docente(j,s);if(!d)return;j.marcar(s+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Viene para acá. Hay que esconderse.')},
@@ -73,7 +73,7 @@ async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
   entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
   if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
   if(j.tiene('llaveDireccion')){j.quitar('llaveDireccion');j.marcar('direccion.llave',false);await j.narrar('Le sacan la llave y la vuelven a colgar en dirección. Bien alta.')}
-  j.marcar('volver.'+j.quien,s);await j.irA('direccion')}
+  j.marcar('volver.'+j.quien,s);Ronda.trae=d;try{await j.irA('direccion')}finally{Ronda.trae=null}}
 
 // ---------- el conducto une todos los lugares ----------
 const comoEsta=(j,q)=>{const m=k=>j.marca(k);
@@ -82,7 +82,7 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
     torriani:m('taller.salvo')?'La pared quedó como nueva. Mejor que nueva.':m('taller.torno')?'El torno gira. Tuky está en éxtasis.':m('taller.fusible')?'Ya tengo tensión.':'Acá no anda nada. Falta un fusible. Larry tiene una cajonera entera.',
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
     santamaria:m('biblioteca.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
-    fridel:m('patio.salvo')?'Arriba, atrás de la bandera.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
+    fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
     marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
   const[k]=await j.elegir([['estan','¿Cómo están todos?'],!j.marca('laboratorio.libre')&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
@@ -106,7 +106,8 @@ async function mandar(j,o){const n=Juego.objetos[o].nombre;if(o==='paquete')retu
 
 // ---------- dibujo ----------
 const S=new Pincel();
-function oscuridad(g,t,j,id){const E=Juego._().E,dir=E.dir,[mx,my]=Juego.personajes[E.quien].mano||[9,-24],x=E.x+dir*mx,y=E.y+my;
+const quienEntra=id=>id==='direccion'?Ronda.trae:entra;
+function oscuridad(g,t,j,id){const entra=quienEntra(id);const E=Juego._().E,dir=E.dir,[mx,my]=Juego.personajes[E.quien].mano||[9,-24],x=E.x+dir*mx,y=E.y+my;
   if(!j.marca(id+'.luz')){
     const q=entra&&Juego.salas[id].gente?.[entra],color=Juego.salas[id].penumbra||'rgba(16,8,52,.78)';
     A.noche(g,q?[q.x,q.y-24]:[x,y],q?[160+Math.sin(t/700)*(q.x>160?100:110),96+Math.sin(t/430)*20]:oculto?null:Juego.raton,q?36:32,{calle:false,color});

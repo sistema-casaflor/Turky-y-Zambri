@@ -121,13 +121,14 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
-- En la planta baja están la preceptoría, dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
+- En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
+- El patio es techado y cerrado, un rectángulo largo como una cancha de básquet. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, un poco a la derecha, el kiosco. Nada más.
 - Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
 
 | Lugar | Lo continúa | Merodea | El paquete termina en |
 |---|---|---|---|
 | preceptoría | Cieri | Joan | trámites pendientes, con sello |
-| patio | Fridel | Rizo | el mástil |
+| patio | Fridel | Rizo | atrás del tablero de básquet |
 | laboratorio | Larralde | Ferrando | el fichero de la biblioteca |
 | biblioteca | Santamaría | Elisa | la cartera de Elisa |
 | taller | Torriani | Tuky | la pared de cartón |
