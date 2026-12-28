@@ -208,18 +208,18 @@ function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habl
 function cabezas(){if(modo!=='juego')return[];const s=sala(),l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>[id,q.x,q.y]);
   if(!s.sinTuky?.(j)){l.push([E.quien,E.x,E.y]);for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push([q,E.otros[q].x,E.otros[q].y])}
   return l.map(([q,x,y])=>[x-cam,y-J.personajes[q].alto])}
-function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t||presenta!==null;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;$('completa').hidden=!Pantalla.puede;$('completa').textContent=Pantalla.activa?'Salir de pantalla completa':'Pantalla completa';$('como-icono').hidden=!Pantalla.faltaIcono;document.body.dataset.modo=modo;pintarCaras();$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
+function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t||presenta!==null;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;$('completa').hidden=!Pantalla.puede;$('completa').textContent=Pantalla.activa?'Salir de pantalla completa':'Pantalla completa';$('como-icono').hidden=!Pantalla.faltaIcono;document.body.dataset.modo=modo;pintarCaras();$('pausar').hidden=$('reiniciar').hidden=t;if(t||m)$('opciones').hidden=true;frase();medir()}
 // El tamaño de la escena. Con el teléfono acostado (clase «lado») va al medio, con los verbos a la izquierda, los objetos a la derecha
 // y las caras abajo; en el título ocupa todo. En los demás casos los controles van abajo y crecen con la pantalla (--u).
 function medir(){const c=getComputedStyle($('teatro').parentElement),n=k=>parseFloat(c[k])||0,w0=document.documentElement.clientWidth,h0=innerHeight*w0/innerWidth,w=w0-n('paddingLeft')-n('paddingRight'),h=h0-n('paddingTop')-n('paddingBottom'),lado=h0<520&&w>h;
   const caras=!$('caras').hidden,u=lado?1:Math.max(1,Math.min(w/1150,h/780,1.7)),raiz=document.documentElement.style;
   document.body.classList.toggle('lado',lado);raiz.setProperty('--u',u);
   $('pista').textContent=lado?'Pista':E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';
-  const abajo=lado?0:Math.max(w<600?270:172*u,$('opciones').hidden?0:$('frase').offsetHeight+$('opciones').scrollHeight+$('ver').offsetHeight+16)+(caras?62*u:0)+($('volver').hidden?0:50);
+  const abajo=lado?0:Math.max(w<600?270:172*u,$('opciones').hidden?0:$('frase').offsetHeight+$('opciones').scrollHeight+$('pista').offsetHeight+16)+(caras?62*u:0)+($('volver').hidden?0:50);
   const W=lado?modo==='titulo'?Math.min(w,h*2):modo==='creditos'?Math.min(w*.56,h*2):Math.min(w-196,(h-(caras?66:26))*2):Math.min(w,(h-abajo)*2);
   raiz.setProperty('--w',Math.floor(Math.max(300,W))+'px');ubicarVoz()}
 // Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
-const cambiarA=q=>{if(puede()&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;pedir(()=>j.cambiar(q),true)}};
+const cambiarA=q=>{if(puede()&&q&&q!==E.quien){verbo=null;item=null;pedir(()=>j.cambiar(q),true)}};
 function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=Dibujo.figura(q,{t:200}),c=new Pincel(28,24);c.pegar(p,14-Dibujo.PX-1,d.alto-Dibujo.PY+1);b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
 $('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};
 addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&E.grupo&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)cambiarA(E.grupo[e.key-1])});
@@ -230,6 +230,8 @@ const punto=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.w
 function hallar(x,y,m=0){let mejor=null,d0=1e9;const l=cosas();for(const[id,c]of l){const[a,b,w,h]=val(c.zona),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-h),d=Math.hypot(dx,dy);const s=d*1e4+w*h;if(d<=m&&s<d0){d0=s;mejor=id}}return mejor}
 for(const n of['pointermove','pointerdown'])$('teatro').addEventListener(n,e=>{const[x,y]=punto(e);puntero=[x-cam,y]});
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!puede())return;const s=hallar(...punto(e));if(s!==sobre){sobre=s;cv.style.cursor=s?'pointer':'';if(modo==='juego')frase()}});
+// con el dedo, el nombre aparece apenas se apoya
+cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!puede())return;sobre=hallar(...punto(e),7);frase()});
 cv.addEventListener('pointerleave',()=>{sobre=null;frase()});
 $('teatro').addEventListener('click',e=>{if(e.target.closest('button'))return;if(!puede()){avanzar?.();return}
   const[x,y]=punto(e),s=hallar(x,y,e.pointerType==='touch'?7:1);
@@ -241,8 +243,6 @@ cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!puede())return;cons
 addEventListener('keydown',e=>{if(e.key==='.'){if(avanzar&&!e.repeat)avanzar();return}if(e.key==='Enter'&&avanzar&&!e.target.closest?.('#opciones')){e.preventDefault();avanzar()}});
 VERBOS.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(!puede())return;verbo=verbo===v?null:v;item=null;pintarVerbos()};$('verbos').append(b)});
 $('pista').onclick=()=>{if(!puede())return;quitarMarca();pedir(async()=>{await responder('pista'+E.sala,sala().pista)})};
-$('ver').onclick=()=>{const m=$('marcas');if(!m.hidden){m.hidden=true;return}if(!puede())return;m.replaceChildren();cosas().map(([id,c])=>[id,c,val(c.zona)]).filter(([,,z])=>z[0]+z[2]>cam+4&&z[0]<cam+316).forEach(([id,c,z])=>{const b=document.createElement('button');b.textContent=val(c.nombre);b.style.left=Math.max(9,Math.min(91,(z[0]+z[2]/2-cam)/3.2))+'%';b.style.top=(z[1]+z[3]/2)/1.6+'%';b.onclick=()=>{m.hidden=true;sobre=id;actuar(id)};m.append(b)});m.hidden=false;[...m.children].forEach(b=>{const w=b.offsetWidth/2+3,h=b.offsetHeight/2+3;b.style.left=Math.max(w,Math.min(m.clientWidth-w,b.offsetLeft))+'px';b.style.top=Math.max(h,Math.min(m.clientHeight-h,b.offsetTop))+'px'});
-  const v=[];[...m.children].forEach(b=>{const r={x:b.offsetLeft-b.offsetWidth/2,w:b.offsetWidth,h:b.offsetHeight};let y=b.offsetTop;for(let k=0;k<30&&v.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&Math.abs(y-o.y)<r.h);k++)y+=b.offsetTop>m.clientHeight*.7?-6:6;v.push({...r,y});b.style.top=y+'px'})};
 $('sonido').onclick=()=>{Sonido.prender();const a=Sonido.alternar();$('sonido').textContent=a?'Sonido: sí':'Sonido: no'};
 $('reiniciar').onclick=()=>{const b=$('reiniciar');if(b.dataset.ok){J.volverAlTitulo()}else{b.dataset.ok=1;b.textContent='¿Seguro?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Reiniciar'},2500)}};
 J.volverAlTitulo=()=>{E=nuevo();modo='titulo';borrarPartida();location.reload()};
