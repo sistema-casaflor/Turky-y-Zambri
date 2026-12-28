@@ -42,7 +42,8 @@ Juego.sala('vereda',{
     await L(j,'¿Qué pruebas?');
     await G(j,'Las pruebas. Pruebas en el sentido… amplio de la palabra. Dos minutos.');
     await L(j,'Confío plenamente en vos, Gerardo. Pero no recuerdo que hayas tomado evaluaciones.');
-    await G(j,'Las tomé en potencia, mi amor. En acto, todavía no. Es de Aristóteles.');
+    await G(j,'Gracias, mi amor. Un año de casados y ya confiamos plenamente el uno en el otro.');
+    await L(j,'Ejemmm… emmm… Sí, mi amor. Tal cual.');
     await j.caminar(156,130);
     await G(j,'Mirá, tengo la llave. La saco con cuidado y…');
     j.sonar('agarrar');await j.esperar(350);j.sonar('tornillo');j.marcar('entrada.cayo');j.dar('walkman',false);
