@@ -35,6 +35,7 @@ Juego.sala('vereda',{
   inicio:[34,128],piso:[14,122,194,134],ambiente:{musica:'calle',lluvia:0},
   gente:{elisa:{x:216,y:135,dir:-1}},
   fondo:A.calle,vivo:A.calleViva,
+  delante:[{y:138,forma:A.arbolVereda}],
   encima:(g,t,j)=>A.auto(g,t,j.marca('entrada.antena')?null:j.marca('entrada.radioOff')?'si':'radio'),
   async alEntrar(j){
     if(pasado(j))return;

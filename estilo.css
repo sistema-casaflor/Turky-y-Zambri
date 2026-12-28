@@ -69,7 +69,7 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
   /* siempre dos renglones: si cambia de alto, la escena se mueve abajo del dedo */
   body:not(.lado) #frase{height:52px;line-height:21px;display:grid;align-content:center}
   #completa{display:none}#abajo{min-height:250px}#inv{grid-auto-rows:52px}#inv canvas{width:44px}
-  #opciones{grid-template-columns:minmax(0,1fr)}#tarjeta{width:90cqw}#voz{max-width:80cqw}
+  #opciones{grid-template-columns:minmax(0,1fr)}#tarjeta{width:90cqw}#voz{max-width:88cqw;font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){#telon{transition:none}}
 @media(min-width:600px){#titulo div{align-self:flex-start;margin-left:4cqw}}
@@ -93,11 +93,13 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .lado nav{grid-area:1/3/3/4;align-self:end;display:grid;justify-content:stretch;gap:4px;padding:4px}
 .lado nav button{font-size:15px;white-space:nowrap;min-height:40px;padding:0 2px;background:#1a2142;color:var(--tinta)}
 .lado :is(#pausar,#sonido,#reiniciar,#completa){display:none}
-.lado #frase{grid-area:2/2;align-self:start;min-height:0;height:24px;padding:1px 6px;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lado #voz{font-size:clamp(18px,3.5cqw,28px);max-width:78cqw}.lado #voz.narra{max-width:94cqw;bottom:3%}
+.lado #mesa p{font-size:clamp(14px,2.7cqw,28px)}
+.lado #frase{grid-area:2/2;align-self:start;min-height:0;height:24px;padding:1px 6px;font-size:18px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lado #caras{grid-area:2/2;align-self:stretch;margin-top:25px;padding:0 0 1px;gap:4px}
 .lado #caras button{height:100%;min-height:0;font-size:0;gap:0}.lado #caras canvas{height:94%;align-self:end}
 .lado #opciones{grid-area:1/1/3/3;align-self:end;z-index:3;padding:6px;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;background:var(--noche);max-height:60dvh;overflow:auto}
-.lado #opciones button{min-height:44px;font-size:17px;line-height:1.1;background:var(--violeta);color:var(--tinta)}
+.lado #opciones button{min-height:46px;font-size:20px;line-height:1.1;background:var(--violeta);color:var(--tinta)}
 .lado[data-modo=titulo] main{display:block}
 .lado[data-modo=titulo] #teatro{margin:auto}
 .lado[data-modo=titulo] #frase{display:none}
@@ -111,7 +113,7 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .lado #menu{padding:8px}
 .lado #menu>div{width:min(100%,620px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:12px 16px 16px}
 .lado #menu h2,.lado #menu .texto{grid-column:1/-1;margin:0}.lado #menu h2{font-size:28px}
-.lado #menu .texto{font-size:17px}
+.lado #menu .texto{font-size:18px}
 /* el cartel para girar el teléfono */
 #girar{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#1c1650}
 #girar .tuky{height:180px;display:grid;place-items:center}

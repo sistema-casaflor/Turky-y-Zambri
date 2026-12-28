@@ -17,8 +17,13 @@ const tic=()=>{if(!A||A.state!=='running')return;const C=.36;if(prox<A.currentTi
   if(i===2||i===4||i===7)ACORDE[c].forEach((n,k)=>punteo(hz(n),t+k*.018,C*1.6,.045));
   const m=MELO[c][i];if(typeof m==='number'&&m&&vuelta%3!==0){let l=1;while(i+l<8&&MELO[c][i+l]==='-')l++;const o=sala==='biblioteca'?-12:0;nota('sawtooth',hz(m+o),t,C*l*.96,.034,1300,-5);nota('square',hz(m+o),t,C*l*.96,.018,1100,6)}
   paso++;prox+=C}};
-S.prender=()=>{if(A){A.resume();return}try{A=new(window.AudioContext||window.webkitAudioContext)()}catch{return}
-  master=A.createGain();master.gain.value=S.activo?.8:0;master.connect(A.destination);mus=A.createGain();mus.gain.value=.75;mus.connect(master);RB=ruido();
+// En el teléfono: el iPhone calla el audio de las páginas con la palanca en silencio, salvo que se pida como el de un video.
+// Y el parlante es chico: ahí todo sale más fuerte, con un compresor para que no sature.
+const CELU=matchMedia('(pointer:coarse)').matches;
+S.prender=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(A){if(!S.pausado)A.resume();return}try{A=new(window.AudioContext||window.webkitAudioContext)()}catch{return}
+  A.resume();
+  master=A.createGain();master.gain.value=S.activo?.8:0;if(CELU){const c=A.createDynamicsCompressor(),f=A.createGain();f.gain.value=2.4;master.connect(f).connect(c).connect(A.destination)}else master.connect(A.destination);mus=A.createGain();mus.gain.value=CELU?1.1:.75;mus.connect(master);RB=ruido();
   const s=A.createBufferSource(),q=A.createBiquadFilter();lluvia=A.createGain();lluvia.gain.value=0;s.buffer=RB;s.loop=true;q.type='bandpass';q.frequency.value=1900;q.Q.value=.4;s.connect(q).connect(lluvia).connect(master);s.start();
   S.ambiente(S.amb||{});reloj=setInterval(tic,100)};
 S.pausar=p=>{S.pausado=p;if(A)p?A.suspend():A.resume()};
@@ -49,5 +54,8 @@ const FX={
 // v: el volumen, para lo que suena lejos
 S.fx=(n,v=1)=>{if(!A||!FX[n])return;const m=master;if(v!==1){master=A.createGain();master.gain.value=v;master.connect(m)}try{FX[n](A.currentTime+.02)}finally{master=m}};
 document.addEventListener('visibilitychange',()=>{if(A)document.hidden||S.pausado?A.suspend():A.resume()});
+// Si el teléfono lo cortó (una llamada, otra app, la pantalla completa), vuelve con el toque siguiente. Tiene que ser adentro del toque.
+for(const n of['pointerup','touchend','click','keydown'])addEventListener(n,()=>{if(A&&A.state!=='running'&&!S.pausado&&!document.hidden)A.resume()},true);
+S._=()=>({estado:A?.state,sesion:navigator.audioSession?.type});
 window.Sonido=S;
 }

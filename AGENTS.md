@@ -28,7 +28,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 ## En el teléfono
 
-Se juega acostado: la escena al medio, los verbos a la izquierda, los objetos y el menú a la derecha, y las caras abajo. Es la clase `lado` de `estilo.css`, y las medidas salen de `medir()`, en `motor/motor.js`. Un lugar nuevo no tiene que hacer nada. Lo que se toca con el dedo mide 40 puntos o más; las capturas y el control están en `pruebas/pantalla.cjs`. En las pruebas, «Empezar» no pide pantalla completa.
+Se juega acostado: la escena al medio, los verbos a la izquierda, los objetos y el menú a la derecha, y las caras abajo. Es la clase `lado` de `estilo.css`, y las medidas salen de `medir()`, en `motor/motor.js`. Un lugar nuevo no tiene que hacer nada. Lo que se toca con el dedo mide 40 puntos o más; las capturas y el control están en `pruebas/pantalla.cjs`. En las pruebas, «Empezar» no pide pantalla completa. El sonido del teléfono arranca y vuelve con un toque, y en el iPhone se pide como el de un video para que la palanca de silencio no lo calle (`motor/sonido.js`).
 
 ## Cómo sumar un lugar
 
@@ -62,6 +62,7 @@ Juego.sala('patio', {
 4. `lugares/entrada/` es el ejemplo completo: diálogos con opciones, objetos que se combinan y dibujo.
 
 Un lugar puede ser más ancho que la pantalla: con `ancho: 950` la cámara sigue al que se maneja, y todas las medidas son las del lugar entero. El ejemplo es el patio. Doble clic en el piso: va corriendo.
+Lo que está más adelante que el que camina, como el árbol de la vereda, va también en `delante: [{ y: 138, forma: g => … }]`: `y` es dónde apoya en el piso, y `forma` lo mismo que se dibujó en el fondo.
 Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotando. Una función es una escena.
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
