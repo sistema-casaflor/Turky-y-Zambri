@@ -78,7 +78,7 @@ async function encuentro(j){
   await j.decir('larralde','Ninguna.');
   await j.decir('torriani','Cero.');
   await j.decir('marquevichi','Yo recién llego.');
-  await j.decir('fridel','No, profe. Y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el gimnasio que se cae.');
+  await j.decir('fridel','No, profe. Y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el tercer piso que se cae.');
   await j.esperar(700);
   await j.decir('santamaria','Marquitos.');
   await j.decir('fridel','Dije «menos».');
@@ -135,12 +135,12 @@ async function plan(j){
   await j.esperar(400);
   await j.decir('fridel','Volvimos al mismo lugar.');
   await j.decir('santamaria','Nadie busca dos veces abajo de la misma escalera.');
-  await j.decir('larralde','Balance: nos sacó las que teníamos. Quedan las que ya repartimos. Taller, patio, laboratorio, computación, preceptoría y gimnasio.');
+  await j.decir('larralde','Balance: nos sacó las que teníamos. Quedan las que ya repartimos. Taller, patio, laboratorio, computación, preceptoría y tercer piso.');
   await j.decir('torriani','Gracias, Marquitos.');
   await j.decir('fridel','Dije «menos».');
   await j.decir('cieri','Vuelve con Joan. Si encuentran una sola, repetimos hasta el 2005. Hay que juntarlas todas y no dejar ni una huella.');
   await j.decir('torriani','Cada uno a un lugar, con su linterna. En paralelo. Si se quema uno, los otros siguen andando.');
-  await j.decir('marquevichi','El gimnasio lo agarro yo. Total, si se cae, ya estoy arriba.');
+  await j.decir('marquevichi','El tercer piso lo agarro yo. Total, si se cae, ya estoy arriba.');
   await j.decir('fridel','¿Y si vamos todos juntos?');
   await j.decir('torriani','Eso es en serie, Marquitos. Ya sabés cómo termina.');
   await correr(j);
@@ -153,7 +153,7 @@ async function llegada(j){
   await j.decir('joan','¿Quién apagó la luz?');
   await j.decir('ferrando','Está en cero.');
   await j.decir('rizo','Amén.');
-  await G(j,'Son seis. Tienen revistas en el taller, el patio, el laboratorio, computación, la preceptoría y el gimnasio.');
+  await G(j,'Son seis. Tienen revistas en el taller, el patio, el laboratorio, computación, la preceptoría y el tercer piso.');
   await j.decir('joan','¿Y usted cómo lo sabe?');
   await G(j,'Lo negaron con muchísimo detalle.');
   await L(j,'Entonces, a caminar los pasillos. Uno cerca de cada lugar. Y con mucho ruido, así los asustamos.');
@@ -172,7 +172,7 @@ vereda.alEntrar=j=>{if(!m(j,'corrieron'))return entrar(j);j.historia();return av
 // Acomoda las partidas a medio encuentro y las de versiones anteriores.
 Juego.alSeguir=d=>{const k=n=>d.marcas['entrada.'+n],pon=(n,v=true)=>{if(v)d.marcas['entrada.'+n]=v;else delete d.marcas['entrada.'+n]};
   // las partidas de cuando eran cinco suman a Marquevichi, en su lugar
-  if(d.grupo){if(!d.grupo.includes('marquevichi')){d.grupo.push('marquevichi');d.otros.marquevichi={sala:'gimnasio',x:176,y:138,dir:1,inv:[]};d.fin=false}return}
+  if(d.grupo){if(!d.grupo.includes('marquevichi')){d.grupo.push('marquevichi');d.otros.marquevichi={sala:'tercero',x:176,y:138,dir:1,inv:[]};d.fin=false}return}
   if(d.fin&&d.sala==='hall')d.fin=false;
   if(k('leyo')&&!k('seFue'))pon('corrieron');                          // antes, después de leerlas salía a avisar
   if(k('pruebas')&&!k('salieron')){pon('copas');pon('ruido')}           // antes había que encontrar unas pruebas

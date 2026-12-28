@@ -97,7 +97,7 @@ fases:()=>{const C=['#a86838','#241a28','#e8304c'],N=['marrón','negro','rojo'],
     if(e.elegido===i){e.elegido=null;return m.di('Lo dejo donde estaba.')}
     const k=e.elegido;[e.o[i],e.o[k]]=[e.o[k],e.o[i]];e.elegido=null;Sonido.fx('tornillo');m.di('Cambiados. Falta levantar la llave.')}})},
 
-// ---------- gimnasio: dos lamparitas ----------
+// ---------- tercer piso: dos lamparitas ----------
 // En paralelo cada una recibe los 220 y alumbra a pleno. En serie se los reparten: alumbran poco y desde el pasillo no se ve.
 // Devuelve 'fuerte' o 'suave'.
 lamparas:()=>{const B={F:[34,52],N:[34,96],a:[134,92],b:[172,92],c:[236,92],d:[274,92]},NOMBRE={F:'vivo de la línea',N:'neutro de la línea',a:'primera lámpara, izquierda',b:'primera lámpara, derecha',c:'segunda lámpara, izquierda',d:'segunda lámpara, derecha'};

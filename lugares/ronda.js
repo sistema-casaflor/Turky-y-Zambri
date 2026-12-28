@@ -8,9 +8,9 @@
 // Cada lugar se suma al final de su guión con Ronda.armar('patio',{...}).
 {
 const A=Arte,{Pincel}=Dibujo;
-const DOCENTE={laboratorio:'ferrando',taller:'tuky',computacion:'elisa',patio:'rizo',preceptoria:'joan',gimnasio:'rizo',primero:'joan',talleres:'tuky',
+const DOCENTE={laboratorio:'ferrando',taller:'tuky',computacion:'elisa',patio:'rizo',preceptoria:'joan',tercero:'rizo',primero:'joan',talleres:'tuky',
   get segundo(){return Juego._().E.marcas['laboratorio.libre']?'elisa':'ferrando'}};
-const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'computacion',fridel:'patio',marquevichi:'gimnasio'};
+const CASA={larralde:'laboratorio',torriani:'taller',cieri:'preceptoria',santamaria:'computacion',fridel:'patio',marquevichi:'tercero'};
 const CFG={},FRASES={
   ferrando:{luz:'Ahí hay algo en uno. Yo lo dejé en cero.',voy:'¡Voy! …Estoy bien. Era un balde.',nada:['¿Quién dejó esto prendido?','Lo pongo en cero.','¡Ay! Estoy bien. Era una silla.'],preso:['¡Uno! ¡Encontré uno!','A dirección. Yo voy adelante. ¡Ay! Vos adelante.']},
   tuky:{luz:'¡Una luz! Como en la caverna de Platón. Y yo estoy del lado de la pared.',voy:'¡Voy a salir de la caverna! Digo, a entrar.',nada:['¡Sé que hay alguien!','Solo sé que no sé dónde.','Kant decía que hay que salir de la oscuridad. Pero la luz la pagamos nosotros.'],preso:['¡Pienso, luego te vi!','A dirección. Y sin discutir, que con ustedes siempre pierdo.']},
@@ -24,7 +24,7 @@ const SOLOS={
   tuky:[['Una cosa es una cosa, y otra cosa es otra cosa.','Lleva media hora con eso. Va ganando la primera cosa.'],['Afuera, en la calle, se escucha a los pajaritos gritar.','Eso ya salió en la Hechos 3. No le cambiamos una coma.'],['Si uno recorre el interior del país, se da cuenta de que son todos argentinos.','Anotado. Otra vez.'],['Las experiencias parciales son experiencias que uno vive. Pero son parciales.','Habla solo y se queda con dudas.'],['Los extraterrestres no pudieron llegar. Se les habría echado a perder la comida.','Einstein no pensó en la vianda.']],
   elisa:[['Santamaría. Qué alumno insoportable. …Y qué bien escrita está la página dos.','Por suerte no la escuchó nadie. Salvo nosotros.'],['Los griegos habrían salido por la puerta y entrado con un caballo.','Tomo nota de la parte del caballo.'],['No vi a nadie. No estoy viendo a nadie. ¡Lo digo en voz alta para que conste!','Cuida mejor que nadie. A quién, no lo dice.'],['Si apareciera algo en griego, dejaría todo y lo leería. Es mi única debilidad.','Eso me puede servir.']],
   rizo:[['Amén.','No había nadie. Lo dijo igual.'],['Amén… Amén. ¡Amén!','Es el mismo, pero con intención.'],['…','Está pensando. Se nota porque no dice «amén».']],
-  joan:[['Cuota de mantenimiento. ¿Qué mantiene? Se mantiene.','La revista lo preguntó dos números seguidos. Es la primera respuesta oficial.'],['Libretas del 97. Adentro dicen 1996. Tapa nueva, ocho pesos.','Expediente secreto número 3. Confesó.'],['Cincuenta centavos cada uno por las tizas. Para que aprendan.','Aprendimos. A escribirlo.'],['Un gimnasio pesa más que dos aulas. Lo dijo alguien. No me acuerdo si era arquitecto.','No figura ningún arquitecto. Ya nos fijamos.']]};
+  joan:[['Cuota de mantenimiento. ¿Qué mantiene? Se mantiene.','La revista lo preguntó dos números seguidos. Es la primera respuesta oficial.'],['Libretas del 97. Adentro dicen 1996. Tapa nueva, ocho pesos.','Expediente secreto número 3. Confesó.'],['Cincuenta centavos cada uno por las tizas. Para que aprendan.','Aprendimos. A escribirlo.'],['Un piso más pesa más que dos aulas. Lo dijo alguien. No me acuerdo si era arquitecto.','No figura ningún arquitecto. Ya nos fijamos.']]};
 async function escuchar(j){const s=donde(),d=DOCENTE[s];if(contagiado(s))return j.yo('No se escucha nada. Lo que hizo el Leprus lo tiene ocupado en otra parte.');
   const l=SOLOS[d],r=[...l[(j.cuenta(s+'.escucha')-1)%l.length]],piensa=r.pop();for(const t of r)await j.decir(d,t);await j.yo(`(en voz baja) ${piensa}`)}
 const num=k=>+Juego._().E.marcas[k]||0;
@@ -96,7 +96,7 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
     cieri:m('preceptoria.salvo')?'Archivado.':'Entre legajos. Joan pasa cada tanto y suspira por la luz.',
     santamaria:m('computacion.salvo')?'El paquete viaja con Zambri. Fin del capítulo.':'Zambri está en la puerta. Me avisa antes de entrar. Creo que es a propósito.',
     fridel:m('patio.salvo')?'Arriba, atrás del tablero.':'Rizo dijo «amén» once veces. Ninguna fue igual.',
-    marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
+    marquevichi:m('tercero.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
   const presos=j.todos.filter(q=>j.esta(q,'direccion')).length,preso=s==='direccion';
   const[k]=await j.elegir([['estan','¿Cómo están todos?'],(preso?presos>2:j.marca('laboratorio.tapado')&&!j.marca('laboratorio.libre'))&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);

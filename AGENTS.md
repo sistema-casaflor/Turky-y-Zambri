@@ -110,7 +110,7 @@ Todos son de escuela técnica. La pista está en una Hechos que se encuentra y s
 | taller | cambiar dos fases del torno | la tapa del tablero |
 | preceptoría | legajo 11011010, en binario: 218 | Hechos 2, tapa |
 | patio | candado del kiosco: 1720 | Hechos 2, contratapa, glosario |
-| gimnasio | dos lamparitas: en serie no avisan a nadie | probando |
+| tercer piso (`tercero`) | dos lamparitas: en serie no avisan a nadie | probando |
 | computación | el armario se abre con la tarjeta Juan 23, que está en el kiosco | Hechos 2, página 2 |
 | computación | la PC: sacar el disquete, apretar una tecla y pasar el mensaje en clave a la letra Symbol | Hechos 2, página 2, y la pista de Bato |
 
@@ -150,7 +150,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto B la iba a dejar abajo de los pupitres. Lo dice apenas entra.
 - Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
 - Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los seis, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi, de 6to B del industrial.
-- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el gimnasio que se cae". Se escapan al patio.
+- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el tercer piso que se cae". En la escuela no hay gimnasio: no nombrarlo. El tercer piso quedó a medio hacer. Se escapan al patio.
 - Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real y está guardada: Bat la quiere usar en otro momento, así que por ahora el juego no la nombra. Destrozaron un banco en mil pedazos, Elisa fue a buscar al preceptor y a los pocos minutos estaba entero, porque lo cambiaron por otro («Magistralmente. No se notaba ni una marca.» «¿Te estás riendo?» «Es alergia.»). No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
@@ -166,7 +166,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 | laboratorio | Larralde | Ferrando | el fichero de disquetes de computación |
 | computación | Santamaría | Elisa | la cartera de Elisa |
 | taller | Torriani | Tuky | la pared de cartón |
-| gimnasio | Marquevichi | Rizo | una bolsa de cemento |
+| tercer piso (`tercero`) | Marquevichi | Rizo | una bolsa de cemento |
 
 - La ayuda entre varios, ya hecha: Larralde manda un fusible por el conducto y el taller tiene luz y torno. El torno deja embobado a Tuky. Y si gritan «¡Ferrando!» entre todos, Ferrando sale a buscarlos y el laboratorio queda libre (esto último es una anécdota real).
 - Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
