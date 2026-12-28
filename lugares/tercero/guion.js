@@ -1,5 +1,5 @@
 // El tercer piso, el que no terminaron porque se venía todo abajo. Empieza acá Marquevichi.
-// Rizo, el cura, sube a cada rato a rezar para que no se caiga.
+// Rizzo, el cura, sube a cada rato a rezar para que no se caiga.
 {
 const A=Arte,{azar}=Dibujo,falta=j=>!j.marca('tercero.paquete'),suave=j=>Juego._().E.marcas['tercero.lampara']==='suave'&&j.marca('tercero.luz'),puente=j=>j.marca('tercero.puente');
 Juego.objeto('tablon',{nombre:'tablón',icono:p=>{A.pieza(p,[[1.6,16.6],[18.6,3],[22.4,7.6],[5.6,21.4]],'#e89848',1.6);p.v([[3.4,16.8],[18.4,4.8]],1.1,'#ffd080');p.v([[8,16],[16,9.6]],.9,'#a85c38');p.e(6,18,.9,.9,A.TINTA);p.e(18.6,7.4,.9,.9,A.TINTA)},mirar:'Un tablón de obra. Es lo más firme de todo el tercer piso.',conNada:'Lo apoyo. No sostiene nada. Se siente como en casa.'});
@@ -40,10 +40,10 @@ Juego.sala('tercero',{
   async alEntrar(j){if(j.quien!=='marquevichi'||!await Juego.expediente(j,'tercero',13,'el tercer piso','Marquevichi'))return;
     await j.decir('marquevichi','El tercer piso. Lo pagamos todos, y no lo terminaron porque se venía todo abajo. Se sigue viniendo.');
     await j.decir('marquevichi','Las copias están del otro lado del agujero. Cuando las dejé, el agujero no estaba.');
-    await j.decir('rizo','Amén.');await j.decir('marquevichi','Es Rizo. Sube a rezar para que no se caiga. Hasta ahora viene funcionando.')},
-  pista:async j=>j.yo(j.marca('tercero.salvo')?'Lo mío está entre las bolsas. Por el conducto puedo preguntar quién necesita algo.':!puente(j)?(j.tiene('tablon')?'Tengo un tablón y hay un agujero. Es la primera obra que se termina acá.':'Hay que cruzar el agujero. Ese tablón contra la columna tiene el largo justo.'):falta(j)?(j.marca('tercero.lampara')?'El puente está. Pero cruzar sin ver dónde piso es donar el cuerpo a la obra. Necesito luz.':'Para cruzar hace falta luz, y las lamparitas de obra están sueltas. Si se conectan una atrás de la otra, en serie, alumbran poco y Rizo no se entera.'):!j.marca('tercero.embolsado')?(j.tiene('bolsa')?'Una bolsa vacía y un paquete. Se usa una cosa con la otra.':'¿Qué hay acá que nadie haya movido desde 1996? Las bolsas de cemento. Y una está vacía.'):'Ya parece una bolsa de cemento. Va con las otras.'),
+    await j.decir('rizo','Amén.');await j.decir('marquevichi','Es Rizzo. Sube a rezar para que no se caiga. Hasta ahora viene funcionando.')},
+  pista:async j=>j.yo(j.marca('tercero.salvo')?'Lo mío está entre las bolsas. Por el conducto puedo preguntar quién necesita algo.':!puente(j)?(j.tiene('tablon')?'Tengo un tablón y hay un agujero. Es la primera obra que se termina acá.':'Hay que cruzar el agujero. Ese tablón contra la columna tiene el largo justo.'):falta(j)?(j.marca('tercero.lampara')?'El puente está. Pero cruzar sin ver dónde piso es donar el cuerpo a la obra. Necesito luz.':'Para cruzar hace falta luz, y las lamparitas de obra están sueltas. Si se conectan una atrás de la otra, en serie, alumbran poco y Rizzo no se entera.'):!j.marca('tercero.embolsado')?(j.tiene('bolsa')?'Una bolsa vacía y un paquete. Se usa una cosa con la otra.':'¿Qué hay acá que nadie haya movido desde 1996? Las bolsas de cemento. Y una está vacía.'):'Ya parece una bolsa de cemento. Va con las otras.'),
   cosas:{
-    rizo:{nombre:'Rizo, del otro lado',zona:[287,37,20,28],pie:[262,136],mirar:'Rizo, el cura. Tiene las manos juntas y mira para arriba. Donde tendría que estar el techo.',empujar:'Con lo que se mueve este piso, mejor que nadie empuje a nadie.',agarrar:'No.',usar:'Ya está haciendo lo que puede.'},
+    rizo:{nombre:'Rizzo, del otro lado',zona:[287,37,20,28],pie:[262,136],mirar:'Rizzo, el cura. Tiene las manos juntas y mira para arriba. Donde tendría que estar el techo.',empujar:'Con lo que se mueve este piso, mejor que nadie empuje a nadie.',agarrar:'No.',usar:'Ya está haciendo lo que puede.'},
     puerta:{nombre:'puerta de la escalera',zona:[278,26,40,92],pie:[260,136],salida:true,mirar:'Da a la escalera. Es la única parte del tercer piso que tiene puerta. No tiene pared del otro costado, pero tiene puerta.'},
     conducto:{zona:[238,70,20,16],pie:[246,130],mirar:'El caño de ventilación. Llega a todo el colegio. Acá arriba ventila de sobra.'},
     tablon:{si:j=>!j.marca('tercero.tablon'),nombre:'tablón',zona:[108,68,18,52],pie:[126,132],mirar:'Un tablón apoyado en una columna. O una columna apoyada en un tablón. Prefiero no averiguarlo.',agarrar:async j=>{j.marcar('tercero.tablon');j.dar('tablon');await j.yo('Lo saqué. La columna sigue. Menos mal.')},usar:'Primero lo tengo que agarrar.',empujar:'Acá empujar es una decisión muy seria.'},
@@ -61,13 +61,13 @@ Juego.sala('tercero',{
   }});
 async function tendido(j){if(j.marca('tercero.luz'))return j.yo('Con la luz prendida no toco los cables. Primero la apago.');
   const r=await Tecnica.lamparas();if(!r)return j.yo('Lo dejo como estaba: sin terminar. Hace juego con el resto.');
-  j.marcar('tercero.lampara',r);await j.yo(r==='suave'?'Quedó en serie. Ahora la llave prende una luz bajita, que no le avisa a nadie.':'Quedó conectada. Prende fuerte: Rizo la va a ver.')}
+  j.marcar('tercero.lampara',r);await j.yo(r==='suave'?'Quedó en serie. Ahora la llave prende una luz bajita, que no le avisa a nadie.':'Quedó conectada. Prende fuerte: Rizzo la va a ver.')}
 async function cruzar(j){
   if(!puente(j))return j.yo('Hay un agujero en el medio. Necesito algo para cruzar.');
   if(!await Ronda.hayLuz(j,'Con la linterna no veo si piso el tablón o la idea del tablón. Para cruzar, necesito luz.'))return;
   await j.caminar(46,137);j.sonar('agarrar');await Juego.sacarPaquete(j,'tercero','Lo tengo. El tablón hizo un ruido que prefiero no repetir.');await j.caminar(124,138)}
 Juego.revista('tercero',1,{x:206,y:86,pie:[208,132],nombre:'una Hechos en el pizarrón',mirar:'Una Hechos número 1, apoyada en el pizarrón. La página tres pregunta por el tercer piso. Estoy parado en la respuesta.',hallar:'La número 1. Subió más que el presupuesto.'});
-Ronda.armar('tercero',{luzNo:j=>!j.marca('tercero.lampara')&&'No prende. Las lamparitas de obra están sueltas, con los cables colgando.',suave,quieto:suave,puerta:'puerta',oye:'Del otro lado hay alguien rezando bajito por las vigas. Es Rizo. No abro.',
+Ronda.armar('tercero',{luzNo:j=>!j.marca('tercero.lampara')&&'No prende. Las lamparitas de obra están sueltas, con los cables colgando.',suave,quieto:suave,puerta:'puerta',oye:'Del otro lado hay alguien rezando bajito por las vigas. Es Rizzo. No abro.',
   entrada:[266,131,-1],vidrio:[287,37,20,28],abierta:g=>Aula.puerta(g,284,true),luz:[265,78],pieLuz:[260,134],luzNombre:'llave de la lamparita de obra',
   escondite:{nombre:'atrás de la mezcladora',zona:[134,84,34,36],pie:[150,130],mirar:'La mezcladora. Entra uno atrás. Adentro también, pero hay que querer mucho a las revistas.'},
   dibujaConducto:[236,70]});

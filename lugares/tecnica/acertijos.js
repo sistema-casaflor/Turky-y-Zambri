@@ -124,7 +124,7 @@ lamparas:()=>{const B={F:[34,52],N:[34,96],a:[134,92],b:[172,92],c:[236,92],d:[2
     if(r.corto){Sonido.fx('trueno');return m.di('¡Pum! Vivo con neutro, sin nada en el medio. Saltó la térmica. La térmica es lo único que mantienen.')}
     e.on=1;Sonido.fx('agarrar');
     if(!r.l[0]&&!r.l[1]){m.di('Nada. La corriente tiene que salir del vivo, pasar por la lámpara y volver al neutro.');await m.esperar(700);e.on=0;return}
-    if(r.l[0]===1||r.l[1]===1){m.di((r.l[0]&&r.l[1]?'En paralelo: 220 para cada una.':'Una sola, con los 220.')+' A pleno. Se ve hasta de la estación. Con esto, Rizo sube.');await m.esperar(3000);return m.fin('fuerte')}
+    if(r.l[0]===1||r.l[1]===1){m.di((r.l[0]&&r.l[1]?'En paralelo: 220 para cada una.':'Una sola, con los 220.')+' A pleno. Se ve hasta de la estación. Con esto, Rizzo sube.');await m.esperar(3000);return m.fin('fuerte')}
     m.di('En serie: se reparten los 220 y alumbran poquito. Se ve el piso. Desde el pasillo, no se ve nada.');await m.esperar(3000);m.fin('suave')}})},
 
 // ---------- computación: la PC y el mensaje en clave ----------
