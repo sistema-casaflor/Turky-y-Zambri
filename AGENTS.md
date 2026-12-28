@@ -16,7 +16,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
-- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga y la confesión en el auto.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
@@ -96,16 +96,25 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 
 ## Lo que ya se sabe de la historia
 
-- Es 1998, de noche. Tuky entra a buscar las pruebas de sexto. Elisa espera en el auto.
-- Los alumnos son cinco, de 6to año del industrial: Cieri, Santamaría, Larralde, Torriani y Fridel. En la prueba de filosofía los cinco contestaron «Ver Hechos».
-- El misterio es quién hace las revistas "Hechos". Firman "Los Profetas". Los cinco las tienen, pero nadie admite nada. Cada lugar deja un rastro: remaches, una hoja en la fotocopiadora, tinta en el timbre.
-- Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
-- Alguien tocó el timbre, y estaban todos en el hall.
-- Los chicos tenían las tres revistas "Hechos", hechas por ellos en el taller. No hay copias. Son las de verdad, restauradas, y se leen enteras desde el inventario.
-- Tuky las encuentra, se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, y se las lleva. El chiste es el error técnico, nunca la vida de los profesores. Elisa sale en el auto a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis), por el camino más largo.
-- Los cinco escapan, cada uno por su lado, para recuperarlas. Ahí termina lo hecho. Los apodos Bit y Amén son provisorios.
+- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar "las pruebas", pero va a sacar las revistas "Hechos", porque sabe que la número 3 sale mañana. Adentro, hablando solo, se le escapa la verdad. "Pruebas" vale por exámenes y por evidencia. Elisa se dio cuenta desde el principio y no lo dice.
+- Encuentra también las pruebas de verdad. Los cinco contestaron «Ver Hechos, n.º 3», una revista que todavía no salió.
+- Encuentra a los cinco repartiendo la número 3: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
+- Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto. Alguien tocó el timbre, y estaban todos en el hall.
+- Tuky les saca los tres originales y se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés. El chiste es el error técnico, nunca la vida de los profesores. Los cinco se escapan.
+- Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida y va a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis). Esos apodos son provisorios.
+- Hay cinco paquetes de la número 3, uno por lugar. Cada alumno tiene que pasar el suyo a un escondite mejor, con un profesor cuidando la puerta "de frente". Nadie pierde por tardar.
+
+| Lugar | Lo continúa | Cuida | El paquete termina en |
+|---|---|---|---|
+| preceptoría | Cieri | el Dire | trámites pendientes, con sello |
+| patio | Fridel | Amén | el mástil |
+| laboratorio | Larralde | Bit | el fichero de la biblioteca |
+| biblioteca | Santamaría | Elisa | la cartera de Elisa |
+| taller | Torriani | Tuky | la pared de cartón |
+
+- La ayuda entre dos, ya hecha: Larralde manda un fusible por el conducto, Torriani prende el torno, Bit va a ver y Larralde sale a la biblioteca.
+- Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
+- Falta recuperar los tres originales, bajo llave en la sala de profesores, que todavía no existe.
+- Las revistas las firman "Los Profetas". Nadie admite quiénes son, y cada lugar deja un rastro: remaches, una hoja en la fotocopiadora, tinta en el timbre.
 - Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
-- Los cinco quedan encerrados, cada uno con un profesor que cuida la puerta "de frente". Cieri en preceptoría (el Dire), Fridel en el patio (Amén), Larralde en el laboratorio (Bit), Santamaría en la biblioteca (Elisa) y Torriani en el taller (Tuky). Cada lugar lo continúa su dueño.
-- Primera ayuda, ya hecha: Larralde manda un fusible por el conducto, Torriani prende el torno, Bit va a ver y Larralde sale a la biblioteca.
-- Las revistas quedaron bajo llave en la sala de profesores, que todavía no existe.
 - Quién las hace y quién tocó el timbre lo deciden entre los cinco.

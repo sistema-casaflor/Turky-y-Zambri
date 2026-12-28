@@ -1,4 +1,4 @@
-// Segunda parte de la entrada: las tres revistas, el enojo de Tuky y la fuga.
+// Segunda parte de la entrada: las tres revistas, el enojo de Tuky, la fuga y la confesión en el auto.
 // Se engancha después de «¿quién lo tocó?», al final de guion.js.
 {
 const A=Arte,{Pincel}=Dibujo,G=(j,t)=>j.decir('tuky',t),L=(j,t)=>j.decir('elisa',t);
@@ -31,6 +31,7 @@ const pagina=(g,t)=>{const T='#2b2b38',V='#1f6a48';g.r(0,0,320,160,'#0b0d20');g.
 
 // ---------- dónde está cada uno ----------
 // Al principio, amontonados bajo la escalera (guion.js). Después, en fila por orden alfabético.
+// Corren dos veces: cuando se le escapan a Tuky y cuando cada uno va a su escondite.
 const FILA=['cieri','fridel','larralde','santamaria','torriani'],enFila=n=>172+FILA.indexOf(n)*26;
 const SUBE=['cieri','larralde'];                                       // los que escapan por la escalera
 let corre=null,arranca=null,auto=null;                                 // reloj de la fuga y del auto, y qué hace el auto
@@ -41,7 +42,7 @@ for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n);
     x:{enumerable:true,get:()=>Juego.api.marca('entrada.requisa')?enFila(n)+paso():x0},
     y:{enumerable:true,get:()=>{if(!Juego.api.marca('entrada.requisa'))return y0;const x=enFila(n)+paso();return SUBE.includes(n)?129-Math.max(0,x-244):129+Math.min(12,paso()/5)}},
     dir:{enumerable:true,get:()=>corre===null?-1:1},anda:{enumerable:true,get:()=>paso()>0}});
-  q.si=j=>m(j,'salieron')&&!m(j,'escaparon')}
+  q.si=j=>m(j,'salieron')&&!m(j,'escaparon')&&(!m(j,'corrieron')||m(j,'seFue'))}
 hall.sinTuky=j=>m(j,'seFue');
 hall.cosas.fondo.si=j=>!m(j,'salieron');
 vereda.gente.elisa.si=j=>!m(j,'seFue');
@@ -54,7 +55,7 @@ vereda.encima=(g,t,j)=>{if(!m(j,'seFue'))return encima(g,t,j);if(!auto)return;
 
 // ---------- la requisa ----------
 const fondo=hall.fondo;
-hall.fondo=(g,j)=>{fondo(g,j);if(m(j,'requisa')&&!j.tiene('hechos3')){g.r(57,52,28,20,'#1d4a34');g.r(56,51,28,20,'#fff6c8');g.r(56,51,28,3,'#c0392f');A.letras(g,'NO',64,58,'#c0392f');g.r(60,67,20,1,'#6a6a74');g.p(69,52,'#fff')}};
+hall.fondo=(g,j)=>{fondo(g,j);if(m(j,'requisa')&&!j.tiene('hechos1')){g.r(57,52,28,20,'#1d4a34');g.r(56,51,28,20,'#fff6c8');g.r(56,51,28,3,'#c0392f');A.letras(g,'NO',64,58,'#c0392f');g.r(60,67,20,1,'#6a6a74');g.p(69,52,'#fff')}};
 const pista=hall.pista;
 hall.pista=async j=>{if(!m(j,'requisa'))return pista(j);
   if(!j.tiene('hechos2'))return G(j,'Aristóteles decía que la naturaleza no hace nada en vano. Una gorra con esquinas, tampoco.');
@@ -62,10 +63,10 @@ hall.pista=async j=>{if(!m(j,'requisa'))return pista(j);
 hall.antes=async(j,id,v,it)=>{
   if(!m(j,'requisa'))return false;
   if(id==='salida'){await G(j,'No me voy sin las tres. Si las dejo, para mañana son seis.');return true}
-  if(id==='cartelera'&&!j.tiene('hechos3')){
+  if(id==='cartelera'&&!j.tiene('hechos1')){
     await G(j,'Este cartel es nuevo. «Taller: prohibido mirar atrás de este cartel».');
     if(v==='mirar'&&!it&&!m(j,'vioCartel')){j.marcar('entrada.vioCartel');await G(j,'Qué raro. Me dieron unas ganas bárbaras.');return true}
-    j.dar('hechos3');j.sonar('papel');await G(j,'¡Atrás del cartel! ¡La número 3!');
+    j.dar('hechos1');j.sonar('papel');await G(j,'¡Atrás del cartel! ¡La número 1!');
     await j.decir('larralde','Te dije que no pusieras el cartel, Bato.');
     await j.decir('santamaria','Si no lo ponía, ¿cómo se iban a enterar de que estaba prohibido?');
     await yaEstan(j);return true}
@@ -88,7 +89,7 @@ alumno('torriani','Torriani','Torriani. La gorra le queda rara. Tiene ángulos.'
   await j.decir('torriani','La gorra no me la puedo sacar, profe. Está conectada en serie.');await G(j,'¿Y qué pasa si se la saca?');await j.decir('torriani','Se apagan los demás.')});
 hall.cosas.gorra={si:j=>m(j,'requisa')&&!m(j,'leyo'),nombre:'gorra de Torriani',zona:[enFila('torriani')-10,82,20,9],pie:[enFila('torriani')-22,140],mirar:j=>G(j,j.tiene('hechos2')?'Una gorra. Recuperó la redondez.':'Una gorra rectangular. En matemática lo habrían aplaudido.'),agarrar:gorra,empujar:gorra,abrir:gorra,usar:gorra,hablar:'La gorra no contesta. Torriani, tampoco.'};
 
-const yaEstan=j=>j.tiene('hechos2')&&j.tiene('hechos3')?leer(j):null;
+const yaEstan=j=>j.tiene('hechos1')&&j.tiene('hechos2')?leer(j):null;
 
 async function aparecen(j){
   j.sonar('papel');await j.esperar(500);
@@ -97,11 +98,10 @@ async function aparecen(j){
   await j.decir('cieri','Se te está cayendo otra vez.');
   await G(j,'¿Qué es eso?');
   await j.decir('torriani','Un apunte, profe. De conocimiento de los materiales.');
-  j.dar('hechos1');await G(j,'Acá dice «Hechos».');
-  await j.decir('larralde','Materiales hechos.');
-  await G(j,'«Número 01, coleccionable». Santo Tomás tenía cinco vías para probar que Dios existe. Para probar que hay más revistas, a mí me alcanza con «coleccionable».');
-  await j.decir('torriani','Pero no tiene cómo saber que son tres, profe.');
-  await G(j,'¡Todos en fila! ¡Por orden alfabético!');
+  j.dar('hechos3');await G(j,'¡La número 3! ¡La que sale mañana! ¡Lo sabía!');
+  await j.decir('larralde','¿Cómo que lo sabía?');
+  await G(j,'Digo… qué sorpresa. Una revista. Quién iba a decir.');
+  await G(j,'Y donde hay una 3, hubo una 1 y una 2. Eso no es filosofía: es contar. ¡Todos en fila! ¡Por orden alfabético!');
   await j.decir('santamaria','¿Por apellido o por apodo?');
   await j.fundido(()=>j.marcar('entrada.requisa'));
   await j.caminar(138,140);
@@ -125,26 +125,45 @@ async function leer(j){
   await j.decir('cieri','Nadie lo sabe, profe. Es el misterio más grande del colegio.');
   await j.decir('larralde','Después del gimnasio del tercer piso.');
   await G(j,'¡Me las llevo! ¡Las tres! ¡Y voy a averiguar quién las hace!');
-  await j.decir('santamaria','Profe, son las únicas que hay.');
-  await G(j,'¡Mejor! Que nadie se mueva. Esto lo tiene que saber Elisa. ¡Y el Dire! ¡Y todos!');
-  j.marcar('entrada.leyo');await salir(j)}
+  await j.decir('santamaria','Profe, son los originales.');
+  await j.decir('torriani','Tranquilo, Bato. Los cinco paquetes ya están esco…');
+  await j.decir('cieri','Trobi.');
+  await j.decir('torriani','…esco… larizados.');
+  await G(j,'¿Hay MÁS? ¡Que nadie se mueva!');
+  j.marcar('entrada.leyo');await escape(j)}
+
+// Todos corren. pasos: cuánto se los oye.
+async function correr(j,pasos){corre=ahora();for(let i=0;i<pasos;i++){j.sonar('paso');await j.esperar(260)}}
+
+async function escape(j){
+  await j.decir('cieri','¡Dale, Bato! ¡Corré!');
+  await correr(j,9);j.marcar('entrada.corrieron');corre=null;
+  await G(j,'Se movieron.');
+  await G(j,'Zenón decía que el movimiento no existe. Estos cinco no leyeron a Zenón.');
+  await G(j,'Bueno. Se acabó. Le voy a decir la verdad a Elisa.');
+  await salir(j)}
 
 async function salir(j){await j.caminar(38,132);j.sonar('puerta');await j.irA('vereda',80,124,1)}
 
+// La confesión. Elisa ya sabía todo.
 async function avisar(j){
   if(m(j,'seFue'))return j.irA('hall',44,132,1);
   await G(j,'¡Elisa! ¡Elisa!');await j.caminar(186,131);j.mirarA(1);
   await L(j,'¿Ya volviste? Te había calculado cinco horas. Estoy impresionada.');
-  await G(j,'¡Están los cinco de sexto ahí adentro! ¡Con una revista!');
-  await L(j,'¿Cuál de los números?');
-  await G(j,'¿Cómo?');
+  await G(j,'Te tengo que decir la verdad. No vine a buscar las pruebas.');
+  await L(j,'No me digas. ¿Ahora pongo la cara?');
+  await G(j,'Vine a sacar unas revistas. «Hechos», se llaman. Las tiene sexto. ¡Se burlan de un gráfico mío!');
+  await L(j,'¿Una revista? ¿En este colegio? Primera noticia.');
+  await G(j,'Tenés una adentro de la Odisea.');
+  await L(j,'Es un señalador.');
+  await G(j,'¡Los encontré repartiendo la número 3! ¡Y se me escaparon los cinco!');
   await L(j,'¡Qué barbaridad, Tuky! ¡Odio a Santamaría! ¡Lo odio!');
-  await G(j,'Todavía no te dije quién fue.');
-  await L(j,'Es un odio preventivo.');
-  await G(j,'¡Se burlan de un gráfico mío!');
-  await L(j,'¿Está bien hecho?');
+  await G(j,'Todavía no te dije quiénes eran.');
+  await L(j,'Es un odio preventivo. Y el gráfico, ¿está bien hecho?');
   await G(j,'El de ellos, sí.');
-  await G(j,'Hay que buscar al Dire. Y a Bit, el de técnicas digitales. Y a Amén, el de catequesis.');
+  await G(j,'San Agustín necesitó trece libros para sus Confesiones. A mí me salió en un minuto.');
+  await L(j,'Él tenía más para contar.');
+  await G(j,'¡Escondieron cinco paquetes por todo el colegio! Hay que traer al Dire. Y a Bit, el de técnicas digitales. Y a Amén, el de catequesis.');
   await L(j,'Es medianoche, Tuky. Amén está rezando y Bit está apagado.');
   await G(j,'¡Que lo reinicien!');
   await L(j,'Tranquilo, los traigo yo. Voy por el camino corto: Haedo, Morón y Troya.');
@@ -160,28 +179,26 @@ async function avisar(j){
   arranca=ahora();j.sonar('auto');await j.esperar(2300);auto=arranca=null;
   await j.irA('hall',44,132,1)}
 
-async function fuga(j){
+// Con Tuky afuera, los cinco se juntan y cada uno va a cuidar su escondite.
+async function plan(j){
   await j.esperar(400);
-  await j.decir('cieri','¿Se fue?');
-  await j.decir('larralde','Dijo que nadie se mueva.');
-  await j.decir('torriani','No dijo hasta cuándo.');
-  await j.decir('santamaria','Se llevó las tres. No hay copias. Y ahora quiere saber quién las hace.');
-  await j.decir('fridel','Pedimos cinco fotocopias por lector.');
-  await j.decir('santamaria','No cumplió nadie. Por eso nos pasan estas cosas.');
-  await j.decir('cieri','Si las lee el Dire, repetimos hasta el 2005.');
-  await j.decir('larralde','Hay que recuperarlas antes de que Zambri vuelva con los demás.');
-  await j.decir('torriani','Cada uno por su lado. En paralelo. Si se quema uno, los otros siguen andando.');
+  await j.decir('fridel','Volvimos al mismo lugar.');
+  await j.decir('santamaria','Nadie busca dos veces abajo de la misma escalera.');
+  await j.decir('larralde','Balance: perdimos los tres originales. Quedan los cinco paquetes de la número 3, uno en cada lugar del colegio.');
+  await j.decir('cieri','Si llegan enteros a las siete y media, mañana la lee todo el mundo. Si los encuentra el Dire, repetimos hasta el 2005.');
+  await j.decir('torriani','Cada uno salva el suyo. En paralelo. Si se quema uno, los otros siguen andando.');
   await j.decir('fridel','¿Y si vamos todos juntos?');
   await j.decir('torriani','Eso es en serie, Marquitos. Ya sabés cómo termina.');
-  await j.decir('cieri','¡Dale, Bato! ¡Corré!');
-  corre=ahora();for(let i=0;i<9;i++){j.sonar('paso');await j.esperar(260)}
-  await j.narrar('Cinco alumnos sueltos. Tres revistas. Cuatro profesores en camino.');
+  await correr(j,9);
+  await j.narrar('Cinco alumnos. Cinco escondites. Cuatro profesores en camino.');
   j.marcar('entrada.escaparon');corre=null;await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
-window.Revistas={aparecen,seguir:j=>m(j,'escaparon')?Juego.repartir(j):m(j,'seFue')?fuga(j):m(j,'leyo')?salir(j):j.tiene('hechos2')&&j.tiene('hechos3')?leer(j):null};
+window.Revistas={aparecen,seguir:j=>m(j,'escaparon')?Juego.repartir(j):m(j,'seFue')?plan(j):m(j,'corrieron')?salir(j):m(j,'leyo')?escape(j):j.tiene('hechos1')&&j.tiene('hechos2')?leer(j):null};
 const entrar=vereda.alEntrar;
 vereda.alEntrar=j=>m(j,'leyo')?avisar(j):entrar(j);
 // Quien ya había terminado una versión anterior sigue desde donde acababa.
-Juego.alSeguir=d=>{if(d.fin&&!d.grupo&&d.sala==='hall')d.fin=false};
+Juego.alSeguir=d=>{if(d.fin&&!d.grupo&&d.sala==='hall')d.fin=false;
+  // Antes la primera que aparecía era la número 1. Ahora es la 3.
+  if(d.marcas['entrada.requisa']&&!d.inv.includes('hechos3')&&!d.grupo)d.inv=d.inv.map(o=>o==='hechos1'?'hechos3':o)};
 }

@@ -26,9 +26,10 @@ const pegar=async j=>{j.quitar('chicle');j.quitar('antena');j.dar('cana');await 
 Juego.objeto('cana',{nombre:'antena con chicle',icono:p=>{p.l(4,20,19,5,'#c9ced8');p.l(4,21,19,6,'#7f88a4');p.o(19,5,3,3,'#ef8fb0');p.p(18,4,'#ffe0ea');p.r(2,19,4,4,'#23283c')},mirar:'Una caña de pescar llaves. Lo mío es la filosofía aplicada.'});
 Juego.objeto('llave',{nombre:'llave del colegio',icono:p=>{p.o(7,12,5,5,'#e2b93a');p.o(7,12,2,2,'#1e1835');p.r(12,11,10,3,'#e2b93a');p.r(17,14,2,4,'#e2b93a');p.r(20,14,2,3,'#e2b93a');p.r(12,11,10,1,'#fff0a0');p.r(3,15,4,2,'#ef8fb0')},mirar:'La llave del colegio. Me la confiaron en marzo. En abril me la pidieron de vuelta, pero pensé que era un chiste.'});
 Juego.objeto('pruebas',{nombre:'pruebas de sexto',icono:p=>{p.r(3,5,18,15,'#c9ad5e');p.r(3,3,8,3,'#c9ad5e');p.r(5,4,14,3,'#f3f1e4');p.r(3,8,18,12,'#dcc27a');p.r(11,5,2,15,'#a8323a')},mirar:j=>j.tarjeta('pruebas',PRUEBAS)});
-// Los cinco citaron la misma fuente. El misterio es quién hace esa revista.
-const PRUEBAS=Juego.alumnos.map(([,n])=>`<div>${n}. ¿Qué es el tiempo?<b>Ver «Hechos».</b></div>`).join('');
+// Los cinco citaron una revista que todavía no salió. Así se da cuenta Tuky de que ya la tienen.
+const PRUEBAS=Juego.alumnos.map(([,n])=>`<div>${n}. ¿Qué es el tiempo?<b>Ver Hechos n.º 3</b></div>`).join('');
 
+// Lo que le dice a Elisa es que va por «las pruebas». La verdad, que se le escapa hablando solo, es que va a sacar las revistas.
 // ---------- la vereda ----------
 const pasado=j=>j.marca('entrada.cayo');
 Juego.sala('vereda',{
@@ -41,7 +42,9 @@ Juego.sala('vereda',{
     await j.narrar('Ramos Mejía, 1998. Un martes, a las doce menos cuarto de la noche.');
     await j.caminar(88,126);
     await G(j,'Acá estamos. Entro, agarro las pruebas de sexto y salgo. Dos minutos.');
-    await L(j,'Las notas se entregan a las siete y media, Tuky. Confío plenamente en vos. Por eso traje un libro y una frazada.');
+    await L(j,'¿Qué pruebas?');
+    await G(j,'Las pruebas. Pruebas en el sentido… amplio de la palabra. Dos minutos.');
+    await L(j,'Confío plenamente en vos, Tuky. Por eso traje un libro y una frazada.');
     await G(j,'¡Gracias, mi amor! Un año de casados y ya me conocés.');
     await j.caminar(156,130);
     await G(j,'Mirá, tengo la llave. La saco con cuidado y…');
@@ -74,7 +77,7 @@ Juego.sala('vereda',{
       con:{chicle:'Si lo tiro solo, tengo una llave con chicle, allá abajo.',antena:'Llego a tocarla, pero no la agarro. Le falta algo pegajoso en la punta.',linterna:'Ya la veo. Verla no es el problema.',
         cana:async j=>{await G(j,'Despacio. Despacio. Respiro hondo. Soy una pradera.');j.sonar('tornillo');await j.esperar(900);j.quitar('cana');j.dar('llave');j.sonar('hallazgo');await G(j,'¡La tengo! ¡Elisa, la tengo!');await L(j,'Extraordinario, Tuky. Te felicito. Ahora alejate de la rejilla, por favor.')}}},
     luz:{nombre:'luz en el segundo piso',zona:[150,20,150,23],pie:[150,124],
-      mirar:async j=>{j.marcar('entrada.vioLuz');await G(j,'Hay una luz que camina por el segundo piso. Debe ser el portero.');await L(j,'El portero se jubiló en agosto.');await G(j,'Pobre. No pudo soltar.')},hablar:'¡Hola! …Se apagó. Volvió. Es tímida, hay que darle tiempo.'},
+      mirar:async j=>{j.marcar('entrada.vioLuz');await G(j,'Hay una luz que camina por el segundo piso. ¡Son ellos!');await L(j,'¿Quiénes?');await G(j,'Los… porteros. El portero.');await L(j,'El portero se jubiló en agosto.');await G(j,'Pobre. No pudo soltar.')},hablar:'¡Hola! …Se apagó. Volvió. Es tímida, hay que darle tiempo.'},
     cartel:{nombre:'cartel del colegio',zona:[145,42,168,9],pie:[170,124],mirar:'«Colegio Parroquial Juan XXIII». Nunca se me cayó una letra encima. Todavía.'},
     telefono:{nombre:'teléfono público',zona:[15,65,19,28],pie:[34,123],mirar:'Un teléfono público. Se come los cospeles y no da llamada. Epicteto diría que eso no depende de mí. El cospel, tampoco.',usar:'¿A quién llamo? Mi mamá ya duerme y Elisa está acá.',agarrar:'Lo descuelgo. Tiene tono. Nos miramos. Lo cuelgo.',hablar:'Hola. Sí. No, equivocado. …Era yo.'},
     afiche:{nombre:'afiche',zona:[202,71,21,28],pie:[204,123],mirar:'«Bariloche 98. Viaje de egresados.» Fui una vez de coordinador. Volvieron todos menos yo; me encontraron el jueves.',agarrar:'No tengo edad. Ni rodillas.'},
@@ -83,11 +86,11 @@ Juego.sala('vereda',{
       agarrar:async j=>{if(!j.marca('entrada.radioOff')){await L(j,'Ni se te ocurra. Estoy escuchando la radio.');return L(j,'Están hablando de los griegos y quiero saber en qué se equivocan.')}
         j.marcar('entrada.antena');j.dar('antena');await L(j,'Querías la antena, ¿no? Me di cuenta enseguida. Tu estrategia fue muy… visible.');await G(j,'¿Y por qué me contestaste?');await L(j,'Porque nadie me pregunta por los griegos. Llevala, y devolvela en la menor cantidad de partes posible.')},usar:'Primero la tengo que agarrar.',empujar:'Hace «boing». Muy lindo. Pero no me acerca a la llave.'},
     auto:{nombre:'auto',zona:[222,118,96,30],pie:[212,131],mirar:['Nuestro auto. Arranca en bajada y con fe.','San Agustín pedía ser bueno, «pero todavía no». Este auto pide lo mismo cada vez que le doy arranque.'],abrir:async j=>{await L(j,'¿Qué buscás?');await G(j,'Todavía no sé.');await L(j,'Tomate tu tiempo. Yo también miro cosas sin entenderlas. En los museos.')},empujar:'Ya lo empujé hoy. Desde Haedo.',usar:'Maneja Elisa. Lo decidimos entre los tres, con el seguro.'},
-    elisa:{nombre:'Elisa',zona:[206,87,18,48],pie:[190,131],mirar:'Elisa, mi mujer. Profesora de historia. Le puso un cuatro a un mapa de Grecia, por impreciso. En los pasillos le dicen Zambri, pero bajito.',agarrar:'Un año de casados y todavía le pido permiso para darle la mano.',empujar:'No. Aprecio mi vida.',usar:'Elisa no se usa. Se consulta, con turno.',hablar:charla,abrir:'Es muy reservada. Lo digo como filósofo: hay cosas que no se pueden conocer.'}
+    elisa:{nombre:'Elisa',zona:[206,87,18,48],pie:[190,131],mirar:['Elisa, mi mujer. Profesora de historia. Le puso un cuatro a un mapa de Grecia, por impreciso. En los pasillos le dicen Zambri, pero bajito.','Lee la Odisea. Una edición rara: es finita y está remachada.','No sospecha nada. Si me pregunta otra vez qué pruebas, me desmayo.'],agarrar:'Un año de casados y todavía le pido permiso para darle la mano.',empujar:'No. Aprecio mi vida.',usar:'Elisa no se usa. Se consulta, con turno.',hablar:charla,abrir:'Es muy reservada. Lo digo como filósofo: hay cosas que no se pueden conocer.'}
   }});
 async function charla(j){
   const n=+(j.cuenta('entrada.charlas'));
-  if(n===1)await L(j,'¿Ya está? Ah, no. Seguís afuera. Bueno, vas muy bien.');
+  if(n===1){await L(j,'¿Ya está? Ah, no. Seguís afuera. Bueno, vas muy bien.');await L(j,'¿Eran pruebas escritas u orales?');await G(j,'Impresas. Digo… escritas. Muy escritas.')}
   else if(n===2){await G(j,'¿Qué hacés con un mapa del tesoro?');await L(j,'Es la guía de calles.');await G(j,'Tiene una calavera.');await L(j,'Es Haedo.')}
   else if(n===3){await G(j,'¿Por qué tenés una antorcha?');await L(j,'Se quemó la luz del auto.');await G(j,'¡Qué práctica sos!')}
   else if(n===4){await G(j,'¿Quiénes eran esos señores que salieron corriendo?');await L(j,'Contrabandistas de reliquias. Preguntaban la hora.');await G(j,'Qué amables.')}
@@ -113,7 +116,7 @@ async function charla(j){
     if(k==='sombrero'){await L(j,'Mío. Es para el sol.');await G(j,'Son las doce de la noche.');await L(j,'Por eso está guardado.');await L(j,'Algún día un templo griego, Tuky. Un avión a hélice. Un mapa. Lejos de Ramos Mejía.');await G(j,'¡Qué lindo! ¿Y yo qué hago?');await L(j,'Vos cuidás el campamento. Desde Ramos Mejía.')}
     if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto año.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Torriani.')}
     if(k==='miedo'){await L(j,'Tuky, me casé con vos. Ya no me asusta nada.');await G(j,'¡Qué lindo lo que dijiste!');await L(j,'Además, soy una aventurera. En lo que tardás en abrir una puerta, yo descubro una estatua griega, me la roban y la recupero.');await G(j,'Jajaja. Abrigate.')}
-    if(k==='fe'){await L(j,'Muchísimo. Lo digo siempre, delante de gente.');await G(j,'¿Y cuando no hay gente?');await L(j,'Cuando no hay gente traigo la frazada.')}
+    if(k==='fe'){await L(j,'Muchísimo. Lo digo siempre, delante de gente.');await G(j,'¿Y cuando no hay gente?');await L(j,'Cuando no hay gente traigo la frazada.');await G(j,'¿Y si te dijera que vine por otra cosa?');await L(j,'Me sorprendería muchísimo. Avisame antes, así pongo la cara.')}
     if(k==='chau'){await L(j,'Por supuesto. Tomate cinco horas.');return}
   }}
 async function abrir(j){
@@ -137,13 +140,15 @@ Juego.sala('hall',{
     if(j.marca('entrada.luz'))return;
     await G(j,'No veo nada. No es miedo: es una respuesta evolutiva.');j.marcar('entrada.luz');j.sonar('agarrar');await j.esperar(500);
     await G(j,'¡Ah! El hall. Oscuridad, sombras en la pared… Es la caverna de Platón, pero con cartelera.');
-    await G(j,'A ver. ¿Dónde dejé las pruebas?')},
-  pista:async j=>G(j,j.marca('entrada.pruebas')?'En la caverna de Platón había sombras en la pared. Acá hay ojos abajo de la escalera. Diez. Habría que alumbrarlos.':'Platón decía que aprender es recordar. A ver si recuerdo: las pruebas las dejé arriba de algo. Arriba de algo con vidrio y copas.'),
+    await G(j,'Bueno. Estoy solo. Puedo decirlo: no vine por las pruebas. Vine a sacar las revistas.');
+    await G(j,'Santo Tomás decía que mentir está mal siempre. Pero una revista contra mí es una prueba. No mentí: fui impreciso.');
+    await G(j,'La número 3 sale mañana. Tiene que estar acá adentro. Y si de paso encuentro las otras pruebas, las de papel, tengo coartada.')},
+  pista:async j=>G(j,j.marca('entrada.pruebas')?'En la caverna de Platón había sombras en la pared. Acá hay ojos abajo de la escalera. Diez. Habría que alumbrarlos.':'Platón decía que aprender es recordar. A ver si recuerdo: las pruebas de verdad las dejé arriba de algo con vidrio y copas. Primero la coartada. Después las revistas.'),
   cosas:{
-    salida:{nombre:'puerta de calle',zona:[4,46,34,72],pie:[36,130],mirar:'La puerta de calle. Del otro lado está Elisa, leyendo con la frazada puesta.',abrir:async j=>{j.sonar('trueno');await L(j,'¡Suelten esa ánfora, que es del siglo quinto antes de Cristo!');await G(j,'¿Todo bien, mi amor?');await L(j,'¡Todo tranquilo, Tuky! ¡Estoy leyendo!');await G(j,j.marca('entrada.pruebas')?'Cómo se mete en los libros. Ahora, eso que se movió abajo de la escalera…':'Cómo se mete en los libros. Sigo buscando las pruebas.')},salida:true},
-    cartelera:{nombre:'cartelera',zona:[47,42,46,40],pie:[72,128],mirar:['«Se perdió una campera azul.» «Se encontró una campera azul.» Están una al lado de la otra. Hace meses.','«Charla de Filosofía: no se suspende por falta de público.» Fue un éxito. Vine yo.','«Taller de 6to: se ruega devolver el soldador. Y la puerta del taller.»'],agarrar:'Si saco una chinche se cae todo el sistema.'},
+    salida:{nombre:'puerta de calle',zona:[4,46,34,72],pie:[36,130],mirar:'La puerta de calle. Del otro lado está Elisa, leyendo con la frazada puesta.',abrir:async j=>{j.sonar('trueno');await L(j,'¡Suelten esa ánfora, que es del siglo quinto antes de Cristo!');await G(j,'¿Todo bien, mi amor?');await L(j,'¡Todo tranquilo, Tuky! ¡Estoy leyendo!');await G(j,j.marca('entrada.pruebas')?'Cómo se mete en los libros. Ahora, eso que se movió abajo de la escalera…':'Cómo se mete en los libros. Sigo buscando las revistas. Las pruebas. ¡Las pruebas!')},salida:true},
+    cartelera:{nombre:'cartelera',zona:[47,42,46,40],pie:[72,128],mirar:['Avisos de sexto. Ninguna revista. Digo, ninguna prueba. ¿Por qué me corrijo, si estoy solo?','«Se perdió una campera azul.» «Se encontró una campera azul.» Están una al lado de la otra. Hace meses.','«Charla de Filosofía: no se suspende por falta de público.» Fue un éxito. Vine yo.','«Taller de 6to: se ruega devolver el soldador. Y la puerta del taller.»'],agarrar:'Si saco una chinche se cae todo el sistema.'},
     copas:{nombre:'vitrina de trofeos',zona:[103,68,48,50],pie:[96,128],mirar:j=>G(j,j.marca('entrada.copas')?'Trofeos. Más horizontales que antes.':'Copas intercolegiales. Ninguna de filosofía. Los estoicos decían que no hay que desear lo que no depende de uno. Yo la copa la quiero igual.'),abrir:'Elisa me pidió, con mucho respeto, que no tocara nada de vidrio.',agarrar:'No gané ninguna. Sería deshonesto y, además, pesado.',empujar:'No. Me conozco.'},
-    carpeta:{si:j=>!j.marca('entrada.pruebas'),nombre:'carpeta con las pruebas',zona:[116,59,24,8],pie:[112,127],mirar:'¡Las pruebas de sexto! Arriba de la vitrina. Las apoyé un segundo. En octubre.',
+    carpeta:{si:j=>!j.marca('entrada.pruebas'),nombre:'carpeta con las pruebas',zona:[116,59,24,8],pie:[112,127],mirar:'¡Las pruebas de sexto, las de verdad! Las apoyé un segundo. En octubre. Si salgo con esto en la mano, todo lo que le dije a Elisa es cierto.',
       agarrar:tomar,usar:tomar,abrir:tomar,empujar:tomar},
     preceptoria:{nombre:'preceptoría',zona:[163,44,32,74],pie:[180,128],mirar:'La preceptoría. Ahí se decide quién llegó tarde. Figuro en el primer puesto, y soy profesor.',abrir:'Cerrada. Guardan los partes de amonestaciones como si fueran el Santo Grial.',hablar:'Permiso, ¿puedo pasar? …Me salió solo.',empujar:'No cede. Los preceptores tampoco.'},
     timbre:{nombre:'timbre',zona:[170,21,18,17],pie:[180,128],mirar:['San Agustín decía que sabía qué es el tiempo, siempre que nadie se lo preguntara. Para mí el tiempo es este timbre.','El timbre. Suena y salen todos corriendo. Aristóteles lo llamaba causa eficiente.'],usar:'No llego. Y a esta hora sería una declaración de guerra.'},
@@ -151,7 +156,7 @@ Juego.sala('hall',{
     patio:{nombre:'ventana al patio',zona:[203,33,36,50],pie:[220,128],mirar:'El patio, con luna. Hay una pelota quieta en el medio. No estaba quieta hasta que miré.',abrir:'Tiene reja. Una reja muy linda, para que uno se quede con gusto.'},
     escalera:{nombre:'escalera',zona:[246,10,74,72],pie:[244,130],mirar:'Sube al primer piso, al segundo, y según los de sexto, a un gimnasio que no figura en los planos.',usar:'No subo. Vine por dos minutos y ya van seis.'},
     fondo:{nombre:j=>j.marca('entrada.pruebas')?'¿ojos?':'hueco de la escalera',zona:[268,84,52,34],pie:[238,131],
-      mirar:j=>j.marca('entrada.pruebas')?final(j):G(j,'Un hueco oscuro. En todo colegio hay uno, y en todo hueco hay alguien. Hoy no, parece.'),
+      mirar:j=>j.marca('entrada.pruebas')?final(j):G(j,'Un hueco oscuro. Buen lugar para esconder una revista. O para esconder a cinco personas, pero no exageremos.'),
       hablar:j=>j.marca('entrada.pruebas')?final(j):G(j,'¿Hola? …Nada. Una nada bastante atenta.'),usar:j=>final(j,1),abrir:j=>final(j,1),empujar:j=>final(j,1),agarrar:j=>final(j,1),con:{linterna:j=>final(j,1)}}
   }});
 async function tomar(j){
@@ -160,8 +165,9 @@ async function tomar(j){
   j.marcar('entrada.pruebas');j.dar('pruebas');
   await G(j,'Pero las tengo. A ver si están todas… Un momento.');
   await j.tarjeta('pruebas',PRUEBAS);
-  await G(j,'Pregunté qué es el tiempo. San Agustín no supo contestar. Y los cinco pusieron lo mismo: «Ver Hechos».');
-  await G(j,'Hechos… No conozco a ese filósofo. ¿Será un presocrático?');
+  await G(j,'Pregunté qué es el tiempo. San Agustín no supo contestar. Y los cinco pusieron lo mismo: «Ver Hechos, n.º 3».');
+  await G(j,'Pero la número 3 todavía no salió. Sale mañana. Por eso vine.');
+  await G(j,'Si la citan, la leyeron. Si la leyeron, la tienen. Aristóteles estaría orgulloso. Yo estoy asustado.');
   await G(j,'Cieri, Santamaría, Larralde, Torriani y Fridel. Sexto año, industrial. Los que me soldaron la silla al piso.');
   await G(j,'¿Qué fue eso? Hay algo abajo de la escalera.')}
 async function final(j,forzado){
@@ -172,10 +178,13 @@ async function final(j,forzado){
   await G(j,'¿Y a ustedes qué les parece que parece?');
   await j.decir('santamaria','¿Eso entra en la prueba?');
   await G(j,'¡Es medianoche! ¡Sexto año! ¿Qué hacen acá? ¡Si ni de día vienen!');
-  await j.decir('larralde','Lo mismo que usted. Vinimos a buscar las pruebas.');
-  await j.decir('torriani','Citamos una fuente que no había que citar.');
-  await G(j,'¿Hechos? ¿Y quién es Hechos?');
-  await j.decir('fridel','Es una muy buena pregunta, profe. No la conteste nadie.');
+  await j.decir('larralde','Repartir. Digo… nada. Vinimos a repartir nada.');
+  await j.decir('torriani','Cinco paquetes de nada, profe.');
+  await j.decir('fridel','¿Y usted a qué vino?');
+  await G(j,'A buscar las revistas. ¡Las pruebas! Dije las pruebas.');
+  await j.decir('cieri','¿Qué revistas?');
+  await G(j,'¿Quién habló de revistas?');
+  await j.decir('santamaria','Usted.');
   j.sonar('timbre');j.marcar('entrada.todoLuz');await j.esperar(1900);
   await j.decir('santamaria','Ese timbre lo arreglamos nosotros en el taller.');
   await G(j,'¿Y?');

@@ -18,14 +18,14 @@ Juego.sala('patio',{
     g.r(150,70,50,30,'#28304e');g.r(152,72,46,20,'#8a93a8');for(let y=0;y<7;y++)g.r(152,72+y*3,46,1,'#5c6484');g.r(148,92,54,4,'#c99a62');g.r(152,62,46,8,'#a8323a');A.letras(g,'CANTINA',155,64,'#ffe9b0');
     g.r(104,100,22,8,'#c9d6e0');g.r(107,108,16,14,'#93a4c8');g.r(112,95,2,5,'#8a93a8');
     g.r(226,20,2,100,'#dfe4ea');g.o(227,19,1,1,'#e8c65a');g.r(220,118,14,4,'#8a93a8');
-    A.baldosas(g,118,160,'#6a5a5c','#8f7a74','#54484e');g.r(20,117,34,3,'#9a7448');g.r(24,120,3,8,'#4b5060');g.r(47,120,3,8,'#4b5060');
+    A.baldosas(g,118,160,'#6a5a5c','#8f7a74','#54484e');g.r(20,117,34,3,'#9a7448');g.r(24,120,3,8,'#4b5060');g.r(47,120,3,8,'#4b5060');if(!j.marca('patio.paquete'))Aula.paquete(g,28,120);if(j.marca('patio.soga')){const a=j.marca('patio.salvo');g.r(230,24,1,96,'#c9b98a');Aula.paquete(g,223,a?26:104);if(a){g.o(231,112,5,5,'#d9722e');g.l(226,112,236,112,'#5a2a14')}}
     g.x.save();g.x.globalAlpha=.5;g.l(40,158,120,120,'#e8d8a0');g.l(41,158,121,120,'#e8d8a0');g.x.restore();
     if(!j.marca('patio.pelota')){g.o(180,146,6,2,'#2a2230');g.o(180,141,5,5,'#d9722e');g.l(175,141,185,141,'#5a2a14');g.r(178,137,2,1,'#f2a86a')}
     Aula.noche(g,[[232,20,60,'#a8b8f0',.5],[175,84,60,'#ffcf80',.5]],'#9aa2d2')},
   async alEntrar(j){if(!await Juego.expediente(j,'patio',11,'el patio','Fridel'))return;
-    await j.decir('fridel','Hora: tarde. Lugar: patio. Un docente en el portón, de frente. Una pelota quieta, sin explicación.');
+    await j.decir('fridel','Hora: tarde. Lugar: patio. Dejé el paquete abajo del banco. Hay un docente en el portón y una pelota quieta, sin explicación.');
     await j.decir('amen','Amén.');await j.decir('fridel','Y un testigo que solo dice eso.')},
-  pista:async j=>j.yo('Amén no se mueve por ruidos ni por objetos. Creo que se mueve por un dato. Si alguno leyera algo que le interese…'),
+  pista:async j=>j.yo(j.marca('patio.salvo')?'Lo mío está arriba y a salvo. Amén no se mueve por ruidos ni por objetos. Creo que se mueve por un dato.':!j.marca('patio.paquete')?'El paquete está abajo del banco. Un banco es para sentarse. Tarde o temprano, alguien se sienta.':!j.marca('patio.soga')?'Buscan en los rincones. Nadie busca arriba. ¿Qué cosa del patio sube?':'El paquete está atado al mástil, pero se viene abajo. Falta un contrapeso. Algo redondo y sin dueño.'),
   cosas:{
     amen:{nombre:'Amén',zona:[261,78,18,54],pie:[238,138],mirar:'Amén, de catequesis. Custodia el portón con las manos juntas. Aprobar su materia cuesta un peso, según la lista de precios que salió en Hechos.',
       hablar:async j=>{const n=j.cuenta('patio.amen')%3;
@@ -39,7 +39,9 @@ Juego.sala('patio',{
     cantina:{nombre:'cantina',zona:[148,62,54,36],pie:[176,130],mirar:'Cerrada. Queda olor a tostado. Según el estudio, el olor es de 1996.',abrir:'La persiana tiene candado. El candado tiene cuatro números y un chicle.',hablar:'¿Hay alguien? …Contestó la heladera.'},
     bebedero:{nombre:'bebedero',zona:[103,94,24,28],pie:[114,132],mirar:'Funciona con la cuota de mantenimiento. No funciona.',usar:'Aprieto. Hace un ruido, piensa y no sale nada. Igual que en los orales.'},
     gimnasio:{nombre:'gimnasio del tercer piso',zona:[4,18,206,20],pie:[120,130],mirar:['El gimnasio del tercer piso. No lo terminaron porque se venía todo abajo. En su lugar hicieron dos aulas. Se concluye que los gimnasios pesan más.','Desde acá se ve una luz ahí arriba. En un gimnasio que no existe. Lo anoto y no lo miro más.'],usar:'Si alguien salta ahí, se termina el colegio.'},
-    mastil:{nombre:'mástil',zona:[222,18,10,104],pie:[212,132],mirar:'La bandera sube a las siete y media, con todos formados. Cuándo baja es un misterio. La revista también lo pregunta.',usar:'Tiene una soga. Una soga siempre sirve. Todavía no sé a quién.'},
-    banco:{nombre:'banco',zona:[20,112,34,16],pie:[62,136],mirar:'Alguien talló «11011010 estuvo acá». En la revista los alumnos también son números. O el que la hace pasó por este banco, o todos copiamos.',usar:'Me siento a pensar. Pensé. Me paro.'}
+    mastil:{nombre:'mástil',zona:[222,18,10,104],pie:[212,132],mirar:'La bandera sube a las siete y media, con todos formados. Cuándo baja es un misterio. La revista también lo pregunta.',usar:'Tiene una soga. Lo que se ata acá sube solo, siempre que haya algo que pese del otro lado.',con:{
+      paquete:async j=>{j.marcar('patio.soga');j.quitar('paquete');j.sonar('tela');await j.yo('Lo ato a la soga. Sube. Baja solo. Falta un contrapeso.')},
+      pelota:async j=>{if(!j.marca('patio.soga'))return j.yo('Una pelota atada a un mástil. Le falta la otra mitad de la idea.');j.sonar('tela');await Juego.salvar(j,'patio','La pelota baja. El paquete sube y queda atrás de la bandera, donde no mira nadie.','Mañana, a las siete y media, la izan con todos formados. Y cae la número 3.');j.quitar('pelota');await j.decir('amen','Amén.')}}},
+    banco:{nombre:'banco',zona:[20,112,34,16],pie:[62,136],agarrar:async j=>j.marca('patio.paquete')?j.yo('El banco no me lo llevo. Ya revisé.'):Juego.sacarPaquete(j,'patio','Recuperado. Seguía abajo del banco. Yo también habría buscado ahí primero.'),mirar:async j=>j.yo(!j.marca('patio.paquete')?'El paquete está abajo del banco. Sobresale un cuarenta por ciento.':'Alguien talló «11011010 estuvo acá». En la revista los alumnos también son números. O el que la hace pasó por este banco, o todos copiamos.'),usar:'Me siento a pensar. Pensé. Me paro.'}
   }});
 }

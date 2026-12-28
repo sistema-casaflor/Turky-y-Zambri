@@ -18,35 +18,46 @@ Juego.sala('biblioteca',{
   async alEntrar(j){
     if(!j.marca('laboratorio.salio')&&j.esta('larralde')&&j.esta('santamaria'))return encuentro(j);
     if(!await Juego.expediente(j,'biblioteca',10,'la biblioteca','Santamaría'))return;
-    await j.decir('santamaria','Llegué a la biblioteca. Zambri está en la puerta, de espaldas, leyendo. No me vio. Lo dejó dicho en voz alta.');
+    await j.decir('santamaria','Escondí el paquete atrás del manual de LOGO, en el estante de computación. Nadie lo abre desde el 86. Pero Zambri está en la puerta.');
     await j.decir('elisa','No vi a nadie.')},
-  pista:async j=>j.yo(j.esta('larralde')&&j.esta('santamaria')?'Ya somos dos en esta biblioteca. Las otras puertas necesitan un ruido, un objeto o un dato. Es cuestión de quién le sirve a quién.':'Zambri solo dejaría la puerta por algo griego. Es un dato. Todavía no sé para qué capítulo.'),
+  pista:async j=>j.yo(j.quien==='larralde'?(j.marca('laboratorio.salvo')?'Mi paquete está fichado. Más oficial que eso, no hay.':'El fichero no lo abre nadie. Mi paquete va ahí.'):j.marca('biblioteca.salvo')?'Lo mío está a salvo. Las otras puertas necesitan un ruido, un objeto o un dato. Es cuestión de quién le sirve a quién.':!j.marca('biblioteca.paquete')?'El paquete está atrás del manual de LOGO, en el estante de computación.':!j.marca('biblioteca.disfraz')?'Necesito que cuarenta revistas parezcan otra cosa. A los troyanos les pasó con un caballo. En el estante de historia está el libro.':'Ya parece la Ilíada. A Zambri le interesa cualquier cosa griega. Es cuestión de dárselo.'),
   cosas:{
     elisa:{nombre:'Elisa',zona:[37,82,18,50],pie:[72,134],mirar:'Zambri. Vigila la puerta con un libro abierto. En el libro hay una lupa, y en la lupa, un mapa. No pregunto.',
       hablar:async j=>{const n=j.cuenta('biblioteca.elisa');
         if(n%2){await j.yo('Señora, busco un libro.');await j.decir('elisa','No veo a nadie, así que no puedo contestarle. ¿Cuál?');await j.yo('La Ilíada.');await j.decir('elisa','Tercer estante. Y si lo ve a Santamaría, dígale que lo odio.');if(j.quien==='santamaria')await j.yo('Se lo digo.');else await j.yo('Está enterado.');return}
         await j.yo('¿Y si alguien necesitara salir por esa puerta?');await j.decir('elisa','Le prometí a mi marido que la iba a cuidar. Y yo cumplo.');await j.decir('elisa','Salvo que pase algo griego. En ese caso, no respondo de mí.')},
-      empujar:'Ni en un cuento fantástico.',agarrar:'No.',usar:'Zambri no se usa. Se cita, con fecha.'},
+      con:{paquete:darle,iliada:async j=>{await j.decir('elisa','La Ilíada. No la necesito: la sé. Dejala por ahí, a la vista de nadie.')}},empujar:'Ni en un cuento fantástico.',agarrar:'No.',usar:'Zambri no se usa. Se cita, con fecha.'},
     puerta:{nombre:'puerta de la biblioteca',zona:[2,46,34,72],pie:[72,132],salida:true,mirar:'La puerta principal. Adelante hay una profesora de historia. O sea, siglos de vigilancia.',abrir:async j=>{await j.decir('elisa','Escucho pasos. Qué edificio tan viejo.');await j.yo('Me dio la oportunidad de retroceder. La tomo.')}},
     pasillo:{nombre:'pasillo al laboratorio',zona:[284,46,34,72],pie:[288,134],salida:true,mirar:'Da al laboratorio.',abrir:async j=>{if(!j.marca('laboratorio.libre'))return j.yo('Del otro lado está Bit, contando. Va por once mil. En binario, es menos.');if(!j.marca('laboratorio.salio'))return j.yo('El laboratorio quedó sin docente. Espero acá: el que tiene que llegar es Larry. Es lo que pide el capítulo.');j.sonar('puerta');await j.irA('laboratorio',258,134,-1)}},
     estante:{nombre:'estante de historia',zona:[52,16,72,72],pie:[96,130],mirar:'Tercer estante: Grecia, Grecia, Grecia, un atlas de Haedo, Grecia.',agarrar:libro,abrir:libro,usar:libro},
-    estante2:{nombre:'estante de computación',zona:[196,16,72,100],pie:[232,130],mirar:['Un manual de LOGO. Es el libro más moderno de la colección.','Adentro del manual había un papel con dibujitos: una mano, una vela, una cruz. Estoy seguro de que significa algo. Las instrucciones dicen «pasar a otra letra», pero no dicen a cuál.'],agarrar:'El manual de LOGO se queda. Es patrimonio.'},
+    estante2:{nombre:'estante de computación',zona:[196,16,72,100],pie:[232,130],mirar:['Un manual de LOGO. Es el libro más moderno de la colección.','Adentro del manual había un papel con dibujitos: una mano, una vela, una cruz. Estoy seguro de que significa algo. Las instrucciones dicen «pasar a otra letra», pero no dicen a cuál.'],agarrar:async j=>{if(j.quien==='santamaria'&&!j.marca('biblioteca.paquete'))return Juego.sacarPaquete(j,'biblioteca','Acá está. Atrás del manual de LOGO, sin un solo rasguño. Ni el manual.');return j.yo('El manual de LOGO se queda. Es patrimonio.')},abrir:'Capítulo uno: la tortuga. Capítulo dos: la tortuga gira.'},
     fotocopiadora:{nombre:'fotocopiadora',zona:[104,92,24,26],pie:[116,132],mirar:'La fotocopiadora. En la bandeja quedó una hoja en blanco, con marca de remache. Alguien fotocopió una revista acá. No sé quién, y eso que soy de los que saben cosas.',usar:'Pide una moneda y la cuota al día. Tengo la moneda.'},
     mesa:{nombre:'mesa de lectura',zona:[132,74,58,42],pie:[160,132],mirar:'Hay una carta de agradecimiento al colegio. Muy sentida. Si uno se saltea un renglón de cada dos, cambia bastante.',usar:'Me siento a leer. Pasan veinte páginas. La persecución sigue igual.'},
-    fichero:{nombre:'fichero',zona:[271,84,16,34],pie:[270,134],mirar:'Buscar un libro lleva veinte minutos. Encontrar el libro equivocado, dos.',abrir:'Letra H: «Hechos». La ficha dice «autor: Los Profetas». Abajo, en lápiz: «averiguar quiénes».'},
+    fichero:{nombre:'fichero',zona:[271,84,16,34],pie:[270,134],mirar:'Buscar un libro lleva veinte minutos. Encontrar el libro equivocado, dos.',abrir:'Letra H: «Hechos». La ficha dice «autor: Los Profetas». Abajo, en lápiz: «averiguar quiénes».',con:{paquete:async j=>{if(j.quien!=='larralde')return j.yo('Ahí va el de Larry. Dos paquetes en un fichero ya es una colección.');await Juego.salvar(j,'laboratorio','Letra H, «Hechos». Cuarenta fichas nuevas. Nadie busca algo en el lugar que le corresponde.')}}},
     ventana:{nombre:'ventana',zona:[139,19,42,46],pie:[160,130],mirar:'Se ve el patio, con luna. Marquitos está hablando con un docente. El docente contesta siempre lo mismo.'},
     companero:{si:j=>j.esta('larralde')&&j.esta('santamaria'),nombre:j=>j.quien==='santamaria'?'Larry':'Bato',zona:j=>{const o=Juego._().E.otros[j.quien==='santamaria'?'larralde':'santamaria'];return o?[o.x-8,o.y-46,16,46]:[0,0,1,1]},pie:j=>{const o=Juego._().E.otros[j.quien==='santamaria'?'larralde':'santamaria'];return[o.x+(o.x>170?-24:24),o.y]},
       mirar:j=>j.yo(j.quien==='santamaria'?'Larry. Llegó por la puerta. En esta historia, eso ya es raro.':'Bato. Cuarenta minutos en una biblioteca y ya escribe como prólogo.'),
       hablar:async j=>{await j.decir('larralde','¿Avanzaste?');await j.decir('santamaria','Tengo el principio y el final. Me falta cómo salimos.')}}
   }});
-async function libro(j){if(j.marca('biblioteca.iliada'))return j.yo('Lo que queda es Grecia, pero en menor cantidad.');j.marcar('biblioteca.iliada');j.dar('iliada');await j.yo('La Ilíada. Edición escolar: sin los dioses y con cuestionario.')}
-// Primera reunión: termina lo hecho hasta ahora.
+// Un regalo griego.
+async function darle(j){
+  if(j.quien!=='santamaria')return j.yo('A Zambri que le escriba Bato. Yo tengo otro lugar en mente.');
+  if(!j.marca('biblioteca.disfraz')){await j.decir('elisa','Santamaría, eso que no estoy viendo es una revista. Tráigame algo griego y ahí hablamos.');return}
+  await j.yo('Señora, le devuelvo la Ilíada.');
+  await j.decir('elisa','Pesa como cuarenta Ilíadas.');
+  await j.yo('Es la edición anotada.');
+  await j.decir('elisa','Un regalo griego. Yo sé cómo termina esto. La dejo entrar igual.');
+  await Juego.salvar(j,'biblioteca','La guardó en la cartera. Es la única que nadie va a revisar.')}
+Juego.objetos.paquete.con={iliada:async j=>{if(j.quien!=='santamaria')return j.yo('Esa idea es de Bato. No le toco los libros.');j.marcar('biblioteca.disfraz');j.quitar('iliada');j.sonar('papel');await j.yo('Le pongo las tapas de la Ilíada al paquete. De afuera, Homero. De adentro, nosotros… digo, ellos. Los que la hacen.')}};
+async function libro(j){if(j.quien!=='santamaria')return j.yo('Los libros son cosa de Bato. Yo leo planos.');if(j.marca('biblioteca.iliada'))return j.yo('Lo que queda es Grecia, pero en menor cantidad.');j.marcar('biblioteca.iliada');j.dar('iliada');await j.yo('La Ilíada. Edición escolar: sin los dioses y con cuestionario.')}
+// La primera reunión: Larralde salió gracias a Torriani.
 async function encuentro(j){
   await j.caminar(212,136);j.mirarA(-1);
   await j.decir('larralde','Bato. Soy el 00000101.');
   await j.decir('santamaria','¿Cómo saliste?');
   await j.decir('larralde','Trobi prendió el torno. Causa y efecto, en ese orden.');
-  await j.decir('santamaria','Primer pasillo libre. Quedan cuatro puertas, cinco docentes y tres revistas.');
+  await j.decir('santamaria','Primer pasillo libre. ¿Y tu paquete?');
+  await j.decir('larralde','Acá. Va al fichero, en la letra H.');
   await j.decir('elisa','No escuché nada. Y hablen más bajo, que no escucho.');
-  j.marcar('laboratorio.salio');await j.creditos()}
+  j.marcar('laboratorio.salio')}
 }

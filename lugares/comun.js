@@ -10,6 +10,8 @@ const Aula=window.Aula={
   ventana(g,x,y,w=34,h=40){g.r(x-3,y-3,w+6,h+6,'#e9e7da');g.grad(x,y,w,h,['#141c48','#2c3a78','#40508c']);g.r(x+w/2,y,1,h,'#e9e7da');g.r(x,y+h/2,w,1,'#e9e7da');g.r(x-5,y+h+3,w+10,3,'#b5b3a8')},
   mesa(g,x,y,w,h=18,c='#8c6644'){g.r(x,y,w,4,c);g.r(x,y,w,1,'#d8a870');g.r(x,y+4,w,1,'#3a2620');g.r(x+3,y+5,3,h,'#4b5060');g.r(x+w-6,y+5,3,h,'#4b5060')},
   conducto(g,x,y){g.r(x,y,26,16,'#7f88a4');g.r(x+1,y+1,24,14,'#1a2040');for(let i=0;i<4;i++)g.r(x+2,y+3+i*3,22,1,'#9aa4c0');for(const[a,b]of[[1,1],[24,1],[1,14],[24,14]])g.p(x+a,y+b,'#e8e8ee')},
+  // el paquete de revistas, para dibujarlo donde esté escondido
+  paquete(g,x,y){g.r(x,y,16,10,'#ececec');g.r(x,y,16,1,'#fff');g.r(x+1,y+2,14,2,'#4a4a55');g.r(x+1,y+6,14,1,'#9a9aa4');g.r(x,y+9,16,1,'#a8a69a');g.r(x+7,y,2,10,'#a8323a')},
   // de noche, con una luz prendida
   noche(g,luces,fuerza='#8d93c4'){g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,fuerza);g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,10);g.vineta(.38)},
 };
@@ -33,9 +35,24 @@ Juego.respuestas('larralde',{mirar:['Sin tensión. Me refiero a la eléctrica.',
 Juego.respuestas('santamaria',{mirar:['Así, a primera vista, es un objeto. Por eso mismo desconfío.','En un cuento, esto aparecería de nuevo al final.'],agarrar:['Lo dejo. Todo narrador sabe cuándo no tocar algo.'],usar:['No encuentro el uso. Tampoco le encuentro la metáfora.'],abrir:['No se abre. Queda a interpretación del lector.'],hablar:['Guarda silencio. Escribe mejor que yo.'],empujar:['Se resiste. Un personaje secundario con carácter.'],con:['Lo junté y no pasó nada. Nota al pie: insistir.']});
 Juego.respuestas('torriani',{mirar:['Bien hecho no está. Pero está hecho.','Tolerancia: más o menos un metro.'],agarrar:['Está abulonado. Y mal.'],usar:['Se podría usar, si estuviera terminado. Como el gimnasio.'],abrir:['No cede. Con una barreta es otra conversación.'],hablar:['No habla. Las máquinas avisan con ruidos.'],empujar:['Lo muevo dos milímetros. Con dos kilos de cartón, estas paredes no me ofrecen garantías.'],con:['No encastra. Se puede limar, pero no hoy.']});
 
+// ---------- los cinco escondites ----------
+// Cada uno dejó un paquete de la número 3 en su lugar. Está mal escondido: hay que sacarlo y ponerlo donde no lo encuentre el profesor.
+// Nadie pierde por tardar. Con los cinco a salvo termina lo hecho hasta ahora.
+const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio'];
+Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.r(3,6,18,14,'#ececec');p.r(3,6,18,1,'#fff');p.r(5,8,14,3,'#4a4a55');for(let y=13;y<19;y+=2)p.r(6,y,11,1,'#8a8f9c');p.r(3,20,18,2,'#b5b3a8');p.r(11,6,2,16,'#a8323a')},
+  mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Sale mañana. Si nadie la encuentra hoy.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
+Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
+Juego.salvar=async(j,lugar,...textos)=>{
+  const van=LUGARES.filter(l=>l===lugar||j.marca(l+'.salvo')).length;
+  j.sonar('hallazgo');for(const t of textos)await j.yo(t);
+  if(van<5){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?'Un paquete a salvo. Faltan cuatro.':van===4?'Cuatro paquetes a salvo. Falta uno solo.':`Van ${van} paquetes a salvo. Faltan ${5-van}.`)}
+  await j.narrar('Cinco paquetes, cinco lugares, ningún profesor enterado. Zambri dice que no vio nada.');
+  await j.narrar('Falta recuperar los tres originales. Están en la sala de profesores, bajo llave.');
+  j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
+
 // ---------- el conducto une el laboratorio y el taller ----------
 // Lo que se pasa por el conducto llega si hay alguien del otro lado.
-window.Conducto=async(j,o,quien,sala)=>{const n=Juego.objetos[o].nombre;
+window.Conducto=async(j,o,quien,sala)=>{if(o==='paquete')return j.yo('No. Cada uno cuida el suyo. En paralelo.');const n=Juego.objetos[o].nombre;
   if(!j.pasar(o,quien,sala))return j.yo('No hay nadie del otro lado. Se perdería en el sistema, como las cuotas.');
   j.sonar('tela');await j.yo(`Va por el conducto: ${n}.`);await j.decir(quien,'¡Recibido!')};
 
@@ -44,7 +61,7 @@ Juego.repartir=async j=>{
   const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'biblioteca',x:170,y:136},fridel:{sala:'patio',x:130,y:138}};
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
-  await j.narrar('Veinte minutos después, Zambri volvió con refuerzos y les dio una sola orden:');
+  await j.narrar('Veinte minutos después, Zambri volvió con refuerzos. Hay que encontrar cinco paquetes. Les dio una sola orden:');
   await j.narrar('«Cada uno cuida una puerta. De frente. Y no se den vuelta por nada».');
   await j.cambiar('larralde')};
 // Presentación de cada lugar, una sola vez. autor: quién lo sigue escribiendo.
