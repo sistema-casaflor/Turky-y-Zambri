@@ -256,7 +256,7 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel(ancho());s.fondo(fondo,j)}
     g.ox=seguirlo(dt);g.x.save();g.x.translate(-g.ox,0);g.pegar(fondo);s.vivo?.(g,t,j);
     const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,corre:q.id===E.quien?!!caminando?.corre:!!q.corre,j});
+    for(const q of l){const p=Dibujo.figura(q.id,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id===E.quien?!!caminando:!!q.anda,corre:q.id===E.quien?!!caminando?.corre:!!q.corre,tentado:q.tentado,codea:q.codea,j});
       // escala: [ancho, alto], para el que está lejos o agachado. marco: el hueco por el que se lo ve
       const poner=()=>q.escala?g.parar(p,q.x,q.y,(q.dir??1)<0,...q.escala):g.pegar(p,q.x-Dibujo.PX,q.y-Dibujo.PY,(q.dir??1)<0);if(q.marco)g.porEl(q.marco,poner);else poner()}
     s.encima?.(g,t,j);g.x.restore();g.ox=0;if(cerca)cerca(g,t-corte);

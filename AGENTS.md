@@ -146,7 +146,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 
 ## Reglas de la casa
 
-- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizzo, con dos zetas), nunca otros nombres ni apellidos. La única excepción la pidió Bat: Elisa le dice a Tuky «Gerardo», «Gerardito» o «amor», nunca «Tuky».
+- Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizzo, con dos zetas), nunca otros nombres ni apellidos. La única excepción la pidió Bat: Elisa le dice a Tuky «Gerardo», «Gerardito» o «amor», nunca «Tuky». Cieri también le dice «Gerardo» una vez, en el encuentro.
 - El curso es siempre «sexto B».
 - El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de sexto B.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.

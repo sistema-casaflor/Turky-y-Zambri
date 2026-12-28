@@ -40,6 +40,8 @@ const FX={
   // lo que se escucha del otro lado de una puerta
   pasos:t=>{for(let i=0;i<4;i++){soplo(t+i*.34,.11,.5,190);soplo(t+i*.34+.07,.05,.12,900)}},
   llaves:t=>{for(let i=0;i<7;i++)punteo(2300+(i*613)%900,t+i*.07+(i%3)*.02,.16,.035,master,'triangle')},
+  // una risa que se escapa por la nariz
+  pfff:t=>{soplo(t,.2,.4,2600,'bandpass');for(let i=0;i<4;i++)soplo(t+.24+i*.1,.06,.26-i*.05,1500,'bandpass')},
   tos:t=>{for(const d of[0,.3])soplo(t+d,.17,.6,620,'bandpass')},
   murmullo:t=>{for(let i=0;i<7;i++)punteo(118+(i*37)%46,t+i*.15,.17,.09,master,'sawtooth')},
   choque:t=>{soplo(t,.4,.6,420);for(let i=0;i<5;i++)punteo(420+i*97,t+.03+i*.05,.3,.05,master,'square')}
