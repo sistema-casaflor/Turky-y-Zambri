@@ -1,14 +1,13 @@
-// Lo que se encuentra y se lleva para los acertijos: revistas sueltas, la pila, la tarjeta, el teclado, el led y el Leprus.
+// Lo que se encuentra y se lleva para los acertijos: las revistas escondidas, el destornillador, la pila, la tarjeta, el teclado, el led y el Leprus.
 {
 const A=Arte,{pieza,TINTA}=A;
-// Una Hechos tirada en un lugar, para encontrarla y leerla. Llamarla antes de Ronda.armar:
-//   Juego.revista('patio',2,{x,y,pie,nombre,mirar,hallar:'lo que dice al agarrarla'})
-Juego.revista=(lugar,n,d)=>{const s=Juego.salas[lugar],marca=lugar+'.hechos'+n,fondo=s.fondo,falta=j=>!j.marca(marca);
-  s.fondo=(g,j)=>{fondo.call(s,g,j);if(!falta(j))return;const{x,y}=d;pieza(g,[[x,y+.6],[x+11,y-.6],[x+11.6,y+13],[x+.6,y+14]],'#fffae0',1.1);g.poli([[x+1.4,y+2],[x+9.8,y+1],[x+10,y+4.4],[x+1.6,y+5.4]],{1:'#8c84b0',2:'#241440',3:'#5c4490'}[n]);for(let i=0;i<3;i++)g.v([[x+2.6,y+7.6+i*2],[x+9-(i*2)%3,y+7+i*2]],.7,'#7c6ca0')};
-  const tomar=async j=>{j.marcar(marca);j.dar('hechos'+n);await j.yo(d.hallar);if(j.cuenta('hechos.halladas')===1)await j.yo('Me la llevo para leerla. Con nosotros nunca se sabe qué quedó escrito ahí.')};
-  s.cosas={['hechos'+n]:{si:falta,nombre:d.nombre||'una Hechos',zona:[d.x-2,d.y-2,16,18],pie:d.pie,mirar:d.mirar,agarrar:tomar,usar:tomar,abrir:tomar},...s.cosas}};
-// El paquete también se puede leer: son todas la número 3.
-Juego.objetos.paquete.abrir=async j=>{await j.yo('Saco una sin desatar el hilo. Es la número 3.');await Hechos.leer(3)};
+// Una Hechos escondida. Hay una sola número 1 y una sola número 2 en todo el colegio, y nunca están a la vista: primero hay que abrir, levantar o resolver algo.
+//   await Juego.hallarHechos(j,'taller',1,'lo que dice al encontrarla')   la da y la abre en letra grande
+Juego.hallarHechos=async(j,lugar,n,...textos)=>{j.marcar(lugar+'.hechos'+n);j.dar('hechos'+n);for(const t of textos)await j.yo(t);await Hechos.leer(n)};
+// Para las pistas que mandan a leer la 2, mientras no apareció
+Juego.dos=j=>j.marca('laboratorio.hechos2')?'':' En el laboratorio había una escondida. Larry tiene que buscar.';
+Juego.objeto('destornillador',{nombre:'destornillador',icono:p=>{p.v([[4.6,19.4],[10.4,13.4]],6.4,TINTA);p.v([[4.6,19.4],[10.4,13.4]],4.4,'#e8304c');p.v([[5,18],[9.4,13.4]],1.1,'#ffb0b0');p.v([[11,12.8],[20,3.6]],3,TINTA);p.v([[11,12.8],[20,3.6]],1.6,'#d0c8f0')},
+  mirar:'Un destornillador. Punta plana, mango pelado. Para algo cerrado con tornillos, y acá todo está cerrado con tornillos.',conNada:'Eso no tiene tornillos. Tiene suerte.'});
 
 Juego.objeto('pila',{nombre:'pila de 9 volts',icono:p=>{pieza(p,[[6,7],[18,6.4],[18.4,21],[6,21.6]],'#4c5c98',1.6);p.poli([[6.4,7.6],[17.8,7],[18,11],[6.4,11.6]],'#ffd45c');for(const x of[9,15]){p.v([[x,6.4],[x,3.6]],4,TINTA);p.v([[x,6],[x,4]],2.4,'#d0c8f0')}p.v([[9,16.4],[12,16.2]],1.3,'#fffae0');p.v([[13.6,16.4],[16.4,16.2]],1.3,'#fffae0');p.v([[15,14.8],[15,17.8]],1.3,'#fffae0')},
   mirar:'Una pila de nueve volts, de las cuadradas. La lengua no se la pongo. Ya lo hice una vez.',conNada:'Son nueve volts. Hay que ponerlos en algo que los sepa aprovechar.'});

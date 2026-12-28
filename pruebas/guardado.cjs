@@ -4,7 +4,7 @@ const {abrir,acercar}=require('./ver.cjs');
 const st=()=>q.evaluate(()=>({...Juego._(),seguir:!document.getElementById('seguir').hidden}));
 const eq=(n,c)=>{console.log(c?'ok ':'MAL',n);if(!c)process.exitCode=1};
 const cerrarYabrir=async()=>{const n=await cx.newPage();await q.close({runBeforeUnload:true});q=n;await q.goto(url);await q.waitForSelector('#titulo:visible')};
-const avanza=async h=>{for(let i=0;i<500;i++){const s=await st();if(h?h(s):!s.ocupado)return s;if(s.avanzar)await q.keyboard.press('.');await q.waitForTimeout(30)}throw Error('colgado')};
+const avanza=async h=>{for(let i=0;i<500;i++){const s=await st();if(await q.evaluate(()=>Hechos._().abierta)){await q.keyboard.press('Escape');continue}if(h?h(s):!s.ocupado)return s;if(s.avanzar)await q.keyboard.press('.');await q.waitForTimeout(30)}throw Error('colgado')};
 const tocar=async id=>{await acercar(q,id);const r=await q.evaluate(id=>{const c=Juego.salas[Juego._().E.sala].cosas[id].zona,b=document.getElementById('escena').getBoundingClientRect();return[b.left+(c[0]+c[2]/2-Juego._().cam)/320*b.width,b.top+(c[1]+c[3]/2)/160*b.height]},id);await q.mouse.click(...r)};
 const poner=async d=>{await q.evaluate(d=>localStorage.setItem('tuky-y-zambri',JSON.stringify(d)),d);await q.goto('about:blank');await q.goto(url);await q.waitForSelector('#seguir:visible')};
 const M=(...m)=>Object.fromEntries(m.map(k=>['entrada.'+k,true]));
@@ -35,7 +35,7 @@ await corta('Son ustedes');eq('vuelve al hueco de la escalera',!(await st()).ocu
 const seguir=async()=>{await cerrarYabrir();await q.click('#seguir');await q.waitForTimeout(200);await avanza()},elegir=async n=>{await q.click(`#caras [data-q=${n}]`);await q.waitForTimeout(150);await avanza()};
 await tocar('luz');await q.waitForTimeout(100);await avanza();await q.click('[data-v=abrir]');await tocar('cajonera');await q.waitForTimeout(100);await avanza();await elegir('fridel');await q.click('[data-v=agarrar]');await tocar('pelota');await q.waitForTimeout(100);await avanza();const g=(await st()).E;await seguir();s=await st();
 eq('recuerda a quién se manejaba, dónde y con qué',s.E.quien==='fridel'&&s.E.sala==='patio'&&s.E.inv.join()==='pelota'&&Math.abs(s.E.x-g.x)<4);
-eq('recuerda a los otros',JSON.stringify(s.E.otros)===JSON.stringify(g.otros)&&s.E.otros.larralde.inv.join()==='fusible'&&s.E.otros.tuky.inv.includes('hechos1'));
+eq('recuerda a los otros',JSON.stringify(s.E.otros)===JSON.stringify(g.otros)&&s.E.otros.larralde.inv.join()==='fusible,destornillador'&&!s.E.otros.tuky.inv.length);
 await elegir('larralde');eq('y se puede volver a ellos',(await st()).E.sala==='laboratorio');
 // a mitad de cambiar de personaje
 await q.click('#caras [data-q=cieri]');await q.waitForTimeout(120);await seguir();s=await st();eq('cerrar mientras cambia no pierde a nadie',Object.keys(s.E.otros).length===6&&!s.E.otros[s.E.quien]&&s.E.grupo.length===6);
@@ -51,7 +51,7 @@ await q.evaluate(()=>{for(const l of['taller','patio','computacion','preceptoria
 await q.waitForTimeout(700);await cerrarYabrir();eq('terminado: sigue habiendo Continuar',(await st()).seguir);await q.click('#seguir');eq('y muestra los créditos',(await st()).modo==='creditos');
 await q.click('#volver');await q.waitForTimeout(200);eq('desde los créditos se puede seguir',(await st()).modo==='juego');
 // quien terminó cuando el juego acababa en la fuga sigue con los seis
-await poner({sala:'hall',x:44,y:132,dir:1,inv:['linterna','pruebas','hechos1','hechos2','hechos3'],fin:true,marcas:M('cayo','luz','copas','pruebas','salieron','todoLuz','requisa','leyo','seFue','escaparon')});await q.click('#seguir');await q.waitForTimeout(200);await avanza();s=await st();eq('el final de la fuga sigue con los seis',s.E.grupo?.length===6&&s.E.otros.tuky.inv.includes('hechos3'));
+await poner({sala:'hall',x:44,y:132,dir:1,inv:['linterna','pruebas','hechos1','hechos2','hechos3'],fin:true,marcas:M('cayo','luz','copas','pruebas','salieron','todoLuz','requisa','leyo','seFue','escaparon')});await q.click('#seguir');await q.waitForTimeout(200);await avanza();s=await st();eq('el final de la fuga sigue con los seis',s.E.grupo?.length===6&&!s.E.otros.tuky.inv.includes('linterna'));
 // quien jugaba cuando eran cinco suma al sexto, sin perder nada
 await poner({sala:'patio',x:130,y:138,dir:1,inv:['pelota'],quien:'fridel',fin:true,grupo:['larralde','torriani','cieri','santamaria','fridel'],otros:Object.fromEntries([['larralde','biblioteca'],['torriani','taller'],['cieri','preceptoria'],['santamaria','biblioteca']].map(([q,s])=>[q,{sala:s,x:150,y:136,dir:1,inv:[]}])),marcas:{'patio.visto':true,'patio.salvo':true}});await q.click('#seguir');await q.waitForTimeout(200);await avanza();s=await st();eq('la biblioteca vieja pasa a ser computación',s.E.otros.santamaria.sala==='computacion');eq('una partida de cinco suma al sexto',s.modo==='juego'&&s.E.grupo.length===6&&s.E.inv.join()==='pelota');await elegir('marquevichi');eq('y se lo puede manejar',(await st()).E.sala==='tercero');
 // el gimnasio pasó a ser el tercer piso
