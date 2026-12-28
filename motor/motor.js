@@ -150,8 +150,12 @@ const responder=async(k,r)=>{r=Array.isArray(r)?rotar(k,r):r;if(typeof r==='func
 const correr=async f=>{if(ocupado)return;ocupado=true;historia=false;document.body.classList.add('ocupado');
   try{await f()}catch(e){if(e!==CORTE)throw e}finally{ocupado=historia=llegando=false;document.body.classList.remove('ocupado');if(modo==='juego')guardar();
     const p=pedido;pedido=null;frase();if(p&&modo==='juego'&&(p.siempre||p.sala===E.sala&&p.quien===E.quien))correr(p.f)}};
-// ¿se puede hacer algo ahora? Sí, salvo en una escena de la historia o con un papel en primer plano
-const puede=()=>modo==='juego'&&!(ocupado&&(historia||cerca||!$('tarjeta').hidden||$('telon').classList.contains('baja')));
+// lo que se abre arriba de la escena: un papel, un acertijo o una revista
+const tapado=()=>['tarjeta','mesa','hechos'].some(i=>$(i)&&!$(i).hidden);
+// para lo que necesita al jugador, como un acertijo: si pidió otra cosa, la escena se corta ahí
+J.cortar=()=>{if(apurado())throw CORTE};
+// ¿se puede hacer algo ahora? Sí, salvo en una escena de la historia o con algo tapando la escena
+const puede=()=>modo==='juego'&&!(ocupado&&(historia||cerca||tapado()||$('telon').classList.contains('baja')));
 // lo que pide el jugador: ahora mismo o, si están hablando, apenas termine de pasar lo que falta
 const pedir=(f,siempre)=>{if(!ocupado)return correr(f);if(!puede())return;pedido={f,siempre,sala:E.sala,quien:E.quien};
   for(const a of[...apuros])a();if(opciones)opciones();
