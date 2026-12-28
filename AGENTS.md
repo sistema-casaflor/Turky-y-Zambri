@@ -94,14 +94,38 @@ Desde la fuga se maneja a los seis: abajo aparecen las caras (`#caras`), y con l
 
 El ejemplo para copiar: `lugares/laboratorio/guion.js` y `lugares/taller/guion.js`.
 
+## Acertijos de cerca, revistas y objetos que se pasan
+
+Todos son de escuela técnica. La pista está en una Hechos que se encuentra y se lee, o a la vista en el lugar. No hace falta ser técnico para resolverlos, pero lo que dicen tiene que ser cierto.
+
+- `lugares/tecnica/mesa.js` abre un acertijo en primer plano: `await Mesa.abrir({titulo, estado, dibujar, zonas, tocar})`. Los que hay están en `lugares/tecnica/acertijos.js`, y sirven de ejemplo.
+- `lugares/tecnica/cosas.js` tiene los objetos nuevos. `Juego.revista('patio', 2, {x, y, pie, mirar, hallar})` deja una Hechos 2 para encontrar en el patio. Va antes de `Ronda.armar`.
+- Los que coinciden en dirección se pasan objetos, usándolos sobre el compañero. Un objeto con `grande:'por qué no entra'` no pasa por el conducto: hay que entregarlo en mano, y para eso los dos se tienen que dejar atrapar.
+- Los chistes salen de las Hechos o de lo que cuente alguno de los seis.
+
+| Lugar | Acertijo | Dónde está la pista |
+|---|---|---|
+| laboratorio | resistencia de 470 ohms para un led | Hechos 2, página 2, y el código de colores |
+| taller | cambiar dos fases del torno | la tapa del tablero |
+| preceptoría | legajo 11011010, en binario: 218 | Hechos 2, tapa |
+| patio | candado del kiosco: 1720 | Hechos 2, contratapa, glosario |
+| gimnasio | dos lamparitas: en serie no avisan a nadie | probando |
+| computación | el armario se abre con la tarjeta Juan 23, que está en el kiosco | Hechos 2, página 2 |
+| computación | la PC: sacar el disquete, apretar una tecla y pasar el mensaje en clave a la letra Symbol | Hechos 2, página 2, y la pista de Bato |
+
+- El teclado de la PC está en preceptoría y no entra por el conducto: Cieri y Santamaría se tienen que encontrar en dirección.
+- El Leprus de Bato distrae a un docente por vez, desde la PC de computación. Es todo de mentira. Los efectos están en la lista `LEPRUS`, arriba de `lugares/computacion/guion.js`: para sumar uno, se agrega un renglón. Un lugar está contagiado cuando `j.marca('leprus')` vale su nombre.
+
 ## La ronda, la linterna y la dirección
+
+Docentes y chicos no conversan: los chicos están escondidos. «Hablar» con un docente es escucharlo hablar solo (`SOLOS`, en `lugares/ronda.js`). Solo se cruzan cuando los atrapan y en dirección.
 
 Todo pasa a oscuras. Está en `lugares/ronda.js`, y cada lugar se suma al final de su guión con `Ronda.armar('patio', {...})`: qué puerta tiene, dónde está la llave de luz, dónde esconderse y dónde sale el conducto.
 
 - Si algo pide luz: `if(!await Ronda.hayLuz(j,'No se lee nada.'))return;`. Con la luz prendida, la segunda cosa que se hace trae al docente. Mirar no cuenta, y no corre ningún reloj.
 - Si algo hace ruido: `await Ronda.ruido(j)`. El docente viene enseguida y hay que esconderse.
 - `quieto:j=>…` dice cuándo el docente está distraído, y `libre:j=>…` cuándo ya no está y se puede salir.
-- Al que ven lo mandan a `lugares/direccion/`. La llave cuelga alta: uno solo no llega, con otro que haga patita sí, y salen todos. Para rescatar a uno solo hay que dejarse atrapar (abrir la puerta igual) o mandarle la llave por el conducto. Si cae el que la lleva, la vuelven a colgar. Siempre tiene que haber una forma de salir.
+- Al que ven lo mandan a `lugares/direccion/`. La llave cuelga alta: uno solo no llega, con otro que haga patita sí, y salen todos. Con tres o más presos también se puede gritar «¡Ferrando!»: viene corriendo, abre y se escapan. Para rescatar a uno solo hay que dejarse atrapar (abrir la puerta igual) o mandarle la llave por el conducto. Si cae el que la lleva, la vuelven a colgar. Siempre tiene que haber una forma de salir.
 
 ## Las charlas se pueden cortar
 
