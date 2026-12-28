@@ -18,7 +18,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 - `motor/pantalla.js`: pantalla completa, el cartel para girar el teléfono y el aviso para el iPhone, que no le da pantalla completa a una página: ahí se agrega al inicio (`manifest.webmanifest`, `iconos/`).
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los seis hasta que llegan los profesores.
-- `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
+- `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1 en letra grande, de a un artículo; el botón «Original» muestra la hoja escaneada. Los textos están en `textos.js`: una nota `{lapiz:'…'}` es una pista escrita en el margen (ayuda, pero no dice la solución). Cada nombre tapado va como barra negra. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `lugares/entrada/presentacion.js`: el logo de Los Profetas de TecniMan y las letras del título. Se saltea con un toque; las pruebas automáticas la ven con `#presentacion`.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
@@ -106,19 +106,22 @@ El ejemplo para copiar: `lugares/laboratorio/guion.js` y `lugares/taller/guion.j
 Todos son de escuela técnica. La pista está en una Hechos que se encuentra y se lee, o a la vista en el lugar. No hace falta ser técnico para resolverlos, pero lo que dicen tiene que ser cierto.
 
 - `lugares/tecnica/mesa.js` abre un acertijo en primer plano: `await Mesa.abrir({titulo, estado, dibujar, zonas, tocar})`. Los que hay están en `lugares/tecnica/acertijos.js`, y sirven de ejemplo.
-- `lugares/tecnica/cosas.js` tiene los objetos nuevos. `Juego.revista('patio', 2, {x, y, pie, mirar, hallar})` deja una Hechos 2 para encontrar en el patio. Va antes de `Ronda.armar`.
+- Las revistas se encuentran de a una y nunca están a la vista: siempre hay que abrir, levantar o resolver algo antes. Hay una sola Hechos 1 (de cuña, abajo del banco escolar del taller: sale con remaches), una sola Hechos 2 (adentro de la fuente del laboratorio: sale con el destornillador de la cajonera) y una número 3 por lugar. Al encontrarla se abre sola, se vuelve a leer desde el inventario y la 1 y la 2 se pasan por el conducto.
+- `lugares/tecnica/cosas.js` tiene los objetos nuevos. `await Juego.hallarHechos(j, 'taller', 1, 'texto')` da una revista escondida y la abre. `Juego.dos(j)` agrega a una pista dónde buscar la 2, mientras no apareció.
 - Los que coinciden en dirección se pasan objetos, usándolos sobre el compañero. Un objeto con `grande:'por qué no entra'` no pasa por el conducto: hay que entregarlo en mano, y para eso los dos se tienen que dejar atrapar.
 - Los chistes salen de las Hechos o de lo que cuente alguno de los seis.
 
 | Lugar | Acertijo | Dónde está la pista |
 |---|---|---|
-| laboratorio | resistencia de 470 ohms para un led | Hechos 2, página 2, y el código de colores |
-| taller | cambiar dos fases del torno | la tapa del tablero |
-| preceptoría | legajo 11011010, en binario: 218 | Hechos 2, tapa |
-| patio | candado del kiosco: 1720 | Hechos 2, contratapa, glosario |
-| tercer piso (`tercero`) | dos lamparitas: en serie no avisan a nadie | probando |
-| computación | el armario se abre con la tarjeta Juan 23, que está en el kiosco | Hechos 2, página 2 |
-| computación | la PC: sacar el disquete, apretar una tecla y pasar el mensaje en clave a la letra Symbol | Hechos 2, página 2, y la pista de Bato |
+| laboratorio | resistencia de 470 ohms para un led | Hechos 2, «Los leds vudú», y el código de colores |
+| laboratorio | abrir la fuente, donde está la Hechos 2 | la fuente suena a papel; el destornillador está en la cajonera, con luz |
+| taller | cambiar dos fases del torno | la tapa del tablero y Hechos 1, «El Orgasmo Cósmico» |
+| taller | destrabar el cajón del banco, moviendo la morsa | mirando el banco |
+| preceptoría | legajo 11011010, en binario: 218 | Hechos 2, «Informe sobre Docentes» |
+| patio | candado del kiosco: 1720 | Hechos 2, «Glosario» |
+| tercer piso (`tercero`) | dos lamparitas: en serie no avisan a nadie | Hechos 1, «Misterios del reino del Juan 23» |
+| computación | el armario se abre con la tarjeta Juan 23, que está en el kiosco | Hechos 2, «Mensaje en clave» |
+| computación | la PC: sacar el disquete, apretar una tecla y pasar el mensaje en clave a la letra Symbol | Hechos 2, «Mensaje en clave», y la pista de Bato |
 
 - El teclado de la PC está en preceptoría y no entra por el conducto: Cieri y Santamaría se tienen que encontrar en dirección.
 - El Leprus de Bato distrae a un docente por vez, desde la PC de computación. Es todo de mentira. Los efectos están en la lista `LEPRUS`, arriba de `lugares/computacion/guion.js`: para sumar uno, se agrega un renglón. Un lugar está contagiado cuando `j.marca('leprus')` vale su nombre.
@@ -163,9 +166,9 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
 - El primer piso (`primero`) es un pasillo con seis aulas; al fondo, cerca de la escalera de los descansos, está la preceptoría. Se llega por la escalera grande del hall (ahí está Joan), por la recta del patio y por la del fondo. En el segundo (`segundo`) están el laboratorio y computación. El taller tiene cuatro aulas: carpintería (donde está Torriani), hojalatería, electricidad y soldadura, sobre un pasillo (`talleres`). Los tres pasillos están en `lugares/pasillos/`. Las aulas cerradas están libres para el que quiera escribirlas.
 - El patio es techado, cerrado y enorme, un rectángulo largo como una cancha de básquet, casi vacío. Al fondo no hay nadie. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, bien a la derecha y después de caminar, el kiosco, cerrado y con la persiana baja. Nada más.
-- Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
+- Hay una sola Hechos 3 escondida en cada lugar (en el código se llama `paquete`), y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
 
-| Lugar | Lo continúa | Merodea | El paquete termina en |
+| Lugar | Lo continúa | Merodea | La revista termina en |
 |---|---|---|---|
 | preceptoría | Cieri | Joan | trámites pendientes, con sello |
 | patio | Fridel | Rizzo | atrás del tablero de básquet |

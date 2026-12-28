@@ -133,6 +133,9 @@ async function encuentro(j){
 
 async function salir(j){await j.correr(38,132);j.sonar('puerta');await j.irA('vereda',80,124,1)}
 
+// Al irse en el auto se lleva todo lo suyo: los seis arrancan solamente con lo que encuentran.
+const vaciar=j=>{for(const o of[...Juego._().E.inv])j.quitar(o)};
+
 // La confesión. Elisa ya sabía todo.
 async function avisar(j){
   if(m(j,'seFue'))return j.irA('hall',44,132,1);
@@ -165,12 +168,13 @@ async function avisar(j){
   auto='quieto';await j.caminar(200,130);
   await G(j,'¿Estabas llorando?');
   await L(j,'De la bronca. Subí.');
-  await j.fundido(()=>{subio=true});
+  await j.fundido(()=>{subio=true;vaciar(j)});
   arranca=ahora();j.sonar('auto');await j.esperar(2300);auto=arranca=null;
   await j.irA('hall',44,132,1);subio=false}
 
 // Con el colegio vacío, los seis vuelven a juntarse.
 async function plan(j){
+  vaciar(j);   // por si la partida se guardó antes
   await asomar(j);
   await j.decir('fridel','Volvimos al mismo lugar.');
   await j.decir('santamaria','Nadie busca dos veces abajo de la misma escalera.');
@@ -206,7 +210,7 @@ async function llegada(j){
 
 // Retoma en el punto justo si alguien cerró en el medio.
 window.Revistas={encuentro,asomar,tentarse,serios,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
-  seguir:j=>j.historia()||m(j,'escaparon')?Juego.repartir(j):m(j,'planearon')?llegada(j):m(j,'seFue')?plan(j):salir(j)};
+  seguir:j=>j.historia()||m(j,'escaparon')?(vaciar(j),Juego.repartir(j)):m(j,'planearon')?llegada(j):m(j,'seFue')?plan(j):salir(j)};
 const entrar=vereda.alEntrar;
 vereda.alEntrar=j=>{if(!m(j,'corrieron'))return entrar(j);j.historia();return avisar(j)};
 // Acomoda las partidas a medio encuentro y las de versiones anteriores.
