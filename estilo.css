@@ -63,6 +63,10 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .pruebas div{background:#f3f1e4 repeating-linear-gradient(#0000 0 1.5cqw,#b9cbe0 1.5cqw 1.7cqw);border-left:.4cqw solid #d98a8a;padding:1cqw;box-shadow:.8cqw .8cqw 0 #07050f99;text-align:center;font-size:max(10px,1.8cqw)}
 .pruebas div:nth-child(even){transform:translateY(1.6cqw) rotate(2deg)}
 .pruebas b{display:block;font:400 11cqw/1.15 Limelight,serif;color:#2c4c9c}
+#tarjeta.revista{width:max-content;display:flex;gap:2cqw}
+#tarjeta.revista img{height:44cqw;image-rendering:pixelated;box-shadow:.8cqw .8cqw 0 #07050f99}
+#tarjeta.revista img:nth-child(2){transform:translateY(1cqw) rotate(2.4deg)}
+#tarjeta.revista:has(img+img) img{height:36cqw}
 @media(max-width:599px){
   body:not(.lado) #panel{grid-template-columns:minmax(0,1fr)}
   #abajo{min-height:250px}#inv{grid-auto-rows:52px}#inv canvas{width:44px}

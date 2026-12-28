@@ -163,13 +163,13 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
   if(modo==='titulo')J.dibujarTitulo(g,t);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
-    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));l.push({id:'tuky',x:E.x,y:E.y,dir:E.dir});l.sort((a,b)=>a.y-b.y);
-    for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id==='tuky'&&!!caminando,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
+    const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j))l.push({id:'tuky',x:E.x,y:E.y,dir:E.dir});l.sort((a,b)=>a.y-b.y);
+    for(const q of l){const p=new Pincel(48,64);J.personajes[q.id].dibujar(p,{t,habla:habla?.quien===q.id&&Math.floor(t/110)%3>0,anda:q.id==='tuky'?!!caminando:!!q.anda,j});g.pegar(p,q.x-24,q.y-62,(q.dir??1)<0)}
     s.encima?.(g,t,j);if(cerca)cerca(g,t-corte);
     if(flash>0){g.x.globalAlpha=flash%4<2?.35:.1;g.r(0,0,320,160,'#dfe6ff');g.x.globalAlpha=1;flash--}if(habla?.quien==='tuky')ubicarVoz()}
   cx.drawImage(g.c,0,0);requestAnimationFrame(cuadro)}
 
-const seguir=async d=>{E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
+const seguir=async d=>{J.alSeguir?.(d);E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
 J.arrancar=()=>{const g0=leer();$('seguir').hidden=!g0;$('no-guarda').hidden=sePuedeGuardar();const be=$('empezar');if(g0)be.textContent='Empezar de cero';
   be.onclick=()=>{if(leer()&&!be.dataset.ok){be.dataset.ok=1;be.textContent='¿Borrar la partida?';setTimeout(()=>{delete be.dataset.ok;be.textContent='Empezar de cero'},3000);return}Sonido.prender();borrarPartida();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();seguir(leer())};
   vista();requestAnimationFrame(cuadro);

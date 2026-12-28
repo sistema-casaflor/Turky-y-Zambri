@@ -132,7 +132,7 @@ Juego.sala('hall',{
     let l=j.marca('entrada.luz')?Juego.raton:null;if(l&&j.marca('entrada.salieron'))l=[278,104];
     A.noche(g,[j.x,104],l,j.marca('entrada.salieron')?44:31);
     if(j.marca('entrada.pruebas')&&!j.marca('entrada.salieron'))ojos.forEach(([x,y],i)=>{if((t+i*900)%3400>220){g.r(x,y,2,2,'#f4f0c0');g.r(x+4,y,2,2,'#f4f0c0')}})},
-  async alEntrar(j){if(j.marca('entrada.salieron'))return final(j); // cerró en medio del final
+  async alEntrar(j){if(j.marca('entrada.salieron'))return j.marca('entrada.requisa')?Revistas.seguir(j):final(j); // cerró en el medio
     if(j.marca('entrada.luz'))return;
     await G(j,'No veo nada. No es miedo: es una respuesta evolutiva.');j.marcar('entrada.luz');j.sonar('agarrar');await j.esperar(500);
     await G(j,'¡Ah! El hall. Oscuridad, sombras en la pared… Es la caverna de Platón, pero con cartelera.');
@@ -184,6 +184,5 @@ async function final(j,forzado){
   await j.decir('larralde','¿Zambri está acá? Nos vio entrar. Miró para otro lado y dijo «qué linda noche».');
   await G(j,'Santo Tomás decía que todo lo que se mueve, alguien lo mueve. Entonces…');
   await G(j,'…¿quién lo tocó?');
-  await j.esperar(500);
-  await j.creditos()}
+  await Revistas.aparecen(j)}
 }

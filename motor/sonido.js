@@ -33,6 +33,7 @@ const FX={
   tornillo:t=>{for(let i=0;i<6;i++)punteo(700+i%2*160,t+i*.13,.08,.05,master,'square')},
   hallazgo:t=>[62,65,69,74,77,81].forEach((n,i)=>punteo(hz(n),t+i*.13,1.4,.13,master)),
   timbre:t=>{for(let i=0;i<34;i++){punteo(1240,t+i*.05,.07,.09,master,'square');punteo(1660,t+i*.05+.02,.06,.06,master,'square')}},
+  auto:t=>{for(let i=0;i<5;i++)punteo(48,t+i*.11,.1,.16,master,'sawtooth');soplo(t+.6,2,.4,260);for(let i=0;i<12;i++)punteo(46+i*4,t+.6+i*.13,.18,.12,master,'sawtooth')},
   papel:t=>soplo(t,.14,.25,3500,'highpass'),
   paso:t=>soplo(t,.05,.07,700)
 };
