@@ -197,8 +197,9 @@ async function final(j){
   j.sonar('hallazgo');await j.caminar(190,136);j.mirarA(1);await Revistas.asomar(j);
   await j.decir('cieri','Tuky… digo, profe. No es lo que parece.');
   await G(j,'¿Y a ustedes qué les parece que parece?');
-  await j.decir('santamaria','¿Eso entra en la prueba?');
+  await j.decir('santamaria','¿Eso entra en la "prueba"?');
+  await Revistas.tentarse(j,0);
   await G(j,'Un momento. Prendo la luz, así me indigno mejor.');
-  j.sonar('agarrar');j.marcar('entrada.todoLuz');await j.esperar(500);
+  j.sonar('agarrar');j.marcar('entrada.todoLuz');Revistas.serios();await j.esperar(500);
   await Revistas.encuentro(j)}
 }

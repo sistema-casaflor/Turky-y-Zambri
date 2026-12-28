@@ -107,10 +107,14 @@ Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larra
 const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',fridel:'Marquitos',marquevichi:'Pablo'};
 // Uniforme de camisa celeste y pantalón gris.
 // largo: de la cadera a los pies. torso: de la cadera al hombro. ancho: hombros. panza: cuánto se infla abajo.
+// tentado: se aguanta la risa. Le tiemblan los hombros, aprieta los ojos y, según quién, se tapa la boca o infla los cachetes.
+// codea: le da un codazo al que tiene atrás.
 // mano: dónde sostiene la linterna. atras y adelante: el pelo, antes y después de la cara. ropa: lo que lleva encima de la camisa.
 const pibe=(n,color,d)=>{const {largo=24,torso=16,ancho=5.6,panza=0,piel='#f6bd94',sombra='#cf8470',iris='#6a3a1c',cara,ojos=[0,5.4,-10.6,2.5],nariz=0,ceja='#3a2030',parp=.1,pupila=1,k=0,brazos=3.8,abierto=0,panico=false,atras,adelante,ropa}=d;
-Juego.personaje(n,{nombre:n,apodo:APODOS[n],color,alto:largo+torso+24,mano:[8,-largo-torso+11.5],dibujar(p,{t,habla,anda,j}){
-  const f=ciclo(t,anda),b=f===null?(Math.sin(t/620+k)>.4?.5:0):Math.abs(Math.sin(f))*1.3,H=-largo-torso-b,C=-largo,sw=f===null?0:Math.sin(f)*5,A=ancho,B=A+panza;
+Juego.personaje(n,{nombre:n,apodo:APODOS[n],color,alto:largo+torso+24,mano:[8,-largo-torso+11.5],dibujar(p,{t,habla,anda,tentado,codea,j}){
+  // la risa viene de a ratos: r es cuánto se le escapa
+  const r1=Math.max(0,Math.sin(t/420+k*1.7)+(tentado||0)*.25-.25),r=tentado?(.2+.8*r1)*(.45+tentado*.25):0,tapa=tentado&&k%2===1;if(tentado)p.x.translate(Math.sin(t/28+k)*.5*r,0);
+  const f=ciclo(t,anda),b=tentado?-r*.8+Math.abs(Math.sin(t/55+k))*1.7*r:f===null?(Math.sin(t/620+k)>.4?.5:0):Math.abs(Math.sin(f))*1.3,H=-largo-torso-b,C=-largo,sw=f===null?0:Math.sin(f)*5,A=ancho,B=A+panza;
   const ca='#6cb4f4',cs='#3f74c4',m={tela:ca,piel,manga:.5,g:brazos+1,filo:'#2c58a8',panico};
   brazo(p,[A-.8,H+3],[A+2-sw*.3,H+9],[A+1.6-sw,H+17],{...m,tela:cs,piel:sombra,filo:null});
   piernas(p,f,{alto:largo,sep:A*.52,g:A+.2,c:'#75789c',s:'#4e4c78',pie:'#fdfaf0',pieS:'#b4b4d4',largo:9,suela:'#e0506a'});
@@ -120,12 +124,13 @@ Juego.personaje(n,{nombre:n,apodo:APODOS[n],color,alto:largo+torso+24,mano:[8,-l
   ropa?.(p,H,C,A,B);
   cabeza(p,1,H,{t,habla},()=>{p.x.scale(1.13,1.1);
     atras?.(p);p.e(-5.4,-8,1.8,2.4,sombra);p.fs(cara,piel,sombra,2.2,-.5);
-    const[x1,x2,y,r]=ojos,q=guino(t,k)?1:parp;ojo(p,x2,y,r*.84,r*1.12,iris,{parp:q,piel,mira:.6,pup:pupila});ojo(p,x1,y,r,r*1.16,iris,{parp:q,piel,mira:.9,pup:pupila});
+    const[x1,x2,y,r]=ojos,cierra=tentado&&r1>.35,q=guino(t,k)&&!tentado?1:parp;ojo(p,x2,y,r*.84,r*1.12,iris,{parp:q,piel,mira:.6,pup:pupila});ojo(p,x1,y,r,r*1.16,iris,{parp:q,piel,mira:.9,pup:pupila});
     p.v([[x1-r+.2,y-r-1.6],[x1+1,y-r-2.4]],1.2,ceja);p.v([[x2-1,y-r-2.3],[x2+r-.4,y-r-1.8]],1.2,ceja);
-    boca(p,3.6,-3.6,habla,{w:4.6});
+    if(tentado){if(cierra)for(const[x,q]of[[x2,r*.84],[x1,r]]){p.e(x,y,q+.5,q*1.16+.5,piel);p.v([[x-q,y+1],[x,y-1.4],[x+q,y+1]],1.2,'#1a1030')}p.e(-.8,-5,2,1.5,'#f0806c');if(!tapa)p.v([[.4,-4.4],[1.6,-2.4-r*.6],[4,-1.8-r*.8],[6,-3.8]],1.3,'#7c2438')}else boca(p,3.6,-3.6,habla,{w:4.6});
     p.fs([[3.4,-9.4],[4.8,-9.6],[7+nariz,-7],[6+nariz,-5.2],[3.4,-5.6]],piel,sombra,.4,-.8);
     adelante?.(p)});
   const h=[-A+.4,H+3];
+  if(codea)brazo(p,h,[-A-7,H+7],[-A+2.4,H+11],m);else if(tapa)brazo(p,h,[-A+1,H+11.5],[5,H-3],m);else
   if(cuadro===null&&j?.todos?.includes(n))brazo(p,h,[-A+.6,H+12.4],[7,H+11.5+b],m);else
   if(habla&&Math.floor(t/460)%2)brazo(p,h,[-A-2.4,H+10],[-A+5,H+9],m);else brazo(p,h,[-A-2.2+sw*.3,H+9.6],[-A-1.4+sw,H+17.6],m)}})};
 // Lean: el más alto, cara larga, rubio hasta los hombros, ojos celestes.

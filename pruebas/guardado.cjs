@@ -30,7 +30,7 @@ await q.click('[data-v=agarrar]');await tocar('copas');await q.waitForTimeout(10
 // en medio del encuentro, la fuga, la confesión y la llegada
 const corta=async t=>{await avanza(s=>s.voz?.startsWith(t));await cerrarYabrir();await q.click('#seguir');await q.waitForTimeout(200)};
 await tocar('fondo');await q.waitForTimeout(100);
-await corta('Son ustedes');eq('vuelve al hueco de la escalera',!(await st()).ocupado);await tocar('fondo');await q.waitForTimeout(100);await corta('Zenón');await corta('Es un señalador');await corta('Pobre');await corta('Nadie busca');await corta('Es cierto');await avanza(s=>s.E.grupo&&!s.ocupado);eq('retoma el encuentro, la confesión y la llegada, y se elige personaje',(await st()).E.quien==='larralde');
+await corta('Son ustedes');eq('vuelve al hueco de la escalera',!(await st()).ocupado);await tocar('fondo');await q.waitForTimeout(100);await corta('Zenón');await corta('Emmm');await corta('Pobre');await corta('Nadie busca');await corta('Es cierto');await avanza(s=>s.E.grupo&&!s.ocupado);eq('retoma el encuentro, la confesión y la llegada, y se elige personaje',(await st()).E.quien==='larralde');
 // los cinco: cada uno vuelve a su lugar con sus cosas
 const seguir=async()=>{await cerrarYabrir();await q.click('#seguir');await q.waitForTimeout(200);await avanza()},elegir=async n=>{await q.click(`#caras [data-q=${n}]`);await q.waitForTimeout(150);await avanza()};
 await tocar('luz');await q.waitForTimeout(100);await avanza();await q.click('[data-v=abrir]');await tocar('cajonera');await q.waitForTimeout(100);await avanza();await elegir('fridel');await q.click('[data-v=agarrar]');await tocar('pelota');await q.waitForTimeout(100);await avanza();const g=(await st()).E;await seguir();s=await st();
