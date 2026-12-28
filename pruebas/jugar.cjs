@@ -27,5 +27,15 @@ await cosa(null,'fondo');
 await foto('r1');for(const n of ['cieri','fridel','larralde','santamaria','torriani']){await cosa(null,n);await cosa('hablar',n)}
 await cosa(null,'salida');await p.click('#pista');await libre();await cosa('agarrar','gorra');await p.click('#pista');await libre();await cosa(null,'cartelera');
 const r=cosa('agarrar','cartelera');for(let i=0;i<900;i++){if(await p.evaluate(()=>!document.getElementById('tarjeta').hidden)){await foto('r2');break}await p.waitForTimeout(20)}await r;
-s=await st();console.log(s.modo);await p.waitForTimeout(6500);await foto('fin');
+// los cinco en paralelo: el fusible va del laboratorio al taller
+const pasarA=async q=>{await p.click(`#caras [data-q=${q}]`);await p.waitForTimeout(150);await libre()},ver=(n,c)=>{if(!c){process.exitCode=1;console.log('MAL',n)}};
+s=await st();ver('después de la fuga se elige personaje',s.E.quien==='larralde'&&s.E.grupo?.length===5);await foto('g1');
+for(const q of['larralde','torriani','cieri','santamaria','fridel']){if(q!=='larralde')await pasarA(q);await p.click('#pista');await libre();const ids=await p.evaluate(()=>{const s=Juego.salas[Juego._().E.sala];return Object.keys(s.cosas).filter(c=>!s.cosas[c].si||s.cosas[c].si(Juego.api))});for(const c of ids){await cosa('mirar',c);await cosa('hablar',c)}await foto('g_'+q)}
+await cosa('agarrar','pelota');await p.keyboard.press('1');await p.waitForTimeout(150);await libre();
+await cosa('abrir','puerta');s=await st();ver('Bit no deja salir',s.E.sala==='laboratorio');
+await cosa('abrir','cajonera');await item('fusible');await cosa(null,'conducto');s=await st();ver('el fusible llegó',!s.E.inv.includes('fusible')&&s.E.otros.torriani.inv.includes('fusible'));
+await pasarA('torriani');await cosa('usar','torno');await item('fusible');await cosa(null,'tablero');await cosa('usar','torno');await foto('g2');
+await pasarA('larralde');await cosa('abrir','puerta');s=await st();ver('termina en la biblioteca',s.modo==='creditos'&&s.E.sala==='biblioteca');
+await p.click('#volver');await p.waitForTimeout(150);s=await st();ver('se puede seguir recorriendo',s.modo==='juego'&&!s.ocupado);await foto('g3');await pasarA('fridel');s=await st();ver('cada uno conserva lo suyo',s.E.sala==='patio'&&s.E.inv.join()==='pelota');
+await p.evaluate(()=>{Juego.api.creditos()});await p.waitForTimeout(300);s=await st();console.log(s.modo);await p.waitForTimeout(6500);await foto('fin');
 require('fs').writeFileSync(__dirname+'/capturas/dialogos.txt',dicho.join('\n'));console.log(dicho.length,'líneas',(Date.now()-t0)/1000,'s');await fin()})().catch(e=>{console.log('FALLO',e);process.exit(1)})
