@@ -72,6 +72,7 @@ async function encuentro(j){
   j.dar('hechos3');j.sonar('papel');await G(j,'¡La número 3! ¡El rumor era verdad!');
   await G(j,'Son ustedes. Ya lo sospechaba. Cieri, Santamaría, Larralde, Torriani, Fridel… y Marquevichi.');
   await j.decir('marquevichi','Siempre me cuentan último.');
+  await j.decir('marquevichi','Ojalá se pudra en el infierno, profe.');
   await G(j,'Denme todas. Todas. ¿Hay más en la escuela?');
   await j.decir('cieri','No.');
   await j.decir('larralde','Ninguna.');
