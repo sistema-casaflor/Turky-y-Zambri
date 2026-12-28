@@ -14,7 +14,11 @@ const foto=(p,n)=>p.screenshot({path:`${__dirname}/capturas/pantalla-${n}.png`})
   const r=()=>p.evaluate(()=>Juego._().reloj),a=await r();await p.waitForTimeout(400);eq('con el cartel no corre nada',a===await r());
   await p.setViewportSize({width:760,height:340});await p.waitForTimeout(300);eq('acostado: se va solo',!await p.isVisible('#girar'));
   await p.setViewportSize({width:390,height:760});await p.waitForTimeout(300);eq('parado otra vez: vuelve',await p.isVisible('#girar'));
-  await p.tap('.parado');eq('se puede jugar parado',!await p.isVisible('#girar'));await p.tap('#empezar');await p.waitForTimeout(900);eq('y arranca',await p.evaluate(()=>Juego._().ocupado));await fin()}
+  await p.tap('.parado');eq('se puede jugar parado',!await p.isVisible('#girar'));await p.tap('#empezar');await p.waitForTimeout(900);eq('y arranca',await p.evaluate(()=>Juego._().ocupado));
+  const son=()=>p.evaluate(()=>Sonido._().estado);eq('suena con el primer toque',await son()==='running');
+  // otra app corta el audio: vuelve con el toque siguiente
+  await p.evaluate(()=>{const d=Object.getOwnPropertyDescriptor(Document.prototype,'hidden');Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));Object.defineProperty(document,'hidden',d)});await p.waitForTimeout(300);const cortado=await son();
+  await p.tap('#escena');await p.waitForTimeout(300);eq('y vuelve después de otra app',cortado==='suspended'&&await son()==='running');await fin()}
 for(const[w,h]of[[844,390],[667,331],[640,320],[932,430]]){ // acostado
   const{p,fin}=await abrir({width:w,height:h},true,ANDROID),n=w+'x'+h;let m=await mal(p);eq(n+' título '+m,!m.length);
   await cargar(p,partida());m=await mal(p);eq(n+' jugando '+m,!m.length);await foto(p,n);
