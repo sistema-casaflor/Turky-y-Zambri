@@ -16,7 +16,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
-- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los cinco hasta que llegan los profesores.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los seis hasta que llegan los profesores.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
 - `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
@@ -74,7 +74,7 @@ Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un a
 
 ## Varios personajes
 
-Desde la fuga se maneja a los cinco: abajo aparecen las caras (`#caras`), y con las teclas `1` a `5` también se cambia.
+Desde la fuga se maneja a los seis: abajo aparecen las caras (`#caras`), y con las teclas `1` a `6` también se cambia.
 
 - `j.yo('texto')` lo dice el personaje que se esté manejando. `j.quien` es su nombre interno (`'cieri'`, `'fridel'`…).
 - `j.esta('fridel', 'patio')` dice si alguien está en un lugar. `j.pasar('fusible', 'torriani', 'taller')` le da un objeto, si está ahí.
@@ -107,10 +107,10 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 
 - Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto la iba a dejar abajo de los pupitres. Lo dice apenas entra.
 - Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
-- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los cinco, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani y Fridel, de 6to año del industrial.
-- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca y la preceptoría". Se escapan al patio.
+- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los seis, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi, de 6to año del industrial.
+- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca, la preceptoría y el gimnasio que se cae". Se escapan al patio.
 - Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
-- Entran todos con el colegio a oscuras y ahí empieza el juego de los cinco. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
+- Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la preceptoría, dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
 - Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
@@ -122,8 +122,9 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 | laboratorio | Larralde | Ferrando | el fichero de la biblioteca |
 | biblioteca | Santamaría | Elisa | la cartera de Elisa |
 | taller | Torriani | Tuky | la pared de cartón |
+| gimnasio | Marquevichi | Rizo | una bolsa de cemento |
 
 - La ayuda entre varios, ya hecha: Larralde manda un fusible por el conducto y el taller tiene luz y torno. El torno deja embobado a Tuky. Y si gritan «¡Ferrando!» entre todos, Ferrando sale a buscarlos y el laboratorio queda libre (esto último es una anécdota real).
 - Los escondites se arman con `Juego.sacarPaquete` y `Juego.salvar`, en `lugares/comun.js`.
 - Las que sacó Tuky están bajo llave en la sala de profesores, que todavía no existe.
-- Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
+- Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) Marquitos (Fridel) y Pablo (Marquevichi, con aspecto provisorio).

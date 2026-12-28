@@ -5,7 +5,7 @@ Juego.objeto('pelota',{nombre:'pelota',icono:p=>{p.o(12,12,8,8,'#d9722e');p.l(4,
 Juego.sala('patio',{
   inicio:[130,138],piso:[20,126,262,150],ambiente:{musica:'calle',lluvia:0},
   penumbra:'rgba(8,12,40,.74)',
-  fondo(g,j){const R=azar(31);g.grad(0,0,320,70,['#0a0f2c','#1c2654','#3a4480']);for(let i=0;i<40;i++)g.p(R()*320,R()*40,R()<.3?'#fff':'#8d9ad0');g.o(232,18,9,9,'#f3ecc8');g.o(229,16,2,2,'#d9cfa6');
+  fondo(g,j){const R=azar(31);g.grad(0,0,320,70,['#0a0f2c','#1c2654','#3a4480']);g.r(200,70,80,24,'#4a5488');for(let i=0;i<40;i++)g.p(R()*320,R()*40,R()<.3?'#fff':'#8d9ad0');g.o(232,18,9,9,'#f3ecc8');g.o(229,16,2,2,'#d9cfa6');
     // edificio de atrás y tercer piso sin terminar
     g.r(0,36,214,82,'#6f5e78');g.r(0,36,214,2,'#a08a98');for(let p=0;p<2;p++)for(let i=0;i<7;i++){const x=10+i*29,y=44+p*24;g.r(x,y,18,14,'#161c3c');g.r(x+9,y,1,14,'#6a6a90')}
     for(let i=0;i<8;i++)g.r(6+i*28,20,3,16,'#8a7a80');g.r(4,20,204,2,'#8a7a80');A.letras(g,'GIMNASIO',74,24,'#c9a24c');

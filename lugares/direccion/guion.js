@@ -4,7 +4,7 @@
 // Si atrapan al que la lleva, el docente la vuelve a colgar (en lugares/ronda.js). Así nunca queda nadie sin salida.
 {
 const A=Arte,colgada=j=>!j.marca('direccion.llave');
-const presos=j=>j.todos.filter(q=>q!==j.quien&&j.esta(q,'direccion')),lugar=i=>[96+i*34,136];
+const presos=j=>j.todos.filter(q=>q!==j.quien&&j.esta(q,'direccion')),lugar=i=>[96+i*30,136];
 Juego.objeto('llaveDireccion',{nombre:'llave de la dirección',icono:p=>{p.o(7,12,5,5,'#e6c45c');p.o(7,12,2,2,'#5a4420');p.r(12,11,10,3,'#e6c45c');p.r(17,14,2,3,'#e6c45c');p.r(20,14,2,4,'#e6c45c');p.r(3,8,3,1,'#fff3c0')},
   mirar:'La llave de la dirección. Si alguien cae, se la puedo mandar por el conducto. Si caigo yo, la vuelven a colgar.',conNada:'Esta llave abre una sola puerta: la de la dirección. Por el conducto llega a cualquier lado.'});
 Juego.sala('direccion',{
@@ -52,7 +52,7 @@ async function patita(j){const l=presos(j);
   let q=l[0];if(l.length>1){const[k]=await j.elegir([...l.map(q=>[q,`${Juego.personajes[q].apodo}, haceme patita.`]),['nadie','Mejor no.']]);if(k==='nadie')return;q=k}
   const E=Juego._().E,x0=E.otros[q].x;await j.yo('Vos hacés patita. Yo subo.');
   await j.fundido(()=>{j.llevar(q,{x:213,y:131,dir:1});E.x=215;E.y=93;E.dir=1});
-  await j.decir(q,{torriani:'Aguanto seiscientos kilos. Con vos encima, seiscientos uno.',fridel:'Desde acá abajo se ven cosas que no pienso anotar.',cieri:'Esto consta como traslado de materiales.',larralde:'Soy una resistencia. No por mucho tiempo.',santamaria:'Sobre los hombros de gigantes. El gigante soy yo.'}[q]);
+  await j.decir(q,{torriani:'Aguanto seiscientos kilos. Con vos encima, seiscientos uno.',fridel:'Desde acá abajo se ven cosas que no pienso anotar.',cieri:'Esto consta como traslado de materiales.',larralde:'Soy una resistencia. No por mucho tiempo.',santamaria:'Sobre los hombros de gigantes. El gigante soy yo.',marquevichi:'Tranquilo. Estoy acostumbrado a que se caiga todo.'}[q]);
   j.marcar('direccion.llave');j.dar('llaveDireccion');await j.yo('¡La tengo!');
   await j.fundido(()=>{E.y=136;E.x=254;j.llevar(q,{x:x0,y:136})});
   await j.decir(q,'Ahora la puerta. Y a mí me debés un par de zapatillas.')}

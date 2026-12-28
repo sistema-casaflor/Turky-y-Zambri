@@ -1,4 +1,4 @@
-// Lo que comparten los cinco lugares: dibujos, los otros profesores y el reparto después de la fuga.
+// Lo que comparten los lugares: dibujos, los otros profesores y el reparto después de la fuga.
 {
 const A=Arte,{Pincel,azar}=Dibujo;
 
@@ -43,25 +43,27 @@ Juego.respuestas('fridel',{mirar:['Lo observé once segundos. No hizo nada sospe
 Juego.respuestas('larralde',{mirar:['Sin tensión. Me refiero a la eléctrica.','No tiene leds. Pierdo el interés.'],agarrar:['No lo agarro sin saber qué voltaje tiene.'],usar:['Le falta algo. Casi siempre es masa.'],abrir:['Circuito abierto sería lo contrario. Está cerrado.'],hablar:['No responde. Puede ser la impedancia.'],empujar:['Alta resistencia. Color marrón, negro, naranja.'],con:['No son compatibles. Uno de los dos va a terminar echando humo.']});
 Juego.respuestas('santamaria',{mirar:['Así, a primera vista, es un objeto. Por eso mismo desconfío.','En un cuento, esto aparecería de nuevo al final.'],agarrar:['Lo dejo. Todo narrador sabe cuándo no tocar algo.'],usar:['No encuentro el uso. Tampoco le encuentro la metáfora.'],abrir:['No se abre. Queda a interpretación del lector.'],hablar:['Guarda silencio. Escribe mejor que yo.'],empujar:['Se resiste. Un personaje secundario con carácter.'],con:['Lo junté y no pasó nada. Nota al pie: insistir.']});
 Juego.respuestas('torriani',{mirar:['Bien hecho no está. Pero está hecho.','Tolerancia: más o menos un metro.'],agarrar:['Está abulonado. Y mal.'],usar:['Se podría usar, si estuviera terminado. Como el gimnasio.'],abrir:['No cede. Con una barreta es otra conversación.'],hablar:['No habla. Las máquinas avisan con ruidos.'],empujar:['Lo muevo dos milímetros. Con dos kilos de cartón, estas paredes no me ofrecen garantías.'],con:['No encastra. Se puede limar, pero no hoy.']});
+Juego.respuestas('marquevichi',{mirar:['Lo miro. Se mantiene en pie. Viniendo de donde vengo, es un montón.','Nada raro. Yo ya estaba acá y nadie me lo preguntó.'],agarrar:['Mejor no. En este colegio, cuando se saca algo, se cae otra cosa.'],usar:['No le encuentro la manija.'],abrir:['Cerrado. Por una vez, algo terminado.'],hablar:['No me registra. Estoy acostumbrado.'],empujar:['No empujo nada que esté apoyado en este edificio.'],con:['No va. Pero probarlo no costaba nada. Ni un peso, digamos.']});
 
-// ---------- los cinco escondites ----------
+// ---------- los seis escondites ----------
 // Cada uno ya había repartido copias de la número 3 en un lugar. Tiene que recuperarlas y hacerlas desaparecer, para no dejar huellas.
-// Nadie pierde por tardar. Con los cinco a salvo termina lo hecho hasta ahora.
-const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio'];
+// Nadie pierde por tardar. Con los seis a salvo termina lo hecho hasta ahora.
+const LUGARES=['laboratorio','taller','preceptoria','biblioteca','patio','gimnasio'],CUENTA=['','un','dos','tres','cuatro','cinco','seis'];
 Juego.objeto('paquete',{nombre:'paquete de Hechos',icono:p=>{p.r(3,6,18,14,'#ececec');p.r(3,6,18,1,'#fff');p.r(5,8,14,3,'#4a4a55');for(let y=13;y<19;y+=2)p.r(6,y,11,1,'#8a8f9c');p.r(3,20,18,2,'#b5b3a8');p.r(11,6,2,16,'#a8323a')},
   mirar:'Cuarenta ejemplares de la número 3, atados con hilo. Ahora son cuarenta huellas.',abrir:'Ya la leí. Y si desato el hilo, no lo vuelvo a atar nunca más.',conNada:'Ahí la encuentran en dos minutos. Dos minutos de verdad, no de los de Tuky.'});
 Juego.sacarPaquete=async(j,lugar,...textos)=>{j.marcar(lugar+'.paquete');j.dar('paquete');for(const t of textos)await j.yo(t)};
 Juego.salvar=async(j,lugar,...textos)=>{
   const van=LUGARES.filter(l=>l===lugar||j.marca(l+'.salvo')).length;
   j.sonar('hallazgo');for(const t of textos)await j.yo(t);
-  if(van<5){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?'Un paquete a salvo. Faltan cuatro.':van===4?'Cuatro paquetes a salvo. Falta uno solo.':`Van ${van} paquetes a salvo. Faltan ${5-van}.`)}
-  await j.narrar('Cinco paquetes, cinco lugares y ni una sola huella. Zambri declara que no vio nada.');
+  const n=LUGARES.length;
+  if(van<n){j.marcar(lugar+'.salvo');j.quitar('paquete');return j.yo(van===1?`Un paquete a salvo. Faltan ${CUENTA[n-1]}.`:n-van===1?`Van ${CUENTA[van]} paquetes a salvo. Falta uno solo.`:`Van ${CUENTA[van]} paquetes a salvo. Faltan ${CUENTA[n-van]}.`)}
+  await j.narrar('Seis paquetes, seis lugares y ni una sola huella. Zambri declara que no vio nada.');
   await j.narrar('Faltan las que les sacó Tuky. Están en la sala de profesores, bajo llave.');
   j.marcar(lugar+'.salvo');j.quitar('paquete');await j.creditos()};
 
 // ---------- después de la fuga: cada uno a su lugar ----------
 Juego.repartir=async j=>{
-  const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'biblioteca',x:170,y:136},fridel:{sala:'patio',x:130,y:138}};
+  const g={larralde:{sala:'laboratorio',x:150,y:136},torriani:{sala:'taller',x:120,y:138},cieri:{sala:'preceptoria',x:140,y:136},santamaria:{sala:'biblioteca',x:170,y:136},fridel:{sala:'patio',x:130,y:138},marquevichi:{sala:'gimnasio',x:176,y:138}};
   for(const k in g)g[k]={dir:1,inv:[],...g[k]};
   j.grupo(g);
   await j.cambiar('larralde')};
