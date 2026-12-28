@@ -35,7 +35,7 @@ Juego.sala('laboratorio',{
     if(!j.marca('laboratorio.paquete'))return j.yo(j.marca('laboratorio.led')?'La pecera ya está destrabada. Falta sacar el paquete.':j.marca('laboratorio.trabada')?'La pecera abre con un led que ande, y sin resistencia se queman. En la Hechos 2, página 2, está cómo los quemaron. Hacen falta unos 500 ohms: amarillo, violeta y… un cero solo.':'Primero, el paquete. Está en la pecera de vidrio, a la vista de cualquiera que entre.');
     if(!j.marca('laboratorio.cajon'))return j.yo('Trobi se quedó sin luz: le falta un fusible. Acá sobran, en la cajonera. Para encontrarlo tengo que prender la luz un segundo.');
     if(j.tiene('fusible'))return j.yo('Tengo el fusible. El conducto de ventilación llega al taller. Es una función, y esta vez va para adelante.');
-    return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
+    j.marcar('laboratorio.tapado');return j.yo('Falta que Ferrando se vaya de la puerta. Cuando le gritábamos «¡Ferrando!» entre todos, salía a buscarnos. Hay que arrancar desde otro lugar, por el conducto.')},
   cosas:{
     ferrando:{si:j=>!libre(j),nombre:'Ferrando, del otro lado',zona:[288,53,18,22],pie:[262,134],mirar:'Una sombra pelada, con zapatillas. Pasa, vuelve y se lleva algo por delante. Es Ferrando, de técnicas digitales.',empujar:'Se cae solo.',agarrar:'No.',usar:'Es de solo lectura.',abrir:'Se abre solo, en los recreos.'},
     puerta:{nombre:'puerta del laboratorio',zona:[282,46,34,72],pie:[262,132],salida:true,mirar:j=>j.yo(libre(j)?'Despejada. Por acá se pasa a computación.':'La única salida. Del otro lado se escuchan unas zapatillas.'),

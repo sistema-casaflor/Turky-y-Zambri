@@ -13,13 +13,14 @@ const cosa=async(v,id,pick)=>{if(v)await p.click(`[data-v=${v}]`);const r=await 
 const item=(id)=>p.click(`#inv [data-o=${id}]`);
 let s;if(PARTE==='entrada'){await foto('t');await p.click('#empezar');await p.waitForTimeout(400);await libre();await foto('j1');
 await cosa('abrir','puerta');await cosa('agarrar','antenaAuto');
-await cosa('hablar','elisa',['chicle','luz','historia','cuatro','cuatro','sombrero','filo','miedo','fe','chau']);for(const _ of [2,3,4,5])await cosa('hablar','elisa',['chau']);await cosa('agarrar','antenaAuto');
+await cosa('hablar','elisa',['historia','calzoncillo','cuatro','filo','miedo','fe','chau']);const ops=await p.evaluate(()=>[...document.querySelectorAll('#opciones button')].map(b=>b.dataset.k));if(ops.includes('chicle')||ops.includes('luz'))process.exitCode=1,console.log('MAL adelanta la solución');
+for(const _ of [2,3,4])await cosa('hablar','elisa',['chau']);await cosa('agarrar','rejilla');await cosa('hablar','elisa',['chicle','chau']);await cosa('agarrar','antenaAuto');
 await p.click('[data-v=abrir]');await item('walkman');await libre();
-await item('pilas');await item('linterna');await libre();
 await item('chicle');await item('antena');await libre();
 await p.click('#pista');await libre();
 await item('cana');await cosa(null,'rejilla');await cosa(null,'luz');await foto('j2');
 await p.click('#ver');await foto('j3');await p.click('#ver');
+await cosa(null,'puerta');await cosa('hablar','elisa',['luz','sombrero','chau']);await item('pilas');await item('linterna');await libre();
 await cosa(null,'puerta');
 s=await st();console.log(s.E.sala);
 const b=await p.evaluate(()=>{const b=document.getElementById('escena').getBoundingClientRect();return[b.left,b.top,b.width]});

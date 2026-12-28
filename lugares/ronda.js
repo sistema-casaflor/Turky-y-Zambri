@@ -51,7 +51,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
     s.alSalir=j=>{entra=null;calma(j,id)};
     s.pista=async j=>num(id+'.pasos')?j.yo(j.marca(id+'.luz')?'Se acerca alguien. O apago la luz, o me escondo.':'Viene alguien. Hay que esconderse, ya.'):pista(j);
     s.antes=async(j,cosa,v,it)=>{previo=num(id+'.pasos');if(cosa!==c.puerta||v!=='abrir'||it||c.libre?.(j))return false;
-      await j.yo(contagiado(id)?'El Leprus lo tiene distraído, pero sigue del otro lado.':c.oye);const[k]=await j.elegir([['no','Mejor no abrir.'],['si','Abrir igual, y que me lleven a dirección.']]);
+      if(id==='laboratorio')j.marcar('laboratorio.tapado');await j.yo(contagiado(id)?'El Leprus lo tiene distraído, pero sigue del otro lado.':c.oye);const[k]=await j.elegir([['no','Mejor no abrir.'],['si','Abrir igual, y que me lleven a dirección.']]);
       if(k==='si')await atrapar(j);else await j.yo('Me quedo adentro. A oscuras se vive bien.');return true};
     s.despues=async(j,cosa,v)=>{const p=num(id+'.pasos');if(!p||p!==previo||v==='mirar'||cosa==='luz'||cosa==='escondite')return;const d=docente(j,id);if(!d)return calma(j,id);
       if(p>1)return atrapar(j);j.marcar(id+'.pasos',2);await j.decir(d,FRASES[d].voy);await j.yo('Está en la puerta. Apago o me escondo.')};
@@ -65,7 +65,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
   },
   esconder,hablarPor,mandar,gritar,linternas:(g,t,j,id)=>oscuridad(g,t,j,id),
   // libera a todos los que estén en dirección. El que se maneja sale último.
-  async liberar(j){for(const q of j.todos)if(q!==j.quien&&j.esta(q,'direccion'))j.llevar(q,vuelta(j,q));
+  async liberar(j){j.historia();for(const q of j.todos)if(q!==j.quien&&j.esta(q,'direccion'))j.llevar(q,vuelta(j,q));
     j.sonar('puerta');await j.narrar('Salen agachados, sin hacer ruido. Cada uno vuelve a lo suyo.');const v=vuelta(j,j.quien);await j.irA(v.sala,v.x,v.y)}
 };
 let previo=0;
@@ -78,12 +78,12 @@ async function luz(j){const s=donde(),d=docente(j,s);
   j.sonar('agarrar');j.marcar(s+'.luz');if(!docente(j,s))return j.yo('Prendida. Y nadie que mire.');if(!num(s+'.pasos'))j.marcar(s+'.pasos',1);await j.decir(d,FRASES[d].luz);if(j.cuenta('ronda.luces')===1)await j.yo('Me ven desde el pasillo. Hago una cosa, y apago o me escondo.')}
 async function esconder(j){const s=donde(),d=docente(j,s);
   if(!num(s+'.pasos')||!d)return j.yo(CFG[s].escondite.prueba||'Entro justo. Me sirve para cuando venga alguien.');
-  oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
+  j.historia();oculto=true;await j.esperar(500);entra=d;j.sonar('puerta');await j.esperar(600);
   // visita: lo que hace el docente si encuentra algo que le dejaron a propósito. Devuelve qué pasa después de que se va
   const luego=await CFG[s].visita?.(j,d);if(!luego)for(const f of FRASES[d].nada)await j.decir(d,f);
   j.sonar('agarrar');calma(j,s);await j.esperar(300);entra=null;j.sonar('puerta');await j.esperar(500);oculto=false;if(luego)return luego();await j.yo('Se fue. No respiré en todo ese tiempo.')}
 async function atrapar(j){const s=donde(),d=docente(j,s)||DOCENTE[s];
-  entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
+  j.historia();entra=d;j.sonar('puerta');await j.esperar(500);for(const f of FRASES[d].preso)await j.decir(d,f);
   if(d==='rizo')await j.yo('Ese «amén» significaba «a dirección». Ya lo voy entendiendo.');
   if(j.tiene('llaveDireccion')){j.quitar('llaveDireccion');j.marcar('direccion.llave',false);await j.narrar('Le sacan la llave y la vuelven a colgar en dirección. Bien alta.')}
   j.marcar('volver.'+j.quien,s);Ronda.trae=d;try{await j.irA('direccion')}finally{Ronda.trae=null}}
@@ -99,9 +99,9 @@ const comoEsta=(j,q)=>{const m=k=>j.marca(k);
     marquevichi:m('gimnasio.salvo')?'Está entre las bolsas de cemento. Para siempre, o hasta que terminen la obra.':'Acá arriba, con viento. El piso sigue. Por ahora.'}[q]};
 async function hablarPor(j){const s=donde();
   const presos=j.todos.filter(q=>j.esta(q,'direccion')).length,preso=s==='direccion';
-  const[k]=await j.elegir([['estan','¿Cómo están todos?'],(preso?presos>2:!j.marca('laboratorio.libre'))&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
+  const[k]=await j.elegir([['estan','¿Cómo están todos?'],(preso?presos>2:j.marca('laboratorio.tapado')&&!j.marca('laboratorio.libre'))&&['grito','A la cuenta de tres, gritamos todos: ¡Ferrando!'],['nada','Nada. Probaba si andaba.']]);
   if(k==='nada')return j.yo('Contestó el eco. Dice que está bien.');
-  if(k==='estan'){for(const q of j.todos)if(q!==j.quien)await j.decir(q,comoEsta(j,q));return}
+  if(k==='estan'){for(const q of j.todos)if(q!==j.quien){if(q==='larralde'&&!j.esta(q,'direccion'))j.marcar('laboratorio.tapado');await j.decir(q,comoEsta(j,q))}return}
   if(s==='laboratorio')return j.yo('Si gritamos desde acá, viene para acá. Ya está acá. Que arranque otro, desde otro lado.');
   if(preso)return gritar(j);
   await j.yo('A la cuenta de tres. Uno. Dos…');
@@ -115,7 +115,7 @@ async function hablarPor(j){const s=donde();
 // Tres o más presos gritando a la vez descolocan a cualquiera. Ferrando abre para retarlos, y por ahí se escapan.
 async function gritar(j){
   const l=j.todos.filter(q=>q!==j.quien&&j.esta(q,'direccion'));if(l.length<2)return j.yo('Somos pocos. Para que venga corriendo hay que gritar entre tres, por lo menos.');
-  await j.yo('A la cuenta de tres. Uno. Dos…');for(const q of l)await j.decir(q,'¡Ferrandooo!');await j.yo('¡FERRANDOOOOO!');
+  j.historia();await j.yo('A la cuenta de tres. Uno. Dos…');for(const q of l)await j.decir(q,'¡Ferrandooo!');await j.yo('¡FERRANDOOOOO!');
   j.sonar('trueno');await j.narrar('Se escuchan unas zapatillas. Vienen corriendo.');
   const E=Juego._().E;Ronda.trae='ferrando';try{j.sonar('puerta');await j.esperar(600);
     await j.decir('ferrando','¿Quién gritó? ¡¿Quién gritó?!');await j.decir('ferrando','¡Saquen una hoja! ¡Tienen una hora! ¡Prueba!');await j.decir(l[0],'¿De qué tema?');await j.decir('ferrando','¡De todos! Uno, diez, once… ¿Dónde dejé las preguntas?');

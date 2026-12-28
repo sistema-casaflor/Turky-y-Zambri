@@ -19,8 +19,21 @@ const cv=$('escena'),cx=cv.getContext('2d'),g=new Pincel();cv.width=g.c.width;cv
 let reloj=0,pausa=false,alarmas=[];
 const tras=(ms,f)=>{const a={fin:reloj+ms,f};alarmas.push(a);return a};
 const cancelar=a=>{alarmas=alarmas.filter(b=>b!==a)};
-const espera=ms=>new Promise(r=>tras(ms,r));
+// ---------- hacer cosas mientras hablan ----------
+// Si el jugador hace algo en medio de una charla, lo que falta de la escena pasa de golpe (marca, da y quita todo lo suyo)
+// y enseguida se hace lo que pidió. Si la escena llega a una lista de respuestas, se corta ahí.
+// Las escenas de la historia no se apuran: empiezan con j.historia().
+const CORTE={};                      // lo que «tira» una lista de respuestas para cortar la escena
+let pedido=null,historia=false,llegando=false,opciones=null;
+const apuros=new Set(),apurado=()=>!!pedido&&!historia;
+const espera=ms=>new Promise(r=>{if(apurado())return r();const f=()=>{cancelar(a);apuros.delete(f);r()},a=tras(ms,f);apuros.add(f)});
+// espera un toque o, si hay ms, a que pase ese tiempo
+const toque=ms=>new Promise(r=>{if(apurado())return r();const f=()=>{if(a)cancelar(a);apuros.delete(f);avanzar=null;r()},a=ms&&tras(ms,f);apuros.add(f);avanzar=f});
 let menu=null;                       // null, o el nombre de la página abierta
+// la presentación del comienzo: se saltea con un toque o cualquier tecla. Las pruebas automáticas la pasan de largo, salvo con #presentacion
+let presenta=null;
+const saltear=()=>{if(presenta===null)return false;presenta=null;corte=reloj;vista();return true};
+for(const n of['pointerdown','keydown'])addEventListener(n,e=>{if(e.target.closest?.('nav')||menu||!saltear())return;e.stopImmediatePropagation();if(n==='keydown')e.preventDefault()},true);
 const congelado=()=>pausa||!!menu;
 const pausar=p=>{if(p===pausa||(p&&modo==='titulo'))return;pausa=p;$('pausa').hidden=!p;if(p)ubicarPausa();Sonido.pausar(congelado())};
 
@@ -69,7 +82,7 @@ const sala=()=>J.salas[E.sala];
 const val=v=>typeof v==='function'?v(j):v;
 
 const AYUDA=matchMedia('(pointer:coarse)').matches?'Tocá la escena para pasar el diálogo':'Tecla «.» o clic para pasar el diálogo';
-const ayuda=()=>{$('frase').textContent=AYUDA};
+const ayuda=()=>frase();
 // ---------- lo que usa cada guión ----------
 const j={
   get x(){return E.x},
@@ -93,26 +106,27 @@ const j={
   // suma uno y devuelve cuántas veces pasó
   cuenta:m=>{j.marcar(m,(+E.marcas[m]||0)+1);return E.marcas[m]},
   tiene:o=>E.inv.includes(o),
-  dar:(o,fx=true)=>{if(!E.inv.includes(o)){E.inv.push(o);if(fx)Sonido.fx('agarrar');pintarInv();guardar()}},
+  dar:(o,fx=true)=>{if(!E.inv.includes(o)){E.inv.push(o);if(fx)j.sonar('agarrar');pintarInv();guardar()}},
   quitar:o=>{E.inv=E.inv.filter(i=>i!==o);pintarInv();guardar()},
-  sonar:n=>Sonido.fx(n),
+  sonar:n=>{if(!apurado())Sonido.fx(n)},
+  // Desde acá la escena no se apura aunque toquen otra cosa. j.historia(false) la vuelve a soltar.
+  historia:(si=true)=>{historia=si},
   esperar:espera,
   relampago:()=>{if(!quieto)flash=10;Sonido.fx('trueno')},
   mirarA:d=>{E.dir=d},
   // Una línea de diálogo. Se pasa con un clic o sola.
-  async decir(quien,texto){const p=J.personajes[quien];habla={quien,texto};const d=$('voz');d.textContent=texto;d.style.color=p.color;d.hidden=false;ubicarVoz();ayuda();
-    await new Promise(r=>{let ok=false;const fin=()=>{if(!ok){ok=true;cancelar(t);avanzar=null;r()}};const t=tras(1500+texto.length*62,fin);avanzar=fin});
-    d.hidden=true;habla=null;await espera(90)},
+  async decir(quien,texto){if(apurado())return;const p=J.personajes[quien];habla={quien,texto};const d=$('voz');d.textContent=texto;d.style.color=p.color;d.hidden=false;ubicarVoz();
+    const t=toque(1500+texto.length*62);ayuda();await t;d.hidden=true;habla=null;await espera(90)},
   // Lista de respuestas. Devuelve la clave elegida.
-  elegir(ops){return new Promise(r=>{const o=$('opciones');o.replaceChildren();ops.filter(Boolean).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{o.hidden=true;$('panel').hidden=false;r([k,t])};o.append(b)});$('panel').hidden=true;o.hidden=false;$('frase').textContent='Elegí qué decir';medir()})},
-  async caminar(x,y){const s=sala();caminando={x,y};await new Promise(r=>{caminando.fin=r})},
+  elegir(ops){return new Promise((r,no)=>{if(apurado())return no(CORTE);const o=$('opciones'),cierra=()=>{o.hidden=true;$('panel').hidden=false;opciones=null;medir()};o.replaceChildren();ops.filter(Boolean).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=()=>{cierra();r([k,t])};o.append(b)});opciones=()=>{cierra();no(CORTE)};$('panel').hidden=true;o.hidden=false;$('frase').textContent='Elegí qué decir';medir()})},
+  async caminar(x,y){if(apurado()&&!llegando){E.dir=x<E.x?-1:x>E.x?1:E.dir;E.x=x;E.y=y;return}caminando={x,y};await new Promise(r=>{caminando.fin=r})},
   // Tarjeta de papel en primer plano
-  async tarjeta(clase,html){Sonido.fx('papel');const d=$('tarjeta');d.className=clase;d.innerHTML=html;d.hidden=false;await espera(350);await new Promise(r=>avanzar=r);avanzar=null;d.hidden=true},
+  async tarjeta(clase,html){if(apurado())return;Sonido.fx('papel');const d=$('tarjeta');d.className=clase;d.innerHTML=html;d.hidden=false;await espera(350);await toque();d.hidden=true},
   // Dibujo en primer plano, sobre la sala
-  async primerPlano(dibujar,texto){cerca=dibujar;corte=reloj;if(texto)await j.narrar(texto);else{await espera(400);await new Promise(r=>avanzar=r);avanzar=null}cerca=null},
-  async narrar(texto){const d=$('voz');d.textContent=texto;d.style.color='#f3ead2';d.className='narra';d.hidden=false;ayuda();await new Promise(r=>{let ok=0;const f=()=>{if(!ok){ok=1;cancelar(t);avanzar=null;r()}};const t=tras(2200+texto.length*62,f);avanzar=f});d.hidden=true;d.className=''},
+  async primerPlano(dibujar,texto){if(apurado())return;cerca=dibujar;corte=reloj;if(texto)await j.narrar(texto);else{await espera(400);await toque()}cerca=null},
+  async narrar(texto){if(apurado())return;const d=$('voz');d.textContent=texto;d.style.color='#f3ead2';d.className='narra';d.hidden=false;const t=toque(2200+texto.length*62);ayuda();await t;d.hidden=true;d.className=''},
   async fundido(f){$('telon').classList.add('baja');await espera(quieto?30:450);await f?.();await espera(80);$('telon').classList.remove('baja');await espera(quieto?0:300)},
-  async irA(id,x,y,dir=1){await j.fundido(()=>{sala()?.alSalir?.(j);const s=J.salas[id];E.sala=id;[E.x,E.y]=[x??s.inicio[0],y??s.inicio[1]];E.dir=dir;modo='juego';Sonido.ambiente(val(s.ambiente)||{});guardar();vista()});await sala().alEntrar?.(j)},
+  async irA(id,x,y,dir=1){await j.fundido(()=>{if(!pedido?.siempre)pedido=null;sala()?.alSalir?.(j);const s=J.salas[id];E.sala=id;[E.x,E.y]=[x??s.inicio[0],y??s.inicio[1]];E.dir=dir;modo='juego';Sonido.ambiente(val(s.ambiente)||{});guardar();vista()});await sala().alEntrar?.(j)},
   async creditos(){await j.fundido(()=>{modo='creditos';corte=reloj;habla=null;Sonido.ambiente({musica:'calle'});E.fin=true;guardar();vista()})},
 };
 J.api=j;
@@ -133,33 +147,51 @@ const nada=v=>NADAS[E.quien]?.[v]||NADA[v];
 const vueltas={};
 const rotar=(k,a)=>a[(vueltas[k]=(vueltas[k]??-1)+1)%a.length];
 const responder=async(k,r)=>{r=Array.isArray(r)?rotar(k,r):r;if(typeof r==='function')await r(j);else await j.yo(r)};
-const correr=async f=>{if(ocupado)return;ocupado=true;document.body.classList.add('ocupado');try{await f()}finally{ocupado=false;document.body.classList.remove('ocupado');if(modo==='juego')guardar();frase()}};
+const correr=async f=>{if(ocupado)return;ocupado=true;historia=false;document.body.classList.add('ocupado');
+  try{await f()}catch(e){if(e!==CORTE)throw e}finally{ocupado=historia=llegando=false;document.body.classList.remove('ocupado');if(modo==='juego')guardar();
+    const p=pedido;pedido=null;frase();if(p&&modo==='juego'&&(p.siempre||p.sala===E.sala&&p.quien===E.quien))correr(p.f)}};
+// ¿se puede hacer algo ahora? Sí, salvo en una escena de la historia o con un papel en primer plano
+const puede=()=>modo==='juego'&&!(ocupado&&(historia||cerca||!$('tarjeta').hidden||$('telon').classList.contains('baja')));
+// lo que pide el jugador: ahora mismo o, si están hablando, apenas termine de pasar lo que falta
+const pedir=(f,siempre)=>{if(!ocupado)return correr(f);if(!puede())return;pedido={f,siempre,sala:E.sala,quien:E.quien};
+  for(const a of[...apuros])a();if(opciones)opciones();
+  if(caminando?.fin){const c=caminando;caminando=null;if(!llegando){E.x=c.x;E.y=c.y}c.fin()}};
 J.correr=correr;
 const cosas=()=>Object.entries(sala().cosas).filter(([,c])=>!c.si||c.si(j));
-async function actuar(id){const c=sala().cosas[id],v=verbo||(c.salida?'abrir':'mirar'),it=item;verbo=null;item=null;pintarVerbos();
-  await correr(async()=>{const s0=E.sala,[px,py]=val(c.pie);await j.caminar(px,py);const z=val(c.zona);if(Math.abs(z[0]+z[2]/2-E.x)>3)E.dir=z[0]+z[2]/2>E.x?1:-1;
+const quitarMarca=()=>{verbo=null;item=null;pintarVerbos()};
+async function actuar(id){if(!puede())return;const v=verbo||(sala().cosas[id].salida?'abrir':'mirar'),it=item;quitarMarca();
+  await pedir(async()=>{const c=sala().cosas[id];if(!c||c.si&&!c.si(j)||it&&!j.tiene(it))return;
+    const s0=E.sala,[px,py]=val(c.pie);llegando=true;await j.caminar(px,py);llegando=false;if(pedido)return;
+    const z=val(c.zona);if(Math.abs(z[0]+z[2]/2-E.x)>3)E.dir=z[0]+z[2]/2>E.x?1:-1;
     if(await sala().antes?.(j,id,v,it))return;
     if(it&&c.conTodo&&!c.con?.[it])await c.conTodo(j,it);else if(it)await responder(id+it,c.con?.[it]||J.objetos[it].con?.[id]||J.objetos[it].conNada||nada('con'));
     else await responder(id+v,c[v]||nada(v));
     if(modo==='juego'&&s0===E.sala)await sala().despues?.(j,id,v,it)})}
-function tocarItem(id){if(ocupado)return;const o=J.objetos[id];
-  if(item&&item!==id){const a=item;item=null;verbo=null;pintarVerbos();correr(()=>responder(a+id,J.objetos[a].con?.[id]||o.con?.[a]||nada('con')));return}
-  if(verbo&&verbo!=='usar'){const v=verbo;verbo=null;pintarVerbos();correr(()=>responder(id+v,o[v]||(v==='abrir'?o.mirar:v==='agarrar'?'Ya lo tengo.':nada(v))));return}
-  if(item===id){item=null;correr(()=>responder(id+'mirar',o.mirar));pintarVerbos();return}
+function tocarItem(id){if(!puede())return;const o=J.objetos[id],con=(k,r)=>pedir(async()=>{if(j.tiene(id))await responder(k,r)});
+  if(item&&item!==id){const a=item;quitarMarca();pedir(async()=>{if(j.tiene(a)&&j.tiene(id))await responder(a+id,J.objetos[a].con?.[id]||o.con?.[a]||nada('con'))});return}
+  if(verbo&&verbo!=='usar'){const v=verbo;quitarMarca();con(id+v,o[v]||(v==='abrir'?o.mirar:v==='agarrar'?'Ya lo tengo.':nada(v)));return}
+  if(item===id){quitarMarca();con(id+'mirar',o.mirar);return}
   verbo='usar';item=id;pintarVerbos()}
 
 // ---------- interfaz ----------
 const nombreDe=id=>val(sala().cosas[id].nombre);
-function frase(){let t='';if(modo==='juego'&&!ocupado){const n=sobre&&sala().cosas[sobre]?nombreDe(sobre):'';
-  if(item)t=`Usar ${J.objetos[item].nombre} con ${n||'…'}`;else if(verbo)t=`${VERBOS.find(v=>v[0]===verbo)[1]} ${n||'…'}`;else t=n||'Tocá algo para mirarlo, o elegí un verbo'}$('frase').textContent=t||'\u00a0'}
+function frase(){if(!$('opciones').hidden)return;let t='';if(puede()){const n=sobre&&sala().cosas[sobre]?nombreDe(sobre):'';
+  if(item)t=`Usar ${J.objetos[item].nombre} con ${n||'…'}`;else if(verbo)t=`${VERBOS.find(v=>v[0]===verbo)[1]} ${n||'…'}`;else t=n||(ocupado?'':'Tocá algo para mirarlo, o elegí un verbo')}$('frase').textContent=t||(avanzar?AYUDA:'\u00a0')}
 function pintarVerbos(){document.querySelectorAll('#verbos button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===verbo));document.querySelectorAll('#inv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===item));frase()}
-function pintarInv(){const n=$('inv');n.replaceChildren();E.inv.forEach(id=>{const o=J.objetos[id],b=document.createElement('button'),p=new Pincel(24,24);o.icono(p);b.append(p.c);b.dataset.o=id;b.title=o.nombre;b.setAttribute('aria-label',o.nombre);b.onclick=()=>tocarItem(id);b.onpointerenter=()=>{if(!ocupado&&!item)$('frase').textContent=o.nombre};b.onpointerleave=()=>{if(!ocupado)frase()};n.append(b)});pintarVerbos()}
+function pintarInv(){const n=$('inv');n.replaceChildren();E.inv.forEach(id=>{const o=J.objetos[id],b=document.createElement('button'),p=new Pincel(24,24);o.icono(p);b.append(p.c);b.dataset.o=id;b.title=o.nombre;b.setAttribute('aria-label',o.nombre);b.onclick=()=>tocarItem(id);b.onpointerenter=()=>{if(puede()&&!item)$('frase').textContent=o.nombre};b.onpointerleave=frase;n.append(b)});pintarVerbos()}
 function ubicarVoz(){const d=$('voz');if(!habla)return;const p=J.personajes[habla.quien];let x,y;if(habla.quien===E.quien){x=E.x;y=E.y-p.alto}else{const o=E.otros[habla.quien],q=o?.sala===E.sala?o:sala().gente?.[habla.quien];x=q?q.x:160;y=q?q.y-p.alto:40}
-  const W=cv.clientWidth,H=cv.clientHeight,w=d.offsetWidth,h=d.offsetHeight;d.style.left=Math.max(6,Math.min(W-w-6,x/320*W-w/2))+'px';d.style.top=Math.max(4,y/160*H-h-4)+'px'}
-function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
-function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:(w<600?270:172)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
+  const W=cv.clientWidth,H=cv.clientHeight,w=d.offsetWidth,h=d.offsetHeight,izq=Math.max(6,Math.min(W-w-6,x/320*W-w/2));let arriba=y/160*H-h-4;
+  // si abajo del texto queda la cabeza de otro, va más arriba
+  for(const[a,b]of cabezas().sort((a,b)=>b[1]-a[1])){const X=a/320*W,Y=b/160*H,m=13/320*W;if(X+m>izq&&X-m<izq+w&&arriba+h>Y-2&&arriba<Y+H*.17)arriba=Y-h-4}
+  d.style.left=izq+'px';d.style.top=Math.max(4,arriba)+'px'}
+// dónde está la cabeza de cada uno de los que se ven: [x, y]
+function cabezas(){if(modo!=='juego')return[];const s=sala(),l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>[id,q.x,q.y]);
+  if(!s.sinTuky?.(j)){l.push([E.quien,E.x,E.y]);for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push([q,E.otros[q].x,E.otros[q].y])}
+  return l.map(([q,x,y])=>[x,y-J.personajes[q].alto])}
+function vista(){const t=modo==='titulo',m=modo==='creditos';$('titulo').hidden=!t||presenta!==null;$('panel').hidden=t||m;$('final').hidden=!m;$('volver').hidden=!m||!E.grupo;pintarCaras();$('pista').textContent=E.quien==='tuky'?'Filosofar (pista)':'Investigar (pista)';$('pausar').hidden=$('reiniciar').hidden=t;$('ver').hidden=t||m;if(t||m)$('opciones').hidden=true;$('marcas').hidden=true;frase();medir()}
+function medir(){const w=innerWidth,h=innerHeight,lado=h<520&&w>h;document.body.classList.toggle('lado',lado);const P=lado?0:Math.max(w<600?270:172,$('opciones').hidden?0:$('frase').offsetHeight+$('opciones').scrollHeight+$('ver').offsetHeight+16)+($('caras').hidden?0:62)+($('volver').hidden?0:50);const W=Math.floor(Math.max(300,lado?Math.min(w-250,h*2):Math.min(w,(h-P)*2)));document.documentElement.style.setProperty('--w',W+'px');ubicarVoz()}
 // Las caras de abajo: se toca una y se pasa a ese personaje. También con las teclas 1 a 6.
-const cambiarA=q=>{if(!ocupado&&modo==='juego'&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;correr(()=>j.cambiar(q))}};
+const cambiarA=q=>{if(puede()&&q&&q!==E.quien){verbo=null;item=null;$('marcas').hidden=true;pedir(()=>j.cambiar(q),true)}};
 function pintarCaras(){const n=$('caras'),g=modo==='juego'&&E.grupo;n.hidden=!g;if(!g)return;n.replaceChildren(...g.map(q=>{const d=J.personajes[q],b=document.createElement('button'),p=Dibujo.figura(q,{t:200}),c=new Pincel(28,24);c.pegar(p,14-Dibujo.PX-1,d.alto-Dibujo.PY+1);b.append(c.c,d.apodo||d.nombre);b.dataset.q=q;b.setAttribute('aria-pressed',q===E.quien);b.onclick=()=>cambiarA(q);return b}))}
 $('volver').onclick=()=>{E.fin=false;modo='juego';Sonido.ambiente(val(sala().ambiente)||{});guardar();vista()};
 addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&E.grupo&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey)cambiarA(E.grupo[e.key-1])});
@@ -168,15 +200,18 @@ J.raton=[160,80];
 const punto=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*160]};
 function hallar(x,y,m=0){let mejor=null,d0=1e9;const l=cosas();for(const[id,c]of l){const[a,b,w,h]=val(c.zona),dx=Math.max(a-x,0,x-a-w),dy=Math.max(b-y,0,y-b-h),d=Math.hypot(dx,dy);const s=d*1e4+w*h;if(d<=m&&s<d0){d0=s;mejor=id}}return mejor}
 $('teatro').addEventListener('pointermove',e=>{J.raton=punto(e)});$('teatro').addEventListener('pointerdown',e=>{J.raton=punto(e)});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||ocupado||modo!=='juego')return;const s=hallar(...punto(e));if(s!==sobre){sobre=s;cv.style.cursor=s?'pointer':'';if(modo==='juego')frase()}});
-cv.addEventListener('pointerleave',()=>{sobre=null;if(!ocupado)frase()});
-$('teatro').addEventListener('click',e=>{if(e.target.closest('button'))return;if(avanzar){avanzar();return}if(ocupado)return;const[x,y]=punto(e),s=hallar(x,y,e.pointerType==='touch'?7:1);
-  if(modo!=='juego')return;sobre=s;if(s){actuar(s);return}verbo=null;item=null;pintarVerbos();const p=sala().piso;caminando={x:Math.max(p[0],Math.min(p[2],x)),y:Math.max(p[1],Math.min(p[3],y))}});
-cv.addEventListener('contextmenu',e=>{e.preventDefault();if(modo!=='juego'||ocupado)return;const s=hallar(...punto(e));if(s){verbo='mirar';item=null;actuar(s)}});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!puede())return;const s=hallar(...punto(e));if(s!==sobre){sobre=s;cv.style.cursor=s?'pointer':'';if(modo==='juego')frase()}});
+cv.addEventListener('pointerleave',()=>{sobre=null;frase()});
+$('teatro').addEventListener('click',e=>{if(e.target.closest('button'))return;if(!puede()){avanzar?.();return}
+  const[x,y]=punto(e),s=hallar(x,y,e.pointerType==='touch'?7:1);
+  // mientras hablan, un toque pasa el diálogo; con un verbo o un objeto elegido, se hace
+  if(ocupado&&!llegando&&!opciones&&!(s&&(verbo||item))){avanzar?.();return}
+  sobre=s;if(s){actuar(s);return}if(ocupado&&!llegando)return;quitarMarca();const p=sala().piso,va=()=>{caminando={x:Math.max(p[0],Math.min(p[2],x)),y:Math.max(p[1],Math.min(p[3],y))}};if(ocupado)pedir(va);else va()});
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(!puede())return;const s=hallar(...punto(e));if(s){verbo='mirar';item=null;actuar(s)}});
 addEventListener('keydown',e=>{if(e.key==='.'){if(avanzar&&!e.repeat)avanzar();return}if(e.key==='Enter'&&avanzar&&!e.target.closest?.('#opciones')){e.preventDefault();avanzar()}});
-VERBOS.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(ocupado)return;verbo=verbo===v?null:v;item=null;pintarVerbos()};$('verbos').append(b)});
-$('pista').onclick=()=>{verbo=null;item=null;pintarVerbos();if(modo==='juego')correr(async()=>{await responder('pista'+E.sala,sala().pista)})};
-$('ver').onclick=()=>{const m=$('marcas');if(!m.hidden){m.hidden=true;return}if(ocupado)return;m.replaceChildren();cosas().forEach(([id,c])=>{const z=val(c.zona),b=document.createElement('button');b.textContent=val(c.nombre);b.style.left=Math.max(9,Math.min(91,(z[0]+z[2]/2)/3.2))+'%';b.style.top=(z[1]+z[3]/2)/1.6+'%';b.onclick=()=>{m.hidden=true;sobre=id;actuar(id)};m.append(b)});m.hidden=false;[...m.children].forEach(b=>{const w=b.offsetWidth/2+3,h=b.offsetHeight/2+3;b.style.left=Math.max(w,Math.min(m.clientWidth-w,b.offsetLeft))+'px';b.style.top=Math.max(h,Math.min(m.clientHeight-h,b.offsetTop))+'px'});
+VERBOS.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.v=v;b.onclick=()=>{if(!puede())return;verbo=verbo===v?null:v;item=null;pintarVerbos()};$('verbos').append(b)});
+$('pista').onclick=()=>{if(!puede())return;quitarMarca();pedir(async()=>{await responder('pista'+E.sala,sala().pista)})};
+$('ver').onclick=()=>{const m=$('marcas');if(!m.hidden){m.hidden=true;return}if(!puede())return;m.replaceChildren();cosas().forEach(([id,c])=>{const z=val(c.zona),b=document.createElement('button');b.textContent=val(c.nombre);b.style.left=Math.max(9,Math.min(91,(z[0]+z[2]/2)/3.2))+'%';b.style.top=(z[1]+z[3]/2)/1.6+'%';b.onclick=()=>{m.hidden=true;sobre=id;actuar(id)};m.append(b)});m.hidden=false;[...m.children].forEach(b=>{const w=b.offsetWidth/2+3,h=b.offsetHeight/2+3;b.style.left=Math.max(w,Math.min(m.clientWidth-w,b.offsetLeft))+'px';b.style.top=Math.max(h,Math.min(m.clientHeight-h,b.offsetTop))+'px'});
   const v=[];[...m.children].forEach(b=>{const r={x:b.offsetLeft-b.offsetWidth/2,w:b.offsetWidth,h:b.offsetHeight};let y=b.offsetTop;for(let k=0;k<30&&v.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&Math.abs(y-o.y)<r.h);k++)y+=b.offsetTop>m.clientHeight*.7?-6:6;v.push({...r,y});b.style.top=y+'px'})};
 $('sonido').onclick=()=>{Sonido.prender();const a=Sonido.alternar();$('sonido').textContent=a?'Sonido: sí':'Sonido: no'};
 $('reiniciar').onclick=()=>{const b=$('reiniciar');if(b.dataset.ok){J.volverAlTitulo()}else{b.dataset.ok=1;b.textContent='¿Seguro?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Reiniciar'},2500)}};
@@ -187,7 +222,7 @@ let ant=0,npaso=0;
 function andar(dt){if(!caminando)return;const c=caminando,dx=c.x-E.x,dy=c.y-E.y,d=Math.hypot(dx,dy),v=dt*.062;if(Math.abs(dx)>1)E.dir=dx>0?1:-1;if(d<=v){E.x=c.x;E.y=c.y;caminando=null;c.fin?.();return}E.x+=dx/d*v;E.y+=dy/d*v;const n=Math.floor(reloj/300);if(n!==npaso){npaso=n;Sonido.fx('paso')}}
 function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);ant=ahora;if(congelado()){requestAnimationFrame(cuadro);return}
   reloj+=real;const t=reloj;for(const a of alarmas.filter(a=>a.fin<=t)){cancelar(a);a.f()}g.limpiar();
-  if(modo==='titulo')J.dibujarTitulo(g,t);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
+  if(modo==='titulo'&&presenta!==null){if(t-presenta>J.duraPresentacion)saltear();else J.dibujarPresentacion(g,t-presenta)}else if(modo==='titulo')J.dibujarTitulo(g,t,t-corte);else if(modo==='creditos')J.dibujarCreditos(g,t-corte);
   else{const s=sala();andar(dt);if(t-ultimo>400){ultimo=t;guardar()}const k=E.sala+JSON.stringify(E.marcas);if(k!==claveFondo){claveFondo=k;fondo=new Pincel();s.fondo(fondo,j)}
     g.pegar(fondo);s.vivo?.(g,t,j);
     const l=Object.entries(s.gente||{}).filter(([,q])=>!q.si||q.si(j)).map(([id,q])=>({id,...q}));if(!s.sinTuky?.(j)){l.push({id:E.quien,x:E.x,y:E.y,dir:E.dir});for(const q of E.grupo||[])if(E.otros[q]?.sala===E.sala)l.push({...E.otros[q],id:q})}l.sort((a,b)=>a.y-b.y);
@@ -199,6 +234,7 @@ function cuadro(ahora){const real=Math.min(250,ahora-ant),dt=Math.min(60,real);a
 const seguir=async d=>{J.alSeguir?.(d);E=d;if(E.fin){modo='creditos';corte=reloj;pintarInv();Sonido.ambiente({musica:'calle'});vista();return}modo='juego';pintarInv();Sonido.ambiente(val(sala().ambiente)||{});vista();await correr(async()=>{await sala().alEntrar?.(j)})};
 J.arrancar=()=>{const g0=leer();$('seguir').hidden=!g0;$('no-guarda').hidden=sePuedeGuardar();const be=$('empezar');if(g0)be.textContent='Empezar de cero';
   be.onclick=()=>{if(leer()&&!be.dataset.ok){be.dataset.ok=1;be.textContent='¿Borrar la partida?';setTimeout(()=>{delete be.dataset.ok;be.textContent='Empezar de cero'},3000);return}Sonido.prender();borrarPartida();E=nuevo();pintarInv();$('titulo').hidden=true;correr(async()=>{await J.intro(j);vista()})};$('seguir').onclick=()=>{Sonido.prender();seguir(leer())};
+  if(J.dibujarPresentacion&&(!navigator.webdriver||location.hash==='#presentacion'))presenta=0;
   vista();requestAnimationFrame(cuadro);
   const h=window.claude?.hot;h?.snapshot?.(()=>enPartida()?E:null);const vuelve=d=>{d=completar(d);if(d)seguir(d)};h?.ready?h.ready(vuelve):vuelve(h?.data)};
 J._=()=>({voz:$('voz').hidden?'':$('voz').textContent,pausa,menu,reloj,E,ocupado,modo,avanzar:!!avanzar});
