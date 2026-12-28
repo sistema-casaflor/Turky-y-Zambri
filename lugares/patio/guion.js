@@ -2,77 +2,86 @@
 {
 const A=Arte,{azar}=Dibujo;
 Juego.objeto('pelota',{nombre:'pelota',icono:p=>A.pelota(p,12,12,8.6),mirar:'La pelota. Estaba quieta en el medio del patio, sin nadie. Pesa lo normal. Por ahora.',conNada:'No rebota contra eso. Hice tres pruebas.'});
-// Como es de verdad: techado y cerrado, un rectángulo largo como una cancha de básquet, visto desde el hall.
-// En la pared izquierda, de adelante hacia el fondo: escalera recta, portón del taller, aro y escalera con descansos. En la del fondo, el kiosco.
-// pared(u,h,d): u de 0 (cerca) a 150 (fondo), h de 0 (piso) a 1 (techo), d cuánto sale hacia el patio
-const pared=(u,h=0,d=0)=>{const piso=152-u*.2267,techo=-14+u*.2133;return[u+d*(piso-69)/49,piso+(techo-piso)*h]};
-const franja=(u,v,h,k,d=0)=>[pared(u,h,d),pared(v,h,d),pared(v,k,d),pared(u,k,d)];
+// Como es de verdad: techado y cerrado, un rectángulo largo como una cancha de básquet, casi vacío. Se recorre caminando y la cámara sigue.
+// Se entra desde el hall, por la izquierda. En la pared larga: escalera recta, portón del taller, aro (a mitad del largo) y escalera con descansos.
+// Pasando la esquina, en la pared del fondo, el kiosco. Al fondo no hay nadie.
+const LARGO=950,ESQUINA=640,KIOSCO=866;
 // un tramo de escalera contra la pared del fondo, con su baranda
 const tramo=(g,x0,y0,x1,y1)=>{const {pieza,TINTA}=A,n=6,dx=(x1-x0)/n,dy=(y1-y0)/n,ps=[[x0,y0]];for(let i=0;i<n;i++)ps.push([x0+dx*i,y0+dy*(i+1)],[x0+dx*(i+1),y0+dy*(i+1)]);
   pieza(g,[...ps,[x1,y1+6],[x0+dx*.8,y0+3]],'#c87c8c',1.2);for(let i=0;i<n;i++)g.v([[x0+dx*i,y0+dy*(i+1)],[x0+dx*(i+1),y0+dy*(i+1)]],1,'#ffe0b8');
   for(let i=0;i<=n;i+=2)g.v([[x0+dx*i,y0+dy*i],[x0+dx*i,y0+dy*i-11]],1,TINTA);g.v([[x0,y0-11],[x1,y1-11]],2.6,TINTA);g.v([[x0,y0-11],[x1,y1-11]],1.3,'#ffb04c')};
 const descanso=(g,x,y,w,s)=>{const a=s<0?x+.8:x+w-.8,b=s<0?x+w:x;g.v([[a,y],[a,y-11,1],[b,y-11]],2.6,A.TINTA);g.v([[a,y],[a,y-11,1],[b,y-11]],1.3,'#ffb04c');A.pieza(g,[[x,y],[x+w,y],[x+w,y+5],[x,y+5]],'#e8a880',1.2);g.v([[x+.6,y+.8],[x+w-.6,y+.8]],1,'#fff0cc')};
 Juego.sala('patio',{
-  inicio:[130,138],piso:[88,133,262,150],ambiente:{musica:'calle',lluvia:0},
+  ancho:LARGO,inicio:[130,138],piso:[34,131,922,150],ambiente:{musica:'calle',lluvia:0},
   penumbra:'rgba(16,8,52,.7)',
-  fondo(g,j){const {pieza,caja,TINTA}=A,m=k=>j.marca('patio.'+k);
-    // pared del fondo y techo de chapa
-    g.r(0,0,320,122,'#f0a45c');g.f([[176,122,1],[184,60],[222,30],[262,58],[270,122,1]],'#ffc070');g.f([[150,72,1],[290,71,1],[290,122,1],[150,122,1]],'#4c9cd0');g.f([[196,72,1],[256,71.6,1],[262,122,1],[190,122,1]],'#64b4e0');g.v([[150,71.6],[290,70.6]],4,TINTA);g.v([[150,71],[290,70]],2.4,'#fff0cc');
-    g.f([[60,0,1],[150,18,1],[290,18,1],[290,0,1]],'#4c3880');for(let i=0;i<9;i++)g.v([[152+i*17,18],[126+i*21,0]],1.2,'#6c54a8');for(const[y,x]of[[17.6,150],[9.4,108],[2.6,74]]){g.v([[x,y],[290,y]],3.2,TINTA);g.v([[x,y-.3],[290,y-.3]],1.8,'#a890d8')}
-    // pared izquierda
-    g.f([[0,0,1],[62,0,1],[150,18,1],[150,118,1],[0,152,1]],'#d87c54');g.f([[0,0,1],[40,0,1],[56,60],[38,143.4,1],[0,152,1]],'#b85c50');g.f(franja(0,150,0,.45).map(p=>[...p,1]),'#3c80b8');g.f(franja(0,46,0,.45).map(p=>[...p,1]),'#30689c');
-    g.v([pared(0,.45),pared(150,.45)],4,TINTA);g.v([pared(0,.455),pared(150,.455)],2.4,'#fff0cc');g.v([[150,18],[150,118]],1.4,'#7c3c5c');
+  fondo(g,j){const {pieza,TINTA}=A,m=k=>j.marca('patio.'+k),R=azar(23);
+    // las dos paredes: la larga y, pasando la esquina, la del fondo
+    g.r(0,0,LARGO,122,'#d87c54');for(let i=0;i<5;i++){const x=i*150-30;g.f([[x,122,1],[x+14,52],[x+62,26],[x+104,56],[x+120,122,1]],i&1?'#e08a5c':'#e4905e')}
+    g.r(ESQUINA,0,LARGO-ESQUINA,122,'#f0a45c');g.f([[768,122,1],[790,48],[KIOSCO,20],[930,50],[944,122,1]],'#ffc070');
+    g.r(0,72,ESQUINA,50,'#3c80b8');g.r(ESQUINA,72,LARGO-ESQUINA,50,'#4c9cd0');g.r(0,112,LARGO,8,'#2c4c8c');for(let i=0;i<12;i++){const x=R()*920,y=80+R()*24;g.v([[x,y],[x+8+R()*14,y-1]],1.2,'#5c9cd4')}
+    g.v([[0,72],[ESQUINA,71.4]],4,TINTA);g.v([[0,71.4],[ESQUINA,70.8]],2.4,'#fff0cc');g.v([[ESQUINA,71.4],[LARGO,72]],4,TINTA);g.v([[ESQUINA,70.8],[LARGO,71.4]],2.4,'#fff0cc');
+    // columnas
+    for(const x of[74,214,316,462,ESQUINA-7,784,938]){pieza(g,[[x,8],[x+12,8],[x+12.6,119],[x-.6,119]],x>ESQUINA?'#e89858':'#c06c50',1.3);g.poli([[x+8.6,9],[x+11.4,9],[x+11.8,118.4],[x+8.8,118.4]],'#a0543c')}
+    // techo de chapa, con cabriadas de punta a punta
+    g.r(0,0,LARGO,9,'#4c3880');for(let x=-6;x<LARGO;x+=13)g.v([[x,0],[x+4,9]],1.1,'#6c54a8');for(let x=0;x<LARGO;x+=26){g.v([[x,17],[x+13,9.6],[x+26,17]],2.2,TINTA);g.v([[x,17],[x+13,9.6],[x+26,17]],1.1,'#8c74c8')}for(const y of[9.4,17.4]){g.v([[0,y],[LARGO,y]],3.2,TINTA);g.v([[0,y-.3],[LARGO,y-.3]],1.8,'#a890d8')}
     // piso de cemento, con la cancha pintada
-    g.f([[0,152,1],[150,118,1],[320,118,1],[320,160,1],[0,160,1]],'#9488c4');g.f([[150,118,1],[320,118,1],[320,123],[230,125],[136,121.2,1]],'#6c5ca8');g.f([[0,152,1],[150,118,1],[166,118,1],[34,160,1],[0,160,1]],'#6c5ca8');g.f([[176,134],[230,130],[286,140],[262,154],[196,156],[160,146]],'#a89cd4');
-    g.x.globalAlpha=.75;g.v([[52,160],[177,122.6],[322,122.6]],1.7,'#ffe4b0');g.f([pared(97,0,10),pared(97,0,46),pared(119,0,46),pared(119,0,10)].map(p=>[...p,1]),'#d8645c');const c=[pared(97,0,10),pared(97,0,46),pared(119,0,46),pared(119,0,10)];g.v([...c,c[0]],1.5,'#ffe4b0');g.x.lineWidth=1.6;g.x.strokeStyle='#ffe4b0';g.x.beginPath();g.x.ellipse(218,142,32,9,0,0,7);g.x.stroke();g.x.globalAlpha=1;
+    g.r(0,118,LARGO,42,'#9488c4');g.r(0,118,LARGO,5,'#6c5ca8');g.v([[0,118.6],[LARGO,118.6]],1.4,TINTA);for(let i=0;i<10;i++){const x=40+i*92;g.f([[x,140],[x+40,133],[x+78,141],[x+34,149]],i&1?'#9c90cc':'#a498d2')}
+    for(let x=-20;x<LARGO+40;x+=58)g.v([[x+12,123],[x-14,160]],.8,'#7c70b0');g.v([[0,137],[LARGO,137]],.7,'#8478b8');
+    g.x.globalAlpha=.75;g.v([[0,126],[LARGO,126]],1.6,'#ffe4b0');const zona=[[336,126,1],[400,126,1],[416,152,1],[320,152,1]];g.f(zona,'#d8645c');g.v([...zona,zona[0]],1.5,'#ffe4b0');for(const[x,y,a,b]of[[452,143,40,11],[368,152,30,8]]){g.x.lineWidth=1.6;g.x.strokeStyle='#ffe4b0';g.x.beginPath();g.x.ellipse(x,y,a,b,0,0,7);g.x.stroke()}g.v([[ESQUINA+10,126],[ESQUINA-14,160]],1.6,'#ffe4b0');g.x.globalAlpha=1;
+    // la puerta del hall: maciza, sin vidrio
+    A.agrandar(g,34,1,1.2,()=>{pieza(g,[[9,41],[59,40],[58.6,119],[9.6,119]],'#ffe4b0',1.6);for(const x of[13,34.6]){pieza(g,[[x,45],[x+20,44.6],[x+20,118.4],[x+.3,118.4]],'#d87838',1.2);for(const[y,h]of[[51,26],[84,26]])pieza(g,[[x+3.6,y],[x+16.4,y-.4],[x+16.4,y+h],[x+3.6,y+h]],'#a84838',.9)}for(const x of[31,37])g.v([[x,78],[x,87]],2.4,TINTA);for(const x of[31,37])g.v([[x,78.4],[x,86.4]],1.2,'#ffd45c')});
+    pieza(g,[[20,10],[50,9.4],[50,20.6],[20,21]],'#fffae0',1.1);A.letras(g,'HALL',24,12.6,'#4c3880');
     // escalera recta: sube al primer piso pegada a la pared
-    pieza(g,franja(43,59,.6,.95),'#5c4490',1.3);g.f(franja(45.6,56.6,.6,.92).map(p=>[...p,1]),'#180c30');pieza(g,[pared(41,.6),pared(41,.6,13),pared(60,.6,13),pared(60,.6)],'#e8a880',1.2);pieza(g,[pared(41,.6,13),pared(60,.6,13),pared(60,.56,13),pared(41,.56,13)],'#a85860',1.2);
-    const N=10,U=i=>-4+i*4.5,H=i=>i*.06;for(let i=N-1;i>=0;i--){pieza(g,[pared(U(i),0,13),pared(U(i+1),0,13),pared(U(i+1),H(i+1),13),pared(U(i),H(i+1),13)],i<8?'#a85860':'#b86468',1);pieza(g,[pared(U(i),H(i)),pared(U(i),H(i),13),pared(U(i),H(i+1),13),pared(U(i),H(i+1))],i&1?'#d8848c':'#e89c94',1);g.v([pared(U(i),H(i+1)),pared(U(i),H(i+1),13)],1.2,'#ffe0b8')}
+    pieza(g,[[180,3],[210,3],[210,46],[180,46]],'#5c4490',1.3);g.r(183,6,24,40,'#180c30');
+    const N=10,X=i=>100+i*8,Y=i=>118.4-i*7.3;const cuerpo=[[X(0),118.4,1]];for(let i=0;i<N;i++)cuerpo.push([X(i),Y(i+1),1],[X(i+1),Y(i+1),1]);cuerpo.push([212,Y(N),1],[212,Y(N)+7,1],[194,Y(N)+7,1],[194,118.4,1]);
+    g.poli(cuerpo,TINTA);g.x.save();g.x.translate(.9,.9);g.poli(cuerpo.map(([x,y])=>[x+(x<150?.4:-1.6),y-(y>110?2:0)]),'#b0606c');g.x.restore();
+    for(let i=0;i<N;i++){g.poli([[X(i)+1,Y(i+1)+1],[X(i+1)+1,Y(i+1)+1],[X(i+1)+1,Y(i+1)+8],[X(i)+1,Y(i+1)+8]],i&1?'#d8848c':'#e89c94');g.v([[X(i)+.6,Y(i+1)+.6],[X(i+1)+.6,Y(i+1)+.6]],1.3,'#ffe0b8')}g.v([[180,Y(N)+.6],[211,Y(N)+.6]],1.6,'#ffe0b8');
     // el hueco de abajo, con el paquete
-    const hu=[pared(27,0,13),pared(39.6,0,13),pared(39.6,.43,13),pared(27,.3,13)];pieza(g,hu,'#180c30',1.2);if(!m('paquete'))Aula.paquete(g,46.6,129);
-    for(let i=0;i<=N;i+=2)g.v([pared(U(i),H(i)+.02,13),pared(U(i),H(i)+.17,13)],1.2,TINTA);const ba=[pared(U(0),.17,13),pared(U(N),.77,13),pared(59.6,.77,13),pared(59.6,.6,13)];g.v(ba.map(p=>[...p,1]),3.4,TINTA);g.v(ba.map(p=>[...p,1]),1.9,'#ffb04c');
+    pieza(g,[[162,86,1],[189,68,1],[189,118.4,1],[162,118.4,1]],'#180c30',1.3);if(!m('paquete'))Aula.paquete(g,164,108);
+    for(let i=0;i<=N;i+=2)g.v([[X(i)+2,Y(i)-1],[X(i)+2,Y(i)-20]],1.3,TINTA);const ba=[[X(0)+2,98,1],[X(N)+2,Y(N)-20,1],[211,Y(N)-20,1],[211,Y(N),1]];g.v(ba,3.6,TINTA);g.v(ba,2,'#ffb04c');
     // portón del taller
-    pieza(g,franja(66,92,0,.74),'#5c4490',1.5);pieza(g,franja(68,90,0,.715),'#1f8c7c',1.2);for(let i=1;i<7;i++)g.v([pared(68+i*3.14,0),pared(68+i*3.14,.71)],1.1,'#156058');for(let i=0;i<6;i++)g.v([pared(69+i*3.14,.01),pared(69+i*3.14,.705)],.8,'#5cd0b0');g.v([pared(79,0),pared(79,.715)],1.5,TINTA);g.e(...pared(81.4,.32),1.3,1.7,'#ffd45c');
-    {const q=pared(67,.83);pieza(g,franja(67,91,.77,.88),'#ffd45c',1.1);g.x.save();g.x.translate(q[0]+1.6,q[1]-1.6);g.x.transform(.62,-.03,0,.95,0,0);A.letras(g,'TALLER',0,0,'#7c2c44');g.x.restore()}
-    // aro: después del portón, casi en el medio del largo
-    for(const h of[.62,.8]){g.v([pared(108,h),pared(108,h,7)],2.8,TINTA);g.v([pared(108,h),pared(108,h,7)],1.4,'#c8c0f0')}pieza(g,franja(98,118,.56,.86,7),'#fffae0',1.4);const cu=franja(104,112,.6,.72,7).map(p=>[...p,1]);g.v([...cu,cu[0]],1.4,'#e8304c');
-    if(m('soga')&&m('salvo'))Aula.paquete(g,111,26);
-    {const[x,y]=pared(108,.6,13);for(let i=0;i<5;i++)g.v([[x-6+i*3,y+1],[x-3.4+i*1.7,y+10]],.8,'#f0ecff');g.v([[x-5,y+5],[x+5,y+5]],.7,'#f0ecff');g.x.lineWidth=2.8;for(const[w,k]of[[2.8,TINTA],[1.5,'#ff7c2c']]){g.x.lineWidth=w;g.x.strokeStyle=k;g.x.beginPath();g.x.ellipse(x,y,7,2.2,0,0,7);g.x.stroke()}}
+    pieza(g,[[230,25],[306,24],[306,119],[230,119]],'#5c4490',1.6);pieza(g,[[234,29],[302,28.4],[302,118.4],[234,118.4]],'#1f8c7c',1.3);for(let i=1;i<12;i++){g.v([[234+i*5.7,29.6],[234+i*5.7,118]],1.3,'#156058');g.v([[232.4+i*5.7,29.6],[232.4+i*5.7,118]],.8,'#5cd0b0')}g.v([[268,29],[268,118]],1.7,TINTA);g.v([[264,76],[264,86]],2.2,TINTA);g.v([[272,76],[272,86]],2.2,TINTA);pieza(g,[[268.6,80],[275,80],[275,87],[268.6,87]],'#ffd45c',1);
+    pieza(g,[[244,10],[292,9],[292,21],[244,21.6]],'#ffd45c',1.2);g.x.save();g.x.translate(248,12.2);g.x.scale(1.14,1.14);A.letras(g,'TALLER',0,0,'#7c2c44');g.x.restore();
+    // aro: a mitad del largo
+    if(m('soga')&&m('salvo'))Aula.paquete(g,357,21);for(const x of[352,384]){g.v([[x,20],[x,34]],3,TINTA);g.v([[x,20],[x,34]],1.5,'#c8c0f0')}pieza(g,[[341,29],[395,28],[394.6,63],[341.4,63.6]],'#fffae0',1.6);g.v([[357,58,1],[356.8,42,1],[379,41.6,1],[379.2,58,1],[357,58,1]],1.6,'#e8304c');
+    for(let i=0;i<6;i++)g.v([[359+i*3.6,66],[361.4+i*2.6,79]],.8,'#f0ecff');for(const y of[70,75])g.v([[360,y],[376.6,y]],.7,'#f0ecff');for(const[w,k]of[[3.2,TINTA],[1.8,'#ff7c2c']]){g.x.lineWidth=w;g.x.strokeStyle=k;g.x.beginPath();g.x.ellipse(368,65.6,10.4,2.8,0,0,7);g.x.stroke()}
     // la soga y la roldana del tablero
-    g.e(134,28,3,3,TINTA);g.e(134,28,2,2,'#c8c0f0');g.v([[118,31],[134,25.6]],.9,'#ffe4b0');g.v([[136.4,28],[137,70],[136.2,108]],2,TINTA);g.v([[136.4,28],[137,70],[136.2,108]],1,'#ffe4b0');pieza(g,[[133,96],[139,95],[138.6,98],[133.4,99]],'#c8c0f0',.9);
-    if(m('soga')&&!m('salvo'))Aula.paquete(g,128,107);if(m('salvo')){A.pelota(g,136.4,108,4.6)}
+    g.v([[384,30],[420,24]],1,'#ffe4b0');g.e(421,25,3.2,3.2,TINTA);g.e(421,25,2.1,2.1,'#c8c0f0');g.v([[424,25],[424.8,70],[424,108]],2.2,TINTA);g.v([[424,25],[424.8,70],[424,108]],1.1,'#ffe4b0');pieza(g,[[420.6,94],[427.4,93],[427,96.6],[421,97.4]],'#c8c0f0',.9);
+    if(m('soga')&&!m('salvo'))Aula.paquete(g,413,107);if(m('salvo'))A.pelota(g,424,108,5);
     // escalera del fondo: tramos rectos que se repliegan en cada descanso, hasta el segundo piso
-    const X0=153,X1=188;pieza(g,[[X1-9,22],[X1+5,22],[X1+5,43.4],[X1-9,43.4]],'#5c4490',1.1);g.r(X1-7,24,10,19,'#180c30');
-    tramo(g,X0+9,43,X1-4,20);descanso(g,X0-1,43,11,-1);tramo(g,X1-6,68,X0+9,43);descanso(g,X1-8,68,14,1);pieza(g,[[X1-6,47],[X1+4,47],[X1+4,68],[X1-6,68]],'#5c4490',1.1);g.r(X1-4,49.4,6,18,'#180c30');tramo(g,X0+9,93,X1-7,68);descanso(g,X0-1,93,11,-1);tramo(g,X1,118,X0+9,93);
-    // kiosco
-A.agrandar(g,226,1.13,1.13,()=>{    pieza(g,[[199,64],[247,63],[246,98],[200,98]],'#3c2c78',1.4);g.f([[201.6,66,1],[244.6,65,1],[244,92,1],[202,92,1]],'#7c4490');for(let y=0;y<2;y++){g.v([[202,74+y*9],[226,73.8+y*9]],1.2,'#ffb070');for(let i=0;i<6;i++)g.r(203+i*4,69+y*9,3,4,['#e8304c','#ffd45c','#5cd0b0','#ff7cb0'][(i+y)%4])}
-    pieza(g,[[230,67],[243,66.8],[242.6,92],[230.4,92]],'#e0f0ff',1);g.f([[231.6,69,1],[241.6,68.8,1],[241.4,90,1],[231.8,90,1]],'#a0e8ff');for(let y=0;y<3;y++)for(let i=0;i<3;i++)g.r(233+i*3,71+y*7,2,5,['#e8304c','#2cae90','#ff7c2c'][(i+y)%3]);
-    for(let i=0;i<7;i++)g.v([[203+i*7,66],[203+i*7,92]],.7,'#b8b4e4');for(let i=0;i<4;i++)g.v([[202,69+i*7],[244.6,68.6+i*7]],.7,'#b8b4e4');
-    pieza(g,[[198,97],[248,97],[247,119],[199,119]],'#c8503c',1.3);for(let i=1;i<6;i++)g.v([[198+i*8.2,98],[198.4+i*8.1,118]],.8,'#983450');pieza(g,[[195,92.6],[251,92],[250,97.4],[196,97.6]],'#ffb04c',1.2);g.v([[197,93.8],[249,93.2]],.9,'#ffe0a0');
-    for(let i=0;i<7;i++)g.f([[197+i*7.4,57,1],[204.4+i*7.4,57,1],[204.8+i*7.6,64,1],[200.6+i*7.6,66.8],[196.4+i*7.6,64,1]],i&1?'#fffae0':'#e8304c');pieza(g,[[197,46.4],[249,45.2],[249.4,57],[197,57.6]],'#e8304c',1.3);A.letras(g,'KIOSCO',205,49,'#fff0b0','#7c1840');},119);
-    // la salida al hall
-    g.f([[279,0,1],[320,0,1],[320,122,1],[279,122,1]],'#984478');g.f([[279,72,1],[320,72,1],[320,122,1],[279,122,1]],'#30689c');g.v([[279,0],[279,120]],2,TINTA);A.agrandar(g,300,1,1.2,()=>{pieza(g,[[281,41],[323,39],[323,120],[282,120]],'#ffe4b0',1.6);pieza(g,[[285,45],[320,43.4],[320,118.6],[285.6,118.6]],'#d87838',1.2);g.f([[286.6,88,1],[319,88,1],[319,116,1],[287,116,1]],'#a84838');g.f([[285.6,45.4,1],[320,44,1],[320,86,1],[285.6,86,1]],'#2c4c8c');for(const x of[297,308.6])g.v([[x,45],[x,86]],1.6,TINTA);g.e(290,92,1.7,1.7,TINTA);g.e(290,91.7,1.2,1.2,'#ffd45c');});
+    const a=524,b=570;for(const[y,h]of[[1,22],[46,24]]){pieza(g,[[b-4,y],[b+14,y],[b+14,y+h],[b-4,y+h]],'#5c4490',1.2);g.r(b-1,y+2.6,12,h-3,'#180c30')}
+    pieza(g,[[a-4,95,1],[b-6,118.4,1],[a-14,118.4,1],[a-14,95,1]],'#180c30',1.2);
+    tramo(g,a,46,b,22);descanso(g,b-2,22,18,1);descanso(g,a-16,46,17,-1);tramo(g,b,70,a,46);descanso(g,b-2,70,18,1);tramo(g,a,94,b,70);descanso(g,a-16,94,17,-1);tramo(g,b+2,118,a,94);
+    // kiosco, cerrado: la persiana baja hasta el mostrador
+    const ab=m('kiosco');g.x.save();g.x.translate(KIOSCO-716,0);A.agrandar(g,716,1.62,1.2,()=>{pieza(g,[[691,62],[741,61],[740.4,98],[691.6,98]],'#3c2c78',1.4);
+      if(ab){g.f([[694,80,1],[738,80,1],[738,95,1],[694,95,1]],'#a0e8ff');for(let i=0;i<9;i++)g.r(696+i*4.6,84+(i%2),3,8,['#e8304c','#2cae90','#ff7c2c','#ffd45c'][i%4])}
+      const y1=ab?80:95;g.f([[694,64,1],[738,63.4,1],[738,y1,1],[694,y1,1]],'#a8a4d4');for(let y=66.4;y<y1;y+=3){g.v([[694,y],[738,y-.3]],.9,'#7c74b4');g.v([[694,y+1],[738,y+.7]],.5,'#d0ccf0')}pieza(g,[[693,y1-2],[739,y1-2.2],[739,y1+1],[693,y1+1]],'#7c74b4',1);
+      if(!ab){g.v([[714,90],[714,87],[718,87],[718,90]],1.2,TINTA);pieza(g,[[712.4,89.6],[719.6,89.4],[719.6,95],[712.4,95.2]],'#ffd45c',.9)}
+      pieza(g,[[690,97],[742,97],[741,119],[691,119]],'#c8503c',1.3);for(let i=1;i<7;i++)g.v([[690+i*7.4,98.4],[690.4+i*7.3,118]],.8,'#983450');pieza(g,[[687,94],[745,93.4],[744,98],[688,98.2]],'#ffb04c',1.2);g.v([[689,95.2],[743,94.6]],.9,'#ffe0a0');
+      for(let i=0;i<8;i++)g.f([[688+i*7.1,55,1],[695.1+i*7.1,55,1],[695.3+i*7.1,61,1],[691.6+i*7.1,63.8],[687.8+i*7.1,61,1]],i&1?'#fffae0':'#e8304c');pieza(g,[[688,44],[745,42.8],[745.4,55],[688,55.6]],'#e8304c',1.3)},119);
+    g.x.save();g.x.translate(682,31.6);g.x.scale(1.85,1.5);A.letras(g,'KIOSCO',0,0,'#fff0b0','#7c1840');g.x.restore();
+    if(!ab){g.x.save();g.x.translate(706,72);g.x.rotate(-.09);pieza(g,[[-25,-6],[25,-6],[25,6],[-25,6]],'#fffae0',1.1);A.letras(g,'CERRADO',-20,-2.8,'#c01c44');g.x.restore()}g.x.restore();
     // lámparas colgadas del techo
-    for(const[x,y,k]of[[196,20,.8],[258,20,.8],[112,2,1]]){g.v([[x,y-22],[x,y]],1,TINTA);pieza(g,[[x-3*k,y],[x+3*k,y],[x+8*k,y+6*k],[x-8*k,y+6*k]],'#2cae90',1.1);g.e(x,y+6.4*k,4*k,1.4*k,Aula.clara?'#fff6c0':'#8c84c0')}
-    if(!m('pelota')){g.e(219,147,7,1.8,'#5c4c98');A.pelota(g,218,141,5.4)}
-    Aula.noche(g,[[236,82,46,'#a0e8ff',.55]])},
+    for(const x of[66,220,325,470,606,720,800,930]){g.v([[x,16],[x,25]],1.2,TINTA);pieza(g,[[x-3,25],[x+3,25],[x+9,32],[x-9,32]],'#2cae90',1.1);g.e(x,32.4,4.6,1.6,Aula.clara?'#fff6c0':'#8c84c0')}
+    if(!m('pelota')){g.e(453,148,7.4,1.8,'#5c4c98');A.pelota(g,452,142,5.8)}
+    Aula.noche(g,ab?[[KIOSCO,92,60,'#a0e8ff',.6]]:[[KIOSCO,97,34,'#a0e8ff',.25]])},
   async alEntrar(j){if(!await Juego.expediente(j,'patio',11,'el patio','Fridel'))return;
     await j.decir('fridel','Hora: tarde. Lugar: patio. Las copias de acá las dejé abajo de la primera escalera. Hay un docente atrás de la puerta del hall y una pelota quieta, sin explicación.');
     await j.decir('rizo','Amén.');await j.decir('fridel','Y un testigo que solo dice eso.')},
   pista:async j=>j.yo(j.marca('patio.salvo')&&!j.marca('patio.kiosco')?'Lo mío está a salvo. Queda el kiosco: el candado pide la edad del Pingüino. Está en el glosario, en la contratapa de la Hechos 2.':j.tiene('pila')?'La pila le sirve a Larry. Pasa por el conducto.':j.tiene('tarjeta')?'La tarjeta le sirve a Bato. Pasa por el conducto.':j.marca('patio.salvo')?'Lo mío está arriba y a salvo. Rizzo sigue atrás de la puerta. Dijo «amén» en cuatro tonos distintos.':!j.marca('patio.paquete')?'El paquete está abajo de la primera escalera. Es el primer lugar donde mira cualquiera. Yo miré ahí primero.':!j.marca('patio.soga')?'Buscan en los rincones. Nadie busca arriba. ¿Qué cosa del patio sube con una soga?':'El paquete está atado a la soga del tablero, pero se viene abajo. Falta un contrapeso. Algo redondo y sin dueño. Y para hacer el nudo, luz.'),
   cosas:{
-    rizo:{nombre:'Rizzo, del otro lado',zona:[288,34,24,34],pie:[250,138],mirar:'Rizzo, el cura, de catequesis. Va y viene atrás de la puerta, con las manos juntas. Aprobar su materia cuesta un peso, según la lista de precios que salió en Hechos.',empujar:'No. Tiene respaldo.',agarrar:'No corresponde.',usar:'Para eso hay horario de confesión.'},
-    porton:{nombre:'puerta del hall',zona:[281,24,39,94],pie:[250,138],salida:true,mirar:'La salida al hall. De día está siempre abierta. A la noche ponen esta puerta para que no entre nadie. Estamos todos adentro.'},
-    pelota:{si:j=>!j.marca('patio.pelota'),nombre:'pelota',zona:[209,133,18,16],pie:[204,144],mirar:'Una pelota quieta, en el centro exacto del patio. Nadie la pateó. Nadie la frenó.',agarrar:async j=>{await j.yo('La levanto. Está tibia.');j.marcar('patio.pelota');j.dar('pelota');await j.yo('Dato para el expediente: hoy no hubo recreo.')},empujar:'Prefiero no alterar la escena.',usar:'Un tiro al aro haría ruido. Lo reservo.'},
-    aro:{nombre:'aro',zona:[106,28,28,42],pie:[126,134],mirar:'El aro. Está a dos metros setenta. El reglamento dice tres con cinco. Lo demás lo explica el presupuesto.',con:{pelota:async j=>{await j.yo('Tiro. Pega en el borde. Vuelve sola a mis manos. El tablero queda temblando.');j.sonar('trueno');await Ronda.ruido(j)}}},
-    kiosco:{nombre:'kiosco',zona:[192,36,61,60],pie:[222,133],mirar:j=>j.yo(j.marca('patio.kiosco')?'Abierto fuera de horario. La heladera quedó prendida.':'Cerrado con un candado de cuatro números. La heladera quedó prendida. Es la única que trabaja de noche, sin contar a Rizzo.'),abrir:kiosco,usar:kiosco,hablar:'¿Hay alguien? …Contestó la heladera.',agarrar:async j=>j.marca('patio.kiosco')?j.yo('Ya saqué lo que servía. El resto lo tendríamos que pagar.'):j.yo('Hay un alfajor a once centímetros de la reja. Mi brazo entra diez.')},
-    escaleraUno:{nombre:'escalera recta',zona:[0,48,66,72],pie:[92,140],salida:true,mirar:'Sube derecho al primer piso, igual que la doble del hall. Son tres escaleras para llegar al mismo lugar. Nadie investigó por qué.',usar:subirUno,abrir:subirUno},
-    taller:{nombre:'portón del taller',zona:[66,19,27,115],pie:[96,135],salida:true,mirar:'El portón del taller. Tiene un candado cerrado, enganchado de un solo lado.',abrir:entrarTaller,usar:entrarTaller,hablar:'¿Trobi? …Tres golpes de martillo. Puede ser que sí. Puede ser que esté martillando.',empujar:entrarTaller},
-    escaleraDos:{nombre:'escalera del fondo',zona:[152,18,42,100],pie:[180,133],salida:true,mirar:['Tramo recto, descanso, y vuelve para el otro lado. Así hasta el segundo piso. Es un caracol dibujado con regla.','Más arriba iba un tercer piso. No lo terminaron porque se venía todo abajo. Se concluye que el tercero pesa más.'],usar:j=>Juego.escaleraFondo.patio(j),abrir:j=>Juego.escaleraFondo.patio(j)},
-    soga:{nombre:'soga del tablero',zona:[131,24,11,94],pie:[142,134],mirar:'Pasa por una roldana y sostiene el tablero. Con esto lo suben y lo bajan. Lo bajaron una vez, en 1994.',usar:'Tiene una punta suelta. Lo que se ata acá sube solo, siempre que haya algo que pese del otro lado.',con:{
+    rizo:{nombre:'ruidos del otro lado',zona:[24,36,20,28],pie:[58,136],mirar:'La puerta no tiene vidrio. Del otro lado se escucha una sotana que va y viene, y un «amén» cada tanto. Es Rizzo, el cura. Aprobar su materia cuesta un peso, según la lista de precios que salió en Hechos.',empujar:'No. Tiene respaldo.',agarrar:'Un ruido no se agarra. Se anota.',usar:'Para eso hay horario de confesión.'},
+    porton:{nombre:'puerta del hall',zona:[8,24,52,94],pie:[58,136],salida:true,mirar:'La salida al hall. De día está siempre abierta. A la noche ponen esta puerta para que no entre nadie. Estamos todos adentro.'},
+    pelota:{si:j=>!j.marca('patio.pelota'),nombre:'pelota',zona:[443,133,19,17],pie:[436,144],mirar:'Una pelota quieta, en el centro exacto del círculo. Nadie la pateó. Nadie la frenó.',agarrar:async j=>{await j.yo('La levanto. Está tibia.');j.marcar('patio.pelota');j.dar('pelota');await j.yo('Dato para el expediente: hoy no hubo recreo.')},empujar:'Prefiero no alterar la escena.',usar:'Un tiro al aro haría ruido. Lo reservo.'},
+    aro:{nombre:'aro',zona:[341,28,54,52],pie:[368,136],mirar:'El aro. Está a dos metros setenta. El reglamento dice tres con cinco. Lo demás lo explica el presupuesto.',con:{pelota:async j=>{await j.yo('Tiro. Pega en el borde. Vuelve sola a mis manos. El tablero queda temblando.');j.sonar('trueno');await Ronda.ruido(j)}}},
+    kiosco:{nombre:'kiosco',zona:[818,28,96,68],pie:[846,133],mirar:j=>j.yo(j.marca('patio.kiosco')?'Abierto fuera de horario. La persiana quedó por la mitad. La heladera, prendida.':'Cerrado. La persiana está baja, con un candado de cuatro números. Adentro se escucha la heladera. Es la única que trabaja de noche, sin contar a Rizzo.'),abrir:kiosco,usar:kiosco,hablar:'¿Hay alguien? …Contestó la heladera.',agarrar:async j=>j.marca('patio.kiosco')?j.yo('Ya saqué lo que servía. El resto lo tendríamos que pagar.'):j.yo('Por abajo de la persiana se ve un alfajor. Está a once centímetros. Mi brazo entra diez.')},
+    escaleraUno:{nombre:'escalera recta',zona:[98,6,114,112],pie:[112,136],salida:true,mirar:'Sube derecho al primer piso, igual que la doble del hall. Son tres escaleras para llegar al mismo lugar. Nadie investigó por qué.',usar:subirUno,abrir:subirUno},
+    taller:{nombre:'portón del taller',zona:[230,9,76,110],pie:[266,134],salida:true,mirar:'El portón del taller. Tiene un candado cerrado, enganchado de un solo lado.',abrir:entrarTaller,usar:entrarTaller,hablar:'¿Trobi? …Tres golpes de martillo. Puede ser que sí. Puede ser que esté martillando.',empujar:entrarTaller},
+    escaleraDos:{nombre:'escalera del fondo',zona:[508,2,78,116],pie:[560,133],salida:true,mirar:['Tramo recto, descanso, y vuelve para el otro lado. Así hasta el segundo piso. Es un caracol dibujado con regla.','Más arriba iba un tercer piso. No lo terminaron porque se venía todo abajo. Se concluye que el tercero pesa más.'],usar:j=>Juego.escaleraFondo.patio(j),abrir:j=>Juego.escaleraFondo.patio(j)},
+    soga:{nombre:'soga del tablero',zona:[415,22,18,96],pie:[410,134],mirar:'Pasa por una roldana y sostiene el tablero. Con esto lo suben y lo bajan. Lo bajaron una vez, en 1994.',usar:'Tiene una punta suelta. Lo que se ata acá sube solo, siempre que haya algo que pese del otro lado.',con:{
       paquete:async j=>{j.marcar('patio.soga');j.quitar('paquete');j.sonar('tela');await j.yo('Lo ato a la soga. Sube. Baja solo. Falta un contrapeso.')},
       pelota:async j=>{if(!j.marca('patio.soga'))return j.yo('Una pelota atada a una soga. Le falta la otra mitad de la idea.');if(!await Ronda.hayLuz(j,'Un nudo así, a oscuras, se desata solo. Necesito luz un momento.'))return;j.sonar('tela');await Juego.salvar(j,'patio','La pelota baja. El paquete sube y queda atrás del tablero, donde no mira nadie.','Al aro le erran siempre. Es el lugar más seguro del colegio.');j.quitar('pelota');await j.decir('rizo','Amén.')}}},
-    hueco:{nombre:'hueco de la escalera',zona:[45,112,26,32],pie:[92,138],agarrar:async j=>j.marca('patio.paquete')?j.yo('El hueco no me lo llevo. Ya revisé.'):Juego.sacarPaquete(j,'patio','Recuperado. Seguía abajo de la escalera. Yo también habría buscado ahí primero.'),mirar:async j=>j.yo(!j.marca('patio.paquete')?'El paquete está abajo de la escalera. Sobresale un cuarenta por ciento.':'Alguien escribió «11011010 estuvo acá». Es una huella. Le agrego un cero y ya es otra persona.'),usar:'Entro, pienso agachado y salgo. Pensé poco.'}
+    hueco:{nombre:'hueco de la escalera',zona:[162,84,28,34],pie:[176,134],agarrar:async j=>j.marca('patio.paquete')?j.yo('El hueco no me lo llevo. Ya revisé.'):Juego.sacarPaquete(j,'patio','Recuperado. Seguía abajo de la escalera. Yo también habría buscado ahí primero.'),mirar:async j=>j.yo(!j.marca('patio.paquete')?'El paquete está abajo de la escalera. Sobresale un cuarenta por ciento.':'Alguien escribió «11011010 estuvo acá». Es una huella. Le agrego un cero y ya es otra persona.'),usar:'Entro, pienso agachado y salgo. Pensé poco.'}
   }});
 async function subirUno(j){j.sonar('paso');await j.irA('primero',40,134)}
 async function entrarTaller(j){j.sonar('puerta');await j.irA('talleres')}
@@ -80,9 +89,9 @@ async function kiosco(j){if(j.marca('patio.kiosco'))return Juego.salas.computaci
   if(!await Tecnica.candado())return j.yo('Sin el número no abre. Tomo nota: «la edad del Pingüino».');
   j.marcar('patio.kiosco');j.dar('pila');await j.yo('En la caja había una pila de nueve volts. Es para Larry. Por el conducto pasa.');if(Juego.salas.computacion)await tarjeta(j)}
 async function tarjeta(j){j.marcar('patio.tarjeta');j.dar('tarjeta');await j.yo('Y una tarjeta Juan 23, dejada en garantía. Según la Hechos 2, abre armarios. Le va a servir a Bato.')}
-Juego.revista('patio',2,{x:212,y:73,pie:[218,133],nombre:'una Hechos en la reja',mirar:'Una Hechos número 2, colgada en la reja del kiosco. Está en venta. En la contratapa dice «nos debes un peso».',hallar:'La descuelgo. Según la contratapa quedamos a mano.'});
+Juego.revista('patio',2,{x:893,y:64,pie:[886,133],nombre:'una Hechos en la persiana',mirar:'Una Hechos número 2, enganchada en la persiana del kiosco. Está en venta. En la contratapa dice «nos debes un peso».',hallar:'La descuelgo. Según la contratapa quedamos a mano.'});
 Ronda.armar('patio',{puerta:'porton',oye:'Se escucha un «amén» bajito, muy cerca. Es Rizzo, atrás de la puerta. No abro.',
-  entrada:[268,132,-1],vidrio:[286,30,34,50],busto:46,abierta:g=>g.grad(286,30,34,88,['#141c40','#2c3a78']),luz:[271,82],pieLuz:[256,134],luzNombre:'llave de las lámparas',
-  escondite:{nombre:'atrás del mostrador',zona:[193,96,60,23],pie:[222,133],mirar:'Atrás del mostrador del kiosco. Huele a tostado y a secreto.'},
-  dibujaConducto:[254,102],conducto:{zona:[254,102,26,16],pie:[258,134],mirar:'Una rejilla en la pared. Los caños del colegio terminan acá. Los secretos también.'}});
+  entrada:[40,133,1],vidrio:[14,38,40,80],luz:[482,78],pieLuz:[482,134],luzNombre:'llave de las lámparas',
+  escondite:{nombre:'abajo de la escalera del fondo',zona:[508,96,34,24],pie:[528,133],mirar:'Abajo del último tramo entra uno agachado. Huele a humedad y a secreto.'},
+  dibujaConducto:[434,101],conducto:{zona:[434,101,26,16],pie:[448,133],mirar:'Una rejilla en la pared. Los caños del colegio terminan acá. Los secretos también.'}});
 }

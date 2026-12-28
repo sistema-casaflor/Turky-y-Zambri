@@ -23,7 +23,7 @@ const Aula=window.Aula={
   paquete(g,x,y){for(let i=2;i>=0;i--)pieza(g,[[x-.4+i*.5,y+6-i*2.4],[x+16-i*.4,y+5.4-i*2.4],[x+16.2-i*.4,y+10-i*2.4],[x-.2+i*.5,y+10-i*2.4]],i?'#e0d4e8':'#fffae0',1);g.poli([[x+.8,y+.4],[x+15,y],[x+15.2,y+4.4],[x+.6,y+4.6]],'#fffae0');g.v([[x+2.6,y+2],[x+11,y+1.7]],1.5,'#403058');g.v([[x+8.4,y],[x+8.4,y+10]],1.7,'#e8304c');g.v([[x+8.4,y],[x+6,y-2.4],[x+8.4,y-.4],[x+11,y-2.2],[x+8.4,y]],.9,'#e8304c')},
   silla(g,x,y,c,s){pieza(g,[[x,y],[x+22,y-1],[x+24,y+34],[x-2,y+34]],c,1.4,true);g.f([[x+15,y+1],[x+22,y],[x+23.4,y+33],[x+16,y+33]],s);for(const[a,b]of[[6,9],[14,8.6],[10,18]])g.e(x+a,y+b,.9,.9,s)},
   // de noche. Con la luz del lugar prendida (Aula.clara, lo pone Ronda), se ve todo
-  noche(g,luces){if(Aula.clara)return;g.x.globalCompositeOperation='multiply';g.r(0,0,320,160,'#a49ce8');g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,8)},
+  noche(g,luces){if(Aula.clara)return;g.x.globalCompositeOperation='multiply';g.r(0,0,g.w,160,'#a49ce8');g.x.globalCompositeOperation='source-over';for(const[x,y,r,c='#ffd98a',f=.6]of luces)g.luz(x,y,r,c,f,.9,8)},
 };
 
 // ---------- los otros profesores (nombres de ficción) ----------

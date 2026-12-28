@@ -56,6 +56,7 @@ Juego.sala('patio', {
 3. Para llegar desde otro lugar: `await j.irA('patio')`. Para verlo sin jugar todo, abrir el juego y escribir `Juego.api.irA('patio')` en la consola del navegador.
 4. `lugares/entrada/` es el ejemplo completo: diálogos con opciones, objetos que se combinan y dibujo.
 
+Un lugar puede ser más ancho que la pantalla: con `ancho: 950` la cámara sigue al que se maneja, y todas las medidas son las del lugar entero. El ejemplo es el patio. Doble clic en el piso: va corriendo.
 Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotando. Una función es una escena.
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
@@ -121,7 +122,7 @@ Todos son de escuela técnica. La pista está en una Hechos que se encuentra y s
 
 Docentes y chicos no conversan: los chicos están escondidos. «Hablar» con un docente es escucharlo hablar solo (`SOLOS`, en `lugares/ronda.js`). Solo se cruzan cuando los atrapan y en dirección.
 
-Todo pasa a oscuras. Está en `lugares/ronda.js`, y cada lugar se suma al final de su guión con `Ronda.armar('patio', {...})`: qué puerta tiene, dónde está la llave de luz, dónde esconderse y dónde sale el conducto.
+Todo pasa a oscuras. A los docentes no se los ve hasta que entran: se los escucha del otro lado de la puerta, más fuerte y más seguido cuanto más cerca, con la palabra del ruido escrita (`SUENA`). Está en `lugares/ronda.js`, y cada lugar se suma al final de su guión con `Ronda.armar('patio', {...})`: qué puerta tiene, dónde está la llave de luz, dónde esconderse y dónde sale el conducto.
 
 - Si algo pide luz: `if(!await Ronda.hayLuz(j,'No se lee nada.'))return;`. Con la luz prendida, la segunda cosa que se hace trae al docente. Mirar no cuenta, y no corre ningún reloj.
 - Si algo hace ruido: `await Ronda.ruido(j)`. El docente viene enseguida y hay que esconderse.
@@ -156,7 +157,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 - La anécdota del banco es real y está guardada: Bat la quiere usar en otro momento, así que por ahora el juego no la nombra. Destrozaron un banco en mil pedazos, Elisa fue a buscar al preceptor y a los pocos minutos estaba entero, porque lo cambiaron por otro («Magistralmente. No se notaba ni una marca.» «¿Te estás riendo?» «Es alergia.»). No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
 - El primer piso (`primero`) es un pasillo con seis aulas; al fondo, cerca de la escalera de los descansos, está la preceptoría. Se llega por la escalera grande del hall (ahí está Joan), por la recta del patio y por la del fondo. En el segundo (`segundo`) están el laboratorio y computación. El taller tiene cuatro aulas: carpintería (donde está Torriani), hojalatería, electricidad y soldadura, sobre un pasillo (`talleres`). Los tres pasillos están en `lugares/pasillos/`. Las aulas cerradas están libres para el que quiera escribirlas.
-- El patio es techado y cerrado, un rectángulo largo como una cancha de básquet. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, un poco a la derecha, el kiosco. Nada más.
+- El patio es techado, cerrado y enorme, un rectángulo largo como una cancha de básquet, casi vacío. Al fondo no hay nadie. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, bien a la derecha y después de caminar, el kiosco, cerrado y con la persiana baja. Nada más.
 - Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
 
 | Lugar | Lo continúa | Merodea | El paquete termina en |

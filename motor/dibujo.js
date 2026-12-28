@@ -10,7 +10,7 @@ const K=2;
 const curva=(x,ps,cerrada=true)=>{const n=ps.length,P=i=>cerrada?ps[(i+n)%n]:ps[Math.max(0,Math.min(n-1,i))];x.moveTo(ps[0][0],ps[0][1]);
   for(let i=0;i<(cerrada?n:n-1);i++){const a=P(i-1),b=P(i),c=P(i+1),d=P(i+2),u=b[2]?0:1/6,v=c[2]?0:1/6;x.bezierCurveTo(b[0]+(c[0]-a[0])*u,b[1]+(c[1]-a[1])*u,c[0]-(d[0]-b[0])*v,c[1]-(d[1]-b[1])*v,c[0],c[1])}if(cerrada)x.closePath()};
 class Pincel{
-  constructor(w=320,h=160){this.c=document.createElement('canvas');this.c.width=w*K;this.c.height=h*K;this.x=this.c.getContext('2d',{willReadFrequently:true});this.x.scale(K,K);this.x.lineCap=this.x.lineJoin='round';this.w=w;this.h=h}
+  constructor(w=320,h=160){this.c=document.createElement('canvas');this.c.width=w*K;this.c.height=h*K;this.x=this.c.getContext('2d',{willReadFrequently:true});this.x.scale(K,K);this.x.lineCap=this.x.lineJoin='round';this.w=w;this.h=h;this.ox=0}   // ox: cuánto se corrió la cámara
   limpiar(){this.x.clearRect(0,0,this.w,this.h)}
   // rectángulo
   r(x,y,w,h,c){this.x.fillStyle=c;this.x.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));return this}
@@ -36,11 +36,11 @@ class Pincel{
   e(cx,cy,rx,ry,c,giro=0){const x=this.x;x.fillStyle=c;x.beginPath();x.ellipse(cx,cy,rx,ry,giro,0,7);x.fill();return this}
 
   // trabaja sobre los puntitos reales de un rectángulo
-  puntos(x,y,w,h,f){const X=Math.max(0,Math.round(x*K)),Y=Math.max(0,Math.round(y*K)),W=Math.min(this.c.width,Math.round((x+w)*K))-X,H=Math.min(this.c.height,Math.round((y+h)*K))-Y;if(W<=0||H<=0)return this;const im=this.x.getImageData(X,Y,W,H);f(im.data,X,Y,W,H);this.x.putImageData(im,X,Y);return this}
+  puntos(x,y,w,h,f){x-=this.ox;const X=Math.max(0,Math.round(x*K)),Y=Math.max(0,Math.round(y*K)),W=Math.min(this.c.width,Math.round((x+w)*K))-X,H=Math.min(this.c.height,Math.round((y+h)*K))-Y;if(W<=0||H<=0)return this;const im=this.x.getImageData(X,Y,W,H);f(im.data,X,Y,W,H);this.x.putImageData(im,X,Y);return this}
   // degradé vertical con tramado
   grad(x,y,w,h,cs){const C=cs.map(rgb),n=C.length-1;return this.puntos(x,y,w,h,(d,X,Y,W,H)=>{for(let j=0;j<H;j++){const f=(Y+j-y*K)/Math.max(1,h*K-1)*n;for(let i=0;i<W;i++){const k=Math.min(n,Math.floor(f+bay(X+i,Y+j))),q=(j*W+i)*4;d[q]=C[k][0];d[q+1]=C[k][1];d[q+2]=C[k][2];d[q+3]=255}}})}
   // luz tramada que se suma a lo ya dibujado
-  luz(cx,cy,r,c,f=1,ay=1,pasos=7){const C=rgb(c);return this.puntos(cx-r,cy-r*ay,2*r,2*r*ay,(d,X,Y,W,H)=>{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const D=Math.hypot((X+i)/K-cx,((Y+j)/K-cy)/ay)/r;if(D>=1)continue;const v=Math.floor((1-D)*(1-D)*f*pasos+bay(X+i,Y+j))/pasos;if(v<=0)continue;const q=(j*W+i)*4;if(!d[q+3])continue;for(let k=0;k<3;k++)d[q+k]=Math.min(255,d[q+k]+C[k]*v*(.35+d[q+k]/200))}})}
+  luz(cx,cy,r,c,f=1,ay=1,pasos=7){const C=rgb(c);return this.puntos(cx-r,cy-r*ay,2*r,2*r*ay,(d,X,Y,W,H)=>{const X0=cx-this.ox;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const D=Math.hypot((X+i)/K-X0,((Y+j)/K-cy)/ay)/r;if(D>=1)continue;const v=Math.floor((1-D)*(1-D)*f*pasos+bay(X+i,Y+j))/pasos;if(v<=0)continue;const q=(j*W+i)*4;if(!d[q+3])continue;for(let k=0;k<3;k++)d[q+k]=Math.min(255,d[q+k]+C[k]*v*(.35+d[q+k]/200))}})}
   // oscurece los bordes
   vineta(f=.5){return this.puntos(0,0,this.w,this.h,(d,X,Y,W,H)=>{for(let y=0;y<H;y++)for(let x=0;x<W;x++){const D=Math.hypot((x/W-.5)*1.5,(y/H-.5)*1.3),v=1-Math.floor(Math.max(0,D-.45)*f*2*8+bay(x,y))/8,q=(y*W+x)*4;for(let k=0;k<3;k++)d[q+k]*=v}})}
   // bordes netos y contorno de medio punto, para que la figura se recorte del fondo

@@ -4,7 +4,7 @@ const {abrir}=require('./ver.cjs');
 const st=()=>p.evaluate(()=>({...Juego._(),op:!document.getElementById('opciones').hidden}));
 const eq=(n,c)=>{console.log(c?'ok ':'MAL',n);if(!c)process.exitCode=1};
 const hasta=async(f,pasa)=>{for(let i=0;i<400;i++){const s=await st();if(f(s))return s;if(pasa&&s.avanzar)await p.keyboard.press('.');await p.waitForTimeout(30)}throw Error('no llegó: '+f+JSON.stringify(await st()))};
-const punto=id=>p.evaluate(id=>{const c=Juego.salas[Juego._().E.sala].cosas[id].zona,b=document.getElementById('escena').getBoundingClientRect();return[b.left+(c[0]+c[2]/2)/320*b.width,b.top+(c[1]+c[3]/2)/160*b.height]},id);
+const punto=id=>p.evaluate(id=>{const c=Juego.salas[Juego._().E.sala].cosas[id].zona,b=document.getElementById('escena').getBoundingClientRect();return[b.left+(c[0]+c[2]/2-Juego._().cam)/320*b.width,b.top+(c[1]+c[3]/2)/160*b.height]},id);
 const cosa=async(v,id)=>{if(v)await p.click(`[data-v=${v}]`);await p.mouse.click(...await punto(id))};
 const libre=()=>hasta(s=>!s.ocupado,true),dice=t=>hasta(s=>s.voz.includes(t));
 // la primera charla, en la vereda
