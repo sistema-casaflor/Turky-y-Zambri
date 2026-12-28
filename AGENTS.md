@@ -28,7 +28,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 ## En el teléfono
 
-Se juega acostado: la escena al medio, los verbos a la izquierda, los objetos y el menú a la derecha, y las caras abajo. Es la clase `lado` de `estilo.css`, y las medidas salen de `medir()`, en `motor/motor.js`. Un lugar nuevo no tiene que hacer nada. Lo que se toca con el dedo mide 40 puntos o más; las capturas y el control están en `pruebas/pantalla.cjs`. En las pruebas, «Empezar» no pide pantalla completa.
+Se juega acostado: la escena al medio, los verbos a la izquierda, los objetos y el menú a la derecha, y las caras abajo. Es la clase `lado` de `estilo.css`, y las medidas salen de `medir()`, en `motor/motor.js`. Un lugar nuevo no tiene que hacer nada. Lo que se toca con el dedo mide 40 puntos o más; las capturas y el control están en `pruebas/pantalla.cjs`. En las pruebas, «Empezar» no pide pantalla completa. El sonido del teléfono arranca y vuelve con un toque, y en el iPhone se pide como el de un video para que la palanca de silencio no lo calle (`motor/sonido.js`).
 
 ## Cómo sumar un lugar
 
