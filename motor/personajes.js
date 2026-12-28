@@ -52,7 +52,10 @@ Juego.personaje('elisa',{nombre:'Elisa',color:'#ff9fa8',alto:49,dibujar(p,{t,hab
   p.r(26,23,3,1,'#d1263c');if(habla)p.r(26,24,2,1,'#8a1626');p.p(21,23,'#e8c65a');
   contorno(p,'#0c0a18')}});
 
-// Los cuatro. Uniforme de camisa celeste y pantalón gris.
+// Los alumnos, en orden. El final y los créditos se acomodan solos a esta lista.
+// Para sumar uno: agregarlo acá, dibujarlo abajo con pibe() y nombrarlo en los textos.
+Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel']];
+// Uniforme de camisa celeste y pantalón gris.
 const pibe=(n,color,rasgos)=>Juego.personaje(n,{nombre:n,color,alto:44,dibujar(p,{t,habla}){
   const {h=0,pelo='#2a1c1c',piel='#e2a880',extra}=rasgos,Y=22-h;
   p.r(20,48,4,12,'#4b5060');p.r(25,48,4,12,'#5c6274');p.r(19,60,5,2,'#e6e6e6');p.r(25,60,6,2,'#f4f4f4');
@@ -65,4 +68,5 @@ pibe('cieri','#9fe0ff',{h:3,pelo:'#3a261c',extra:(p,Y,c)=>{p.r(19,Y,3,14,c);p.r(
 pibe('santamaria','#b8f08c',{h:-3,piel:'#c98d62',pelo:'#17121c',extra:(p,Y,c)=>{for(const[x,y]of[[19,0],[22,-2],[26,-2],[29,0],[18,3],[30,2]])p.o(x,Y+y,2,2,c)}}); // rulos
 pibe('larralde','#ffc36b',{h:6,pelo:'#6e4422',extra:(p,Y)=>{p.r(24,Y+5,3,1,'#222');p.r(28,Y+5,3,1,'#222');p.p(27,Y+6,'#222');p.r(24,Y+8,3,1,'#222');p.r(28,Y+8,2,1,'#222')}}); // el alto de anteojos
 pibe('torriani','#e6a8ff',{h:0,pelo:'#a8323a',piel:'#efbd98',extra:(p,Y)=>{p.r(19,Y-2,11,4,'#a8323a');p.r(15,Y+1,6,2,'#7d2230');p.r(21,Y-2,5,1,'#d25a50')}});           // la gorra para atrás
+pibe('fridel','#ff9a7a',{h:2,pelo:'#c9a24e',extra:(p,Y,c)=>{for(const x of[20,23,26,29])p.l(x,Y,x+1,Y-3,c);p.r(20,Y-1,10,2,c);p.r(22,Y,5,1,'#e8cb7c');p.r(18,Y+11,13,2,'#2b2f42');p.r(16,Y+10,3,5,'#c23b3b');p.r(30,Y+10,3,5,'#c23b3b')}}); // pelo parado y auriculares al cuello
 }

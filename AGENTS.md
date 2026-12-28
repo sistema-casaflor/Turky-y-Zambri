@@ -17,7 +17,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos.
-- `creditos.js`: los nombres del final. Se cambia la lista `NOMBRES`.
+- `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
 ## Teclas
 
@@ -84,7 +84,7 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 ## Lo que ya se sabe de la historia
 
 - Es 1998, de noche. Tuky entra a buscar las pruebas de sexto. Elisa espera en el auto.
-- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron.
+- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron. Fridel, el quinto, entregó la suya en blanco.
 - Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
 - Alguien tocó el timbre, y estaban todos en el hall.
-- Quién fue y qué hay en el álef lo deciden entre los cuatro.
+- Quién fue y qué hay en el álef lo deciden entre los cinco.
