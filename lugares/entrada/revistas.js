@@ -35,15 +35,27 @@ const pagina=(g,t)=>{const T='#2b2b38',V='#1f6a48';g.r(0,0,320,160,'#0b0d20');g.
   for(const[a,b,c,d]of[[139,70,133,36],[157,64,154,26],[176,64,177,24],[194,68,200,34]]){g.v([[a+X,b+y],[c+X,d+y]],15,pi);g.e(c+X,d-2+y,4.6,5,'#ffe4cc')}g.v([[150+X,80+y],[170+X,86+y],[190+X,80+y]],2,ps);g.v([[142+X,92+y],[196+X,92+y]],2,ps)};
 
 // ---------- cómo corren ----------
-// Primero los que están más cerca de la arcada. Salen todos al patio.
+// Primero los que están más cerca de la arcada. Salen todos al patio, y se los ve alejarse por el hueco.
+// Antes salieron de abajo de la escalera, agachados y de a uno.
 const ARCO=256,FILA=Juego.alumnos.map(a=>a[0]).sort((a,b)=>Math.abs(hall.gente[a].x-ARCO)-Math.abs(hall.gente[b].x-ARCO));
-let corre=null,arranca=null,auto=null,subio=false;                     // relojes de la fuga y del auto, qué hace el auto, y si Tuky ya subió
+// el hueco de abajo de la escalera, el piso de adelante, cuánto tarda cada uno en asomar y cada cuánto sale otro
+const HUECO=[298,117],AFUERA=[277,124],ASOMA=520,TURNO=430,ORDEN=Juego.alumnos.map(a=>a[0]);
+let volvieron=false,sale=null,corre=null,arranca=null,auto=null,subio=false;                     // si ya volvieron del patio; relojes de la salida, de la fuga y del auto, qué hace el auto, y si Tuky ya subió
 const ahora=()=>Juego._().reloj;
 for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n),d=Math.abs(x0-ARCO),lado=Math.sign(ARCO-x0)||1;
-  const paso=()=>corre===null?0:Math.max(0,ahora()-corre-i*190)*.075,sube=()=>Math.max(0,paso()-d)*.35;
-  Object.defineProperties(q,{x:{enumerable:true,get:()=>x0+lado*Math.min(d,paso())},y:{enumerable:true,get:()=>y0-sube()},dir:{enumerable:true,get:()=>corre===null?-1:lado},anda:{enumerable:true,get:()=>paso()>0}});
-  q.si=j=>m(j,'salieron')&&!m(j,'planearon')&&(!m(j,'corrieron')||m(j,'seFue'))&&y0-sube()>117}
-async function correr(j){corre=ahora();for(let i=0;i<9;i++){j.sonar('paso');await j.esperar(260)}}
+  const paso=()=>corre===null?0:Math.max(0,ahora()-corre-i*170)*.13,sube=()=>Math.max(0,paso()-d)*.3;
+  // la salida: asoma agachado por el hueco, se endereza y camina a su lugar
+  const n0=ORDEN.indexOf(n),rato=()=>sale===null?1e9:ahora()-sale-n0*TURNO,largo=Math.hypot(x0-AFUERA[0],y0-AFUERA[1])/.075;
+  const donde=()=>{const t=rato(),a=Math.max(0,Math.min(1,t/ASOMA)),b=Math.max(0,Math.min(1,(t-ASOMA)/largo));return b>=1?null:b>0?[AFUERA[0]+(x0-AFUERA[0])*b,AFUERA[1]+(y0-AFUERA[1])*b]:[HUECO[0]+(AFUERA[0]-HUECO[0])*a,HUECO[1]+(AFUERA[1]-HUECO[1])*a]};
+  const ver=(k,get)=>Object.defineProperty(q,k,{enumerable:true,get});
+  ver('x',()=>donde()?.[0]??x0+lado*Math.min(d,paso()));ver('y',()=>donde()?.[1]??y0-sube());
+  ver('dir',()=>corre!==null&&paso()>0?lado:rato()>ASOMA&&donde()&&x0>AFUERA[0]?1:-1);
+  ver('anda',()=>paso()>0||!!donde());ver('corre',()=>paso()>0);
+  ver('escala',()=>{if(donde()){const k=Math.max(0,Math.min(1,(rato()-ASOMA*.55)/(ASOMA*.6)));return k<1?[1.06-.06*k,.56+.44*k]:null}const l=Math.max(0,y0-sube()<119?119-y0+sube():0);return l?[1-l*.022,1-l*.022]:null});
+  ver('marco',()=>donde()&&rato()<ASOMA*.6?[270,60,21,70]:paso()&&y0-sube()<118?[239,60,35,70]:null);
+  q.si=j=>m(j,'salieron')&&!m(j,'planearon')&&(!m(j,'corrieron')||m(j,'seFue')&&volvieron)&&y0-sube()>104&&rato()>0}
+async function correr(j){sale=null;corre=ahora();for(let i=0;i<11;i++){j.sonar('paso');await j.esperar(170)}}
+async function asomar(j){volvieron=true;sale=ahora();j.marcar('entrada.salieron');for(let i=0;i<ORDEN.length;i++){j.sonar('paso');await j.esperar(TURNO)}await j.esperar(900);sale=null}
 
 // ---------- quién se ve en cada escena ----------
 const llegaron=j=>m(j,'planearon')&&!m(j,'escaparon');
@@ -91,12 +103,12 @@ async function encuentro(j){
   await G(j,'Bueno. Se acabó. Le voy a decir la verdad a Elisa.');
   await salir(j)}
 
-async function salir(j){await j.caminar(38,132);j.sonar('puerta');await j.irA('vereda',80,124,1)}
+async function salir(j){await j.correr(38,132);j.sonar('puerta');await j.irA('vereda',80,124,1)}
 
 // La confesión. Elisa ya sabía todo.
 async function avisar(j){
   if(m(j,'seFue'))return j.irA('hall',44,132,1);
-  await G(j,'¡Elisa! ¡Elisa!');await j.caminar(186,131);j.mirarA(1);
+  await G(j,'¡Elisa! ¡Elisa!');await j.correr(186,131);j.mirarA(1);
   await L(j,'¿Ya volviste? Te había calculado cinco horas. Estoy impresionada.');
   await G(j,'Te tengo que decir la verdad. No vine a buscar las pruebas.');
   await L(j,'No me digas. ¿Ahora pongo la cara?');
@@ -132,7 +144,7 @@ async function avisar(j){
 
 // Con el colegio vacío, los seis vuelven a juntarse.
 async function plan(j){
-  await j.esperar(400);
+  await asomar(j);
   await j.decir('fridel','Volvimos al mismo lugar.');
   await j.decir('santamaria','Nadie busca dos veces abajo de la misma escalera.');
   await j.decir('larralde','Balance: nos sacó las que teníamos. Quedan las que ya repartimos. Taller, patio, laboratorio, computación, preceptoría y tercer piso.');
@@ -165,7 +177,7 @@ async function llegada(j){
   j.marcar('entrada.escaparon');await Juego.repartir(j)}
 
 // Retoma en el punto justo si alguien cerró en el medio.
-window.Revistas={encuentro,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
+window.Revistas={encuentro,asomar,pagina,mostrar:j=>{j.sonar('papel');return j.primerPlano(pagina,'La puedo mirar solamente así, con la mano adelante.')},
   seguir:j=>j.historia()||m(j,'escaparon')?Juego.repartir(j):m(j,'planearon')?llegada(j):m(j,'seFue')?plan(j):salir(j)};
 const entrar=vereda.alEntrar;
 vereda.alEntrar=j=>{if(!m(j,'corrieron'))return entrar(j);j.historia();return avisar(j)};

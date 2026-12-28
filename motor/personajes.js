@@ -3,11 +3,27 @@
 // Dibujo de historieta: manchas de borde curvo, colores planos y una sola sombra, del lado de atrás.
 {
 const LINEA='#241436';
-const ciclo=(t,anda,ms=85)=>anda?Math.floor(t/ms)%8/8*Math.PI*2:null;
+// ---------- la corrida ----------
+// Cuatro cuadros, bien exagerados: vuela con las piernas abiertas, cae y se aplasta, vuela al revés, cae.
+let cuadro=null;
+const ZANCADA=[{r:[7,-.62],p:[15,-7],g:-.5},{r:[4,-.5],p:[1,0],g:0},{r:[-3,-.42],p:[-14,-11],g:1.1},{r:[9,-.66],p:[1,-10],g:.5}];
+const correr=(p,{t,corre},f)=>{if(!corre)return f();cuadro=Math.floor(t/90)%4;const vuela=cuadro%2===0,x=p.x;
+  if(!vuela)for(const[a,b,r]of[[-19,-2.4,3.4],[-25,-4.4,2.6],[-30,-7.4,1.6]])p.e(a,b,r,r*.85,'#e8dcf4');
+  x.save();x.translate(0,vuela?-5:0);x.rotate(vuela?.2:.13);x.scale(vuela?.96:1.08,vuela?1.03:.9);try{f()}finally{x.restore();cuadro=null}
+  if(vuela)for(const[a,b]of[[-15,-66],[-20,-58]])p.f([[a,b,1],[a-4.4,b-1],[a-4,b+2.4]],'#a8e4ff')};
+const piernasCorriendo=(p,{alto,sep=3.4,g=5.6,c,s,pie='#fff',pieS='#b9bdd6',largo=9,media,corto=0,suela,bota})=>{const k=alto/24;
+  for(const lado of[1,-1]){const z=ZANCADA[(cuadro+(lado>0?2:0))%4],x0=lado*sep*.6,kx=x0+z.r[0]*k,ky=alto*z.r[1],x1=x0+z.p[0]*k,y1=z.p[1]*k,col=lado>0?s:c,tx=x1-Math.sin(z.g)*2,ty=y1-3-corto*.6;
+    if(media)p.v([[(kx+x1)/2,(ky+y1-3)/2],[x1,y1-2.5]],g*.62,media);p.v([[x0,-alto],[kx,ky],[tx,ty]],g,col);if(bota)p.v([[(kx+x1)/2,(ky+y1-3)/2],[x1,y1-3]],g*1.16,lado>0?pieS:pie);
+    p.x.save();p.x.translate(x1,y1);p.x.rotate(z.g);zapato(p,0,0,lado>0?pieS:pie,pieS,{largo,suela});p.x.restore()}};
+// los brazos: unos reman y otros van para arriba, a los gritos
+const brazoCorriendo=(h,adelante,panico)=>{const k=[1,0,-1,0][cuadro]*(adelante?-1:1);
+  if(panico){const l=adelante?-1:1,w=cuadro%2?3:-3;return[[h[0]+l*6,h[1]-4],[h[0]+l*7+w,h[1]-15-(cuadro%2?2:0)]]}
+  return k>0?[[h[0]+6,h[1]+5],[h[0]+13,h[1]-1]]:k<0?[[h[0]-8,h[1]+3.4],[h[0]-9,h[1]+11.6]]:[[h[0]-3,h[1]+7],[h[0]+5,h[1]+7]]};
+const ciclo=(t,anda,ms=85)=>cuadro!==null?cuadro/4*Math.PI*2:anda?Math.floor(t/ms)%8/8*Math.PI*2:null;
 // ---------- piezas ----------
 const zapato=(p,x,y,c,s,{largo=9,suela}={})=>{const k=largo/9;p.fs([[x-3,y-3.5],[x+1,y-4.6],[x+3.5*k,y-3.6],[x+7*k,y-2.6],[x+8.6*k,y-.8],[x+8*k,y,1],[x-3.2,y,1]],c,s,.6,-1);if(suela)p.v([[x-2.8,y-.4],[x+7.8*k,y-.4]],1,suela)};
 // piernas: cadera a la altura alto, separación sep, grosor g
-const piernas=(p,f,{alto,sep=3.4,g=5.6,c,s,pie='#fff',pieS='#b9bdd6',largo=9,media,corto=0,suela,paso=8,bota})=>{
+const piernas=(p,f,o)=>{if(cuadro!==null)return piernasCorriendo(p,o);const{alto,sep=3.4,g=5.6,c,s,pie='#fff',pieS='#b9bdd6',largo=9,media,corto=0,suela,paso=8,bota}=o;
   for(const lado of[1,-1]){const F=f===null?null:f+(lado>0?0:Math.PI),dx=F===null?(lado>0?1.4:-1.4):Math.sin(F)*paso,ly=F===null?0:Math.max(0,Math.cos(F))*3.4,x0=lado*sep*.75,x1=lado*sep+dx,y1=-ly;
     const kx=(x0+x1)/2+(F===null?.3:1.6+ly*.5),ky=-alto*.5-ly*.3,col=lado>0?s:c;
     if(media)p.v([[(kx+x1)/2,(ky+y1-3)/2],[x1,y1-2.5]],g*.62,media);
@@ -17,7 +33,7 @@ const piernas=(p,f,{alto,sep=3.4,g=5.6,c,s,pie='#fff',pieS='#b9bdd6',largo=9,med
 const aclarar=(c,k)=>{const v=Dibujo.rgb(c).map(n=>Math.round(k>0?n+(255-n)*k:n*(1+k)));return`rgb(${v})`};
 // filo: color de la sombrita que lo separa del cuerpo.
 // brazo: del hombro a la mano, pasando por el codo. manga: hasta dónde llega la tela (1 = entera)
-const brazo=(p,h,c,m,{g=4.4,tela,piel,manga=1,puno,filo})=>{if(filo){p.v([[h[0]+.7,h[1]+2.4],[c[0]+.7,c[1]+.3],[m[0]+.7,m[1]]],manga<1?g*.72+1.2:g+1.2,filo)}if(manga<1)p.v([h,c,m],g*.72,piel);p.v(manga<1?[h,[h[0]+(c[0]-h[0])*manga*1.5,h[1]+(c[1]-h[1])*manga*1.5]]:[h,c,[c[0]+(m[0]-c[0])*.82,c[1]+(m[1]-c[1])*.82]],g,tela);
+const brazo=(p,h,c,m,{g=4.4,tela,piel,manga=1,puno,filo,panico})=>{if(cuadro!==null)[c,m]=brazoCorriendo(h,!!filo,panico);if(filo){p.v([[h[0]+.7,h[1]+2.4],[c[0]+.7,c[1]+.3],[m[0]+.7,m[1]]],manga<1?g*.72+1.2:g+1.2,filo)}if(manga<1)p.v([h,c,m],g*.72,piel);p.v(manga<1?[h,[h[0]+(c[0]-h[0])*manga*1.5,h[1]+(c[1]-h[1])*manga*1.5]]:[h,c,[c[0]+(m[0]-c[0])*.82,c[1]+(m[1]-c[1])*.82]],g,tela);
   if(puno){const q=[c[0]+(m[0]-c[0])*.8,c[1]+(m[1]-c[1])*.8];p.e(...q,g*.52,g*.52,puno)}p.e(m[0],m[1],2.5,2.7,piel);p.v([[m[0]+.6,m[1]-.6],[m[0]+2.4,m[1]-1.4]],1.5,piel)};
 // ojo grande de historieta. parp: 0 abierto, 1 cerrado
 const ojo=(p,x,y,rx,ry,iris,{parp=0,piel,mira=.8,pup=1}={})=>{p.e(x,y,rx,ry,'#fffdf2');if(iris)p.e(x+mira,y+.3,1.5*pup,1.7*pup,iris);p.e(x+mira+.2,y+.3,.85*pup,1*pup,'#150c20');
@@ -26,14 +42,14 @@ const guino=(t,k=0)=>(t+k*777)%(3300+k*310)<130;
 const boca=(p,x,y,habla,{w=4,c='#7c2438',labio}={})=>{if(habla){p.f([[x-w/2,y-.8],[x+w/2,y-1.4],[x+w/2-.4,y+1.8],[x-w/2+1,y+2]],c);p.v([[x-w/2+.8,y-.6],[x+w/2-.8,y-1]],.9,'#fffdf2')}else p.v([[x-w/2,y],[x,y+.6],[x+w/2,y-.7]],labio?1.4:.9,labio||c)};
 // la cabeza se inclina apenas al hablar
 const cabeza=(p,x,y,{t,habla},f)=>{p.x.save();p.x.translate(x,y);if(habla)p.x.rotate(Math.sin(t/170)*.05);f();p.x.restore()};
-window.Cuerpo={LINEA,ciclo,zapato,piernas,brazo,ojo,guino,boca,cabeza,aclarar};
+window.Cuerpo={LINEA,correr,ciclo,zapato,piernas,brazo,ojo,guino,boca,cabeza,aclarar};
 
 // ---------- Tuky: alto, puro cuello, bigotazo y remolino ----------
 Juego.personaje('tuky',{nombre:'Tuky',color:'#ffd98a',alto:79,dibujar(p,{t,habla,anda,j}){
   const f=ciclo(t,anda,95),b=f===null?(Math.sin(t/650)>.4?.5:0):Math.abs(Math.sin(f))*1.6,Y=-b,sw=f===null?0:Math.sin(f)*5;
   const pi='#f6bd8c',ps='#d18a6a',sa='#b5682f',ss='#7d3d33',sl='#d98c45',pe='#4a2430';
   // brazo de atrás
-  brazo(p,[5,-43+Y],[8-sw*.5,-34+Y],[8-sw,-25+Y],{tela:ss,piel:ps});
+  brazo(p,[5,-43+Y],[8-sw*.5,-34+Y],[8-sw,-25+Y],{tela:ss,piel:ps,panico:true});
   piernas(p,f,{alto:29,sep:3,g:5.4,c:'#5868a8',s:'#3c4580',pie:'#5a3040',pieS:'#3a1e34',largo:12,media:'#f4f0e0',corto:4,paso:9});
   // cuello largo, camisa y corbata
   p.v([[0,-42+Y],[2,-52+Y]],4.6,ps);p.e(3.6,-48+Y,1,1.3,'#e8a57c');
@@ -54,11 +70,11 @@ Juego.personaje('tuky',{nombre:'Tuky',color:'#ffd98a',alto:79,dibujar(p,{t,habla
     p.f([[-.6,-3.4],[1.6,-7],[6,-8.4],[10.4,-7.4],[13.2,-3.8],[10,-4.6],[7,-3.8],[3.6,-3.2]],pe);p.v([[2.4,-5.6],[6,-6.8],[9.6,-6]],.9,'#7d4448');
     p.fs([[5,-12],[8,-12.4],[12.4,-9.4],[11.6,-6.8],[8,-6.6],[5.6,-8]],pi,ps,.7,-1)});
   // brazo de adelante
-  const m={tela:sa,piel:pi,puno:'#fdf6e0',filo:'#5c2838'},h=[-5.4,-42+Y];
-  if(j?.marca('entrada.luz')){p.v([[9,-34+Y],[15,-35+Y]],3,'#ffd23c');p.v([[15.4,-37.6+Y],[15.4,-32.6+Y]],2,'#fffbd0');brazo(p,h,[-3,-32+Y],[8,-33+Y],m)}
+  const m={tela:sa,piel:pi,puno:'#fdf6e0',filo:'#5c2838',panico:true},luz=cuadro===null&&j?.marca('entrada.luz'),h=[-5.4,-42+Y];
+  if(luz){p.v([[9,-34+Y],[15,-35+Y]],3,'#ffd23c');p.v([[15.4,-37.6+Y],[15.4,-32.6+Y]],2,'#fffbd0');brazo(p,h,[-3,-32+Y],[8,-33+Y],m)}
   else if(habla&&Math.floor(t/420)%2)brazo(p,h,[-6,-32+Y],[4,-37+Y],m);
   else brazo(p,h,[-8.4+sw*.4,-33+Y],[-6+sw*1.2,-23+Y],m);
-  p.e(-7.4+(j?.marca('entrada.luz')?3.6:sw*.4),-33+Y,1.7,2.2,'#e0a860')}});
+  if(cuadro===null)p.e(-7.4+(luz?3.6:sw*.4),-33+Y,1.7,2.2,'#e0a860')}});
 
 // ---------- Elisa: piloto, anteojos negros y botas ----------
 Juego.personaje('elisa',{nombre:'Elisa',color:'#ff9fa8',alto:62,dibujar(p,{t,habla,anda}){
@@ -92,10 +108,10 @@ const APODOS={cieri:'Lean',santamaria:'Bato',larralde:'Larry',torriani:'Trobi',f
 // Uniforme de camisa celeste y pantalón gris.
 // largo: de la cadera a los pies. torso: de la cadera al hombro. ancho: hombros. panza: cuánto se infla abajo.
 // mano: dónde sostiene la linterna. atras y adelante: el pelo, antes y después de la cara. ropa: lo que lleva encima de la camisa.
-const pibe=(n,color,d)=>{const {largo=24,torso=16,ancho=5.6,panza=0,piel='#f6bd94',sombra='#cf8470',iris='#6a3a1c',cara,ojos=[0,5.4,-10.6,2.5],nariz=0,ceja='#3a2030',parp=.1,pupila=1,k=0,brazos=3.8,abierto=0,atras,adelante,ropa}=d;
+const pibe=(n,color,d)=>{const {largo=24,torso=16,ancho=5.6,panza=0,piel='#f6bd94',sombra='#cf8470',iris='#6a3a1c',cara,ojos=[0,5.4,-10.6,2.5],nariz=0,ceja='#3a2030',parp=.1,pupila=1,k=0,brazos=3.8,abierto=0,panico=false,atras,adelante,ropa}=d;
 Juego.personaje(n,{nombre:n,apodo:APODOS[n],color,alto:largo+torso+24,mano:[8,-largo-torso+11.5],dibujar(p,{t,habla,anda,j}){
   const f=ciclo(t,anda),b=f===null?(Math.sin(t/620+k)>.4?.5:0):Math.abs(Math.sin(f))*1.3,H=-largo-torso-b,C=-largo,sw=f===null?0:Math.sin(f)*5,A=ancho,B=A+panza;
-  const ca='#6cb4f4',cs='#3f74c4',m={tela:ca,piel,manga:.5,g:brazos+1,filo:'#2c58a8'};
+  const ca='#6cb4f4',cs='#3f74c4',m={tela:ca,piel,manga:.5,g:brazos+1,filo:'#2c58a8',panico};
   brazo(p,[A-.8,H+3],[A+2-sw*.3,H+9],[A+1.6-sw,H+17],{...m,tela:cs,piel:sombra,filo:null});
   piernas(p,f,{alto:largo,sep:A*.52,g:A+.2,c:'#75789c',s:'#4e4c78',pie:'#fdfaf0',pieS:'#b4b4d4',largo:9,suela:'#e0506a'});
   p.v([[0,H+2],[1,H-4]],4,sombra);
@@ -110,7 +126,7 @@ Juego.personaje(n,{nombre:n,apodo:APODOS[n],color,alto:largo+torso+24,mano:[8,-l
     p.fs([[3.4,-9.4],[4.8,-9.6],[7+nariz,-7],[6+nariz,-5.2],[3.4,-5.6]],piel,sombra,.4,-.8);
     adelante?.(p)});
   const h=[-A+.4,H+3];
-  if(j?.todos?.includes(n))brazo(p,h,[-A+.6,H+12.4],[7,H+11.5+b],m);else
+  if(cuadro===null&&j?.todos?.includes(n))brazo(p,h,[-A+.6,H+12.4],[7,H+11.5+b],m);else
   if(habla&&Math.floor(t/460)%2)brazo(p,h,[-A-2.4,H+10],[-A+5,H+9],m);else brazo(p,h,[-A-2.2+sw*.3,H+9.6],[-A-1.4+sw,H+17.6],m)}})};
 // Lean: el más alto, cara larga, rubio hasta los hombros, ojos celestes.
 pibe('cieri','#9fe0ff',{largo:28,torso:17,ancho:5.4,iris:'#2f9cf0',k:1,ceja:'#a87420',cara:[[-4.6,-4],[-5.4,-10],[-4,-17],[1,-19],[6,-17],[6.4,-10],[5.8,-3],[3,.4],[-.6,.2]],ojos:[.2,5.4,-11,2.4],nariz:.6,
@@ -131,7 +147,7 @@ pibe('torriani','#e6a8ff',{largo:23.5,torso:18,ancho:8.4,panza:1.9,brazos:5.3,pi
   adelante:p=>{p.fs([[-5.8,-7,1],[-7.2,-11],[-6.8,-16],[-3.6,-18.8],[1.4,-19.6],[6,-18.4],[8,-15],[7.6,-12.6,1],[5.6,-14.2],[1,-14.8],[-2.6,-13.8],[-4,-11],[-4.2,-7,1]],'#d8a03c','#a86c28',.9,-.9);for(const[x,y]of[[-3.4,-16.6],[0,-17.8],[3.6,-17.4]])p.v([[x,y],[x+1,y+1.6]],.8,'#f8d078');p.v([[-2,-1],[2,.2],[5.4,-1]],.8,'#c67c68')},
   ropa:(p,H,C,A,B)=>{p.fs([[-A,H+1.4],[-2.2,H],[-.6,H+6],[-.6,C+1,1],[-B-.4,C+1,1],[-A-1,H+8]],'#4c5cb4','#30347c',2,0);p.fs([[A,H+1.4],[4.8,H+.4],[4.6,H+7],[5,C+1,1],[B,C+1,1],[A+.8,H+8]],'#5c70cc','#30347c',.6,0);p.v([[-5.4,C-4],[-2.4,C-4]],1,'#30347c');p.v([[-5,H+8],[-3,H+8]],1.4,'#ffd45c')}});
 // Marquitos: cara redonda, rubio claro de pelo corto y auriculares al cuello.
-pibe('fridel','#ff9a7a',{largo:23,torso:16.5,ancho:6.2,panza:.9,brazos:4.2,piel:'#fdd2b4',sombra:'#e09a8c',iris:'#38b0a0',k:5,ceja:'#c89430',pupila:1.05,cara:[[-6,-4.6],[-6.6,-10],[-4,-15.6],[1,-17],[6,-15.4],[7.6,-9.6],[7,-3.6],[3.6,.2],[-2.4,.2]],ojos:[.2,5.8,-9.8,2.7],nariz:0,
+pibe('fridel','#ff9a7a',{panico:true,largo:23,torso:16.5,ancho:6.2,panza:.9,brazos:4.2,piel:'#fdd2b4',sombra:'#e09a8c',iris:'#38b0a0',k:5,ceja:'#c89430',pupila:1.05,cara:[[-6,-4.6],[-6.6,-10],[-4,-15.6],[1,-17],[6,-15.4],[7.6,-9.6],[7,-3.6],[3.6,.2],[-2.4,.2]],ojos:[.2,5.8,-9.8,2.7],nariz:0,
   atras:p=>p.f([[-7,-6],[-7.6,-12],[-4,-17],[0,-14],[-3,-6]],'#e0b04c'),
   adelante:p=>{p.fs([[-6.6,-7,1],[-7.8,-13],[-5.6,-17],[-4.4,-20,1],[-2.4,-18],[-.4,-21,1],[1.4,-18.4],[4,-20.4,1],[5,-17.6],[8,-17.4,1],[7.4,-13,1],[3,-14.8],[-2,-14],[-4.4,-11],[-4.8,-7,1]],'#fce484','#e0a840',.9,-.9);p.e(-1.6,-5.4,1.5,1,'#ffb0a0');p.e(-6.6,-1.4,2.6,3.2,'#c02048');p.e(-6,-1.6,1.9,2.6,'#ff5060');p.v([[-5.6,.8],[0,3],[6.6,1]],1.8,'#38345c');p.e(7.4,-.4,1.8,2.8,'#c02048')}});
 // Pablo: rubio con raya al costado y jopo, ojos celestes. El buzo verde sobre los hombros es inventado.
