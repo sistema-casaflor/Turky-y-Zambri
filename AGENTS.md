@@ -23,7 +23,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 ## Teclas
 
-`.` pasa el diálogo. Mientras hablan se puede hacer cualquier cosa: con un verbo o un objeto elegido, el toque corta la charla. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa.
+`.` pasa el diálogo. Mientras hablan se puede hacer cualquier cosa: con un verbo o un objeto elegido, el toque corta la charla. `Espacio` pausa y sigue. `Esc` abre y cierra el menú, que se amplía en la lista `MENU` de `motor/motor.js`. Para esperar en una escena usar `await j.esperar(ms)`, que respeta la pausa. `await j.caminar(x, y)` lleva al personaje caminando y `await j.correr(x, y)`, corriendo: son cuatro cuadros exagerados que ya sirven para todos.
 
 ## Cómo sumar un lugar
 

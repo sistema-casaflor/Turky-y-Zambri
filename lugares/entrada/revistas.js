@@ -43,7 +43,7 @@ const HUECO=[298,117],AFUERA=[277,124],ASOMA=520,TURNO=430,ORDEN=Juego.alumnos.m
 let volvieron=false,sale=null,corre=null,arranca=null,auto=null,subio=false;                     // si ya volvieron del patio; relojes de la salida, de la fuga y del auto, qué hace el auto, y si Tuky ya subió
 const ahora=()=>Juego._().reloj;
 for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n),d=Math.abs(x0-ARCO),lado=Math.sign(ARCO-x0)||1;
-  const paso=()=>corre===null?0:Math.max(0,ahora()-corre-i*170)*.13,sube=()=>Math.max(0,paso()-d)*.3;
+  const paso=()=>corre===null?0:Math.max(0,ahora()-corre-i*170)*.11,sube=()=>Math.max(0,paso()-d)*.3;
   // la salida: asoma agachado por el hueco, se endereza y camina a su lugar
   const n0=ORDEN.indexOf(n),rato=()=>sale===null?1e9:ahora()-sale-n0*TURNO,largo=Math.hypot(x0-AFUERA[0],y0-AFUERA[1])/.075;
   const donde=()=>{const t=rato(),a=Math.max(0,Math.min(1,t/ASOMA)),b=Math.max(0,Math.min(1,(t-ASOMA)/largo));return b>=1?null:b>0?[AFUERA[0]+(x0-AFUERA[0])*b,AFUERA[1]+(y0-AFUERA[1])*b]:[HUECO[0]+(AFUERA[0]-HUECO[0])*a,HUECO[1]+(AFUERA[1]-HUECO[1])*a]};
@@ -54,7 +54,7 @@ for(const n of FILA){const q=hall.gente[n],x0=q.x,y0=q.y,i=FILA.indexOf(n),d=Mat
   ver('escala',()=>{if(donde()){const k=Math.max(0,Math.min(1,(rato()-ASOMA*.55)/(ASOMA*.6)));return k<1?[1.06-.06*k,.56+.44*k]:null}const l=Math.max(0,y0-sube()<119?119-y0+sube():0);return l?[1-l*.022,1-l*.022]:null});
   ver('marco',()=>donde()&&rato()<ASOMA*.6?[270,60,21,70]:paso()&&y0-sube()<118?[239,60,35,70]:null);
   q.si=j=>m(j,'salieron')&&!m(j,'planearon')&&(!m(j,'corrieron')||m(j,'seFue')&&volvieron)&&y0-sube()>104&&rato()>0}
-async function correr(j){sale=null;corre=ahora();for(let i=0;i<11;i++){j.sonar('paso');await j.esperar(170)}}
+async function correr(j){sale=null;corre=ahora();for(let i=0;i<13;i++){j.sonar('paso');await j.esperar(170)}}
 async function asomar(j){volvieron=true;sale=ahora();j.marcar('entrada.salieron');for(let i=0;i<ORDEN.length;i++){j.sonar('paso');await j.esperar(TURNO)}await j.esperar(900);sale=null}
 
 // ---------- quién se ve en cada escena ----------
