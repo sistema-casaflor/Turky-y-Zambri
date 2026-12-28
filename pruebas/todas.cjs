@@ -1,6 +1,6 @@
 // Corre todas las pruebas, de a tres a la vez. Para una sola: node pruebas/guardado.cjs
 const {spawn}=require('child_process');
-const lista=[...['acertijos','mirar1','mirar2','entrada'].flatMap(p=>['960x680','390x780'].map(t=>`jugar ${t} ${p}`)),'guardado','revistas','lugares','menu','pausa','pistas'];
+const lista=[...['direccion','final','acertijos','mirar1','mirar2','entrada'].flatMap(p=>['960x680','390x780'].map(t=>`jugar ${t} ${p}`)),'guardado','revistas','lugares','menu','pausa','pistas','pasillos'];
 let mal=0;
 const una=()=>{const t=lista.shift();if(!t)return;const[n,...a]=t.split(' '),t0=Date.now();let texto='';
   return new Promise(r=>{const c=spawn(process.execPath,[`${__dirname}/${n}.cjs`,...a]);for(const s of[c.stdout,c.stderr])s.on('data',d=>texto+=d);

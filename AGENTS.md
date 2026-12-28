@@ -109,6 +109,11 @@ Todos son de escuela técnica. La pista está en una Hechos que se encuentra y s
 | preceptoría | legajo 11011010, en binario: 218 | Hechos 2, tapa |
 | patio | candado del kiosco: 1720 | Hechos 2, contratapa, glosario |
 | gimnasio | dos lamparitas: en serie no avisan a nadie | probando |
+| computación | el armario se abre con la tarjeta Juan 23, que está en el kiosco | Hechos 2, página 2 |
+| computación | la PC: sacar el disquete, apretar una tecla y pasar el mensaje en clave a la letra Symbol | Hechos 2, página 2, y la pista de Bato |
+
+- El teclado de la PC está en preceptoría y no entra por el conducto: Cieri y Santamaría se tienen que encontrar en dirección.
+- El Leprus de Bato distrae a un docente por vez, desde la PC de computación. Es todo de mentira. Los efectos están en la lista `LEPRUS`, arriba de `lugares/computacion/guion.js`: para sumar uno, se agrega un renglón. Un lugar está contagiado cuando `j.marca('leprus')` vale su nombre.
 
 ## La ronda, la linterna y la dirección
 
@@ -128,19 +133,21 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 ## Reglas de la casa
 
 - Los profesores son personajes de ficción: se usan solo los nombres del juego (Tuky, Elisa Zambri, Joan, Ferrando y Rizo), nunca otros nombres ni apellidos.
-- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de 6to.
+- El curso es siempre «sexto B».
+- El humor sale de la torpeza de Tuky, de Elisa aventurera y de las anécdotas reales de sexto B.
 - Elisa habla de los griegos. Tuky es filósofo y da filosofía, nunca psicología. Cita filósofos: la idea tiene que ser de verdad, el disparate es de él.
 
 ## Lo que ya se sabe de la historia
 
-- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto la iba a dejar abajo de los pupitres. Lo dice apenas entra.
+- Es 1998, de noche. Tuky le dice a Elisa que entra a buscar unas pruebas. Es una excusa: no hay ninguna. Va a sacar la "Hechos" número 3, porque escuchó el rumor de que sexto B la iba a dejar abajo de los pupitres. Lo dice apenas entra.
 - Ya conoce la 1 y la 2, y las lleva encima. Desde la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, quedó traumatizado. El chiste es el error técnico, nunca la vida de los profesores.
-- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los seis, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi, de 6to año del industrial.
-- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, la biblioteca, la preceptoría y el gimnasio que se cae". Se escapan al patio.
+- Busca atrás de un trofeo y rompe la vitrina. Se escucha un ruido abajo de la escalera y salen los seis, dos con la número 3 abajo del brazo: Cieri, Santamaría, Larralde, Torriani, Fridel y Marquevichi, de 6to B del industrial.
+- Les saca las que tienen y pregunta si hay más. Fridel contesta que no, "y menos en el taller, el patio, el laboratorio, computación, la preceptoría y el gimnasio que se cae". Se escapan al patio.
 - Recién ahí Tuky le confiesa la verdad a Elisa, que se hace la sorprendida. Van juntos a buscar a Joan (el director, gordo, de traje y corbata, pelo negro corto), a Ferrando (técnicas digitales, pelado, medio alto, torpe, de sport y con zapatillas) y a Rizo (el cura, que da catequesis, bajito, regordete, piel colorada, pelo negro). Rizo contesta casi siempre «amén».
 - Entran todos con el colegio a oscuras y ahí empieza el juego de los seis. El objetivo común es recuperar las copias y no dejar huellas. Cada uno inventa además el suyo.
 - La anécdota del banco es real: lo destrozaron en mil pedazos y a los pocos minutos estaba entero, porque lo cambiaron por otro. No inventar otras travesuras de los chicos: mejor preguntar por una de verdad.
 - En la planta baja están la dirección (la puerta del hall), dos escaleras de frente que se juntan arriba y, en el medio, la arcada que da al patio.
+- El primer piso (`primero`) es un pasillo con seis aulas; al fondo, cerca de la escalera de los descansos, está la preceptoría. Se llega por la escalera grande del hall (ahí está Joan), por la recta del patio y por la del fondo. En el segundo (`segundo`) están el laboratorio y computación. El taller tiene cuatro aulas: carpintería (donde está Torriani), hojalatería, electricidad y soldadura, sobre un pasillo (`talleres`). Los tres pasillos están en `lugares/pasillos/`. Las aulas cerradas están libres para el que quiera escribirlas.
 - El patio es techado y cerrado, un rectángulo largo como una cancha de básquet. Entrando desde el hall, en la pared izquierda están, en orden: una escalera recta al primer piso, el portón del taller, el aro (a mitad del largo) y, al fondo, una escalera de tramos rectos que se repliega en cada descanso y llega al primer y al segundo piso. En la pared del fondo, un poco a la derecha, el kiosco. Nada más.
 - Hay un paquete de copias en cada lugar, y un docente que merodea del otro lado de la puerta. Los docentes no tienen que ver a los chicos. Nadie pierde por tardar.
 
@@ -148,8 +155,8 @@ Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena
 |---|---|---|---|
 | preceptoría | Cieri | Joan | trámites pendientes, con sello |
 | patio | Fridel | Rizo | atrás del tablero de básquet |
-| laboratorio | Larralde | Ferrando | el fichero de la biblioteca |
-| biblioteca | Santamaría | Elisa | la cartera de Elisa |
+| laboratorio | Larralde | Ferrando | el fichero de disquetes de computación |
+| computación | Santamaría | Elisa | la cartera de Elisa |
 | taller | Torriani | Tuky | la pared de cartón |
 | gimnasio | Marquevichi | Rizo | una bolsa de cemento |
 

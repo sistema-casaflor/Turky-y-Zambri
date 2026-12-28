@@ -130,12 +130,13 @@ lamparas:()=>{const B={F:[34,52],N:[34,96],a:[134,92],b:[172,92],c:[236,92],d:[2
 // ---------- computación: la PC y el mensaje en clave ----------
 // Pista: Hechos 2, página 2, «Mensaje en clave». El mensaje es el de la revista de verdad.
 // Con la letra Symbol, que es griega, sirve de tapa para Elisa. Devuelve 'griego' cuando se imprime así.
-pc:yaArranco=>{const MSJ=['Soy tan repelotudo que encuentro un','mensaje en clave en una revista hecha','en broma y me lo tomo en serio.','Firma: el que acaba de deducir este','mensaje...'];
+// Recibe cómo quedó la última vez, y avisa cuando sale el disquete ('disquete') y cuando arranca ('arranco').
+pc:({disquete,arranco},avisar)=>{const MSJ=['Soy tan repelotudo que encuentro un','mensaje en clave en una revista hecha','en broma y me lo tomo en serio.','Firma: el que acaba de deducir este','mensaje...'];
   const GR=Object.fromEntries([...'abcdefghijklmnopqrstuvwxyzSF'].map((c,i)=>[c,[...'αβχδεφγηιϕκλμνοπθρστυϖωξψζΣΦ'][i]])),griego=s=>[...s].map(c=>GR[c]||c).join('');
   const LETRAS=[['wing','Wingdings'],['times','Times New Roman'],['symbol','Symbol']];
   const hoja=document.createElement('div');hoja.className='hoja clave';
   const poner=e=>{const v=e.paso==='doc'&&e.f==='wing',l=document.querySelector('#mesa .lienzo');if(v&&!hoja.isConnected)l.append(hoja);if(!v)hoja.remove()};
-  const r=Mesa.abrir({titulo:'PC 486',texto:yaArranco?'Sigue prendida. El documento está abierto.':'Con el teclado enchufado, arranca. Más o menos.',estado:{paso:yaArranco?'doc':'disco',f:'wing',disquete:!yaArranco},
+  const r=Mesa.abrir({titulo:'Computadora 486',texto:arranco?'Sigue prendida. El documento está abierto.':'Con el teclado enchufado, arranca. Más o menos.',estado:{paso:arranco?'doc':'disco',f:'wing',disquete},
   dibujar(g,t,e){poner(e);g.r(0,0,320,160,'#4c4488');
     // monitor
     g.f([[10,20],[120,15],[222,18],[226,70],[222,122],[116,126],[10,122],[6,70]],TINTA);g.f([[12,22],[120,17],[220,20],[224,70],[220,120],[116,124],[12,120],[8,70]],'#f0e4c0');const v=[[20,29,1],[212,27,1],[214,112,1],[19,113,1]];pieza(g,v,'#0c1034',1.6);g.en(v,()=>{
@@ -148,10 +149,10 @@ pc:yaArranco=>{const MSJ=['Soy tan repelotudo que encuentro un','mensaje en clav
     else{pieza(g,[[232,72],[316,70],[316,118],[232,120]],'#e8dcb8',1.5);for(let y=0;y<4;y++)for(let x=0;x<8;x++)pieza(g,[[236+x*9.7,76+y*10],[244+x*9.7,75.6+y*10],[244+x*9.7,83+y*10],[236+x*9.7,83.4+y*10]],(x+y*3)%7?'#fffae0':'#b8a8d8',.7)}},
   zonas:e=>[['disquetera','Botón de la disquetera',234,22,82,34],...(e.paso==='doc'?[...LETRAS.map(([k,n],i)=>[k,'Letra '+n,234,63+i*15.4,80,15]),['imprimir','Imprimir',234,110,80,15]]:[['tecla','Apretar una tecla',232,68,84,52]]),['pantalla','Pantalla',19,28,194,84]],
   async tocar(id,e,m){
-    if(id==='disquetera'){if(!e.disquete)return m.di('Vacía. El Leprus está a salvo, en mi bolsillo.');e.disquete=false;Sonido.fx('tornillo');return m.di('Sale un disquete de los chiquitos. Dice «LEPRUS». Es mío. No era para que arranque con eso.')}
+    if(id==='disquetera'){if(!e.disquete)return m.di('Vacía. El Leprus está a salvo, en mi bolsillo.');e.disquete=false;avisar('disquete');Sonido.fx('tornillo');return m.di('Sale un disquete de los chiquitos. Dice «LEPRUS». Es mío. No era para que arranque con eso.')}
     if(id==='pantalla')return m.di(e.paso==='disco'?'Busca el sistema en el disquete, y ahí no hay ningún sistema. Pide que se lo cambien y que aprieten una tecla.':e.paso!=='doc'?'Está pensando.':e.f==='wing'?'Manos, velas, cruces y caritas. En la Hechos 2 están las instrucciones: es cuestión de cambiar la letra.':e.f==='times'?'Letra Times New Roman. Expediente secreto número 5, resuelto. Y éramos nosotros.':'Es lo mismo, con letras griegas. A cierta profesora le encantaría.');
     if(id==='tecla'){if(e.disquete)return m.di('Aprieto una tecla. Vuelve a decir lo mismo. Hay algo que no le gusta en la disquetera.');
-      e.paso='arranca';Sonido.fx('torno');m.di('Arrancó. En un rato, está.');await m.esperar(2200);e.paso='doc';return m.di('Hay un solo documento: CLAVE.DOC. Está en Wingdings, el de la Hechos 2.')}
+      e.paso='arranca';Sonido.fx('torno');m.di('Arrancó. En un rato, está.');await m.esperar(2200);e.paso='doc';avisar('arranco');return m.di('Hay un solo documento: CLAVE.DOC. Está en Wingdings, el de la Hechos 2.')}
     if(id==='imprimir'){if(e.f==='wing')return m.di('¿Imprimirlo así? Ya salió así en la revista. Parecía un error de impresión.');if(e.f==='times')return m.di('¿Imprimirlo así, que se entiende? No. Con el que lo descifre alcanza.');Sonido.fx('torno');m.di('Matriz de puntos. Nueve agujas y ningún disimulo.');await m.esperar(1800);return m.fin('griego')}
     e.f=id;Sonido.fx('papel');m.di({wing:'Wingdings. No entiendo nada. Es a propósito.',times:'Times New Roman. ¡Se lee! Ojo con lo que dice.',symbol:'Symbol. Quedó en griego. O casi.'}[id])}});
   return r.finally(()=>hoja.remove())},

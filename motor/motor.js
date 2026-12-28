@@ -60,7 +60,7 @@ let guardado='',ultimo=0;
 const enPartida=()=>(modo==='juego'||modo==='creditos')&&!!E.sala;
 const guardar=()=>{if(!enPartida())return;const s=JSON.stringify(E);if(s===guardado)return;try{localStorage.setItem(CLAVE,s);guardado=s}catch{}};
 const conocidos=inv=>(inv||[]).filter(o=>J.objetos[o]);
-const completar=d=>d&&J.salas[d.sala]?{...nuevo(),...d,inv:conocidos(d.inv),marcas:d.marcas||{},otros:Object.fromEntries(Object.entries(d.otros||{}).map(([k,o])=>[k,{...o,inv:conocidos(o.inv)}]))}:null;
+const completar=x=>{const d=J.migrar?J.migrar(x):x;return d&&J.salas[d.sala]?{...nuevo(),...d,inv:conocidos(d.inv),marcas:d.marcas||{},otros:Object.fromEntries(Object.entries(d.otros||{}).map(([k,o])=>[k,{...o,inv:conocidos(o.inv)}]))}:null};
 const leer=()=>{for(const c of[CLAVE,'cuatro-del-fondo'])try{const d=completar(JSON.parse(localStorage.getItem(c)));if(d)return d}catch{}return null};
 const sePuedeGuardar=()=>{try{localStorage.setItem(CLAVE+'-prueba','1');localStorage.removeItem(CLAVE+'-prueba');return true}catch{return false}};
 const borrarPartida=()=>{guardado='';for(const c of[CLAVE,'cuatro-del-fondo'])try{localStorage.removeItem(c)}catch{}};
