@@ -23,5 +23,9 @@ await p.mouse.move(b[0]+b[2]*.42,b[1]+b[2]*.2);await p.waitForTimeout(200);await
 await cosa(null,'salida');await cosa(null,'copas');await cosa(null,'fondo');
 const q=cosa('agarrar','carpeta');for(let i=0;i<400;i++){if(await p.evaluate(()=>!document.getElementById('tarjeta').hidden)){await foto('h2');break}await p.waitForTimeout(20)}await q;
 await p.mouse.move(b[0]+b[2]*.6,b[1]+b[2]*.3);await p.waitForTimeout(200);await foto('h3');
-await cosa(null,'fondo');s=await st();console.log(s.modo);await p.waitForTimeout(6500);await foto('fin');
+await cosa(null,'fondo');
+await foto('r1');for(const n of ['cieri','fridel','larralde','santamaria','torriani']){await cosa(null,n);await cosa('hablar',n)}
+await cosa(null,'salida');await p.click('#pista');await libre();await cosa('agarrar','gorra');await p.click('#pista');await libre();await cosa(null,'cartelera');
+const r=cosa('agarrar','cartelera');for(let i=0;i<900;i++){if(await p.evaluate(()=>!document.getElementById('tarjeta').hidden)){await foto('r2');break}await p.waitForTimeout(20)}await r;
+s=await st();console.log(s.modo);await p.waitForTimeout(6500);await foto('fin');
 require('fs').writeFileSync(__dirname+'/capturas/dialogos.txt',dicho.join('\n'));console.log(dicho.length,'líneas',(Date.now()-t0)/1000,'s');await fin()})().catch(e=>{console.log('FALLO',e);process.exit(1)})

@@ -16,8 +16,8 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
-- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos.
-- `creditos.js`: los nombres del final. Se cambia la lista `NOMBRES`.
+- `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue la historia desde el timbre hasta la fuga.
+- `creditos.js`: el final. Los nombres salen de la lista `Juego.alumnos`, en `motor/personajes.js`.
 
 ## Teclas
 
@@ -68,8 +68,12 @@ npx playwright install chromium
 npm test
 ```
 
-Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa y menú. También corre solo en cada Pull Request.
+Un jugador automático visita todos los lugares, recorre el juego completo en tamaño compu y celular, y revisa pistas, pausa, menú y partida guardada. También corre solo en cada Pull Request.
 Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un acertijo, hay que actualizar `pruebas/jugar.cjs`.
+
+## La partida guardada
+
+Se guarda sola en el navegador de cada uno, en cada paso. Al escribir una escena, sacar un objeto (`j.quitar`) recién cuando ya no haga falta: si alguien cierra en el medio, vuelve a ese punto. `pruebas/guardado.cjs` lo controla.
 
 ## Reglas de la casa
 
@@ -80,7 +84,11 @@ Las capturas y todos los diálogos quedan en `pruebas/capturas/`. Si cambia un a
 ## Lo que ya se sabe de la historia
 
 - Es 1998, de noche. Tuky entra a buscar las pruebas de sexto. Elisa espera en el auto.
-- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron.
+- Cuatro pruebas tienen una sola letra: A, L, E, F. Cieri, Santamaría, Larralde y Torriani, de 6to año del industrial, juran que no las escribieron. Fridel, el quinto, entregó la suya en blanco.
 - Alguien camina con una luz por el segundo piso. El portero se jubiló en agosto.
 - Alguien tocó el timbre, y estaban todos en el hall.
-- Quién fue y qué hay en el álef lo deciden entre los cuatro.
+- Los chicos tenían las tres revistas "Hechos", hechas por ellos en el taller. No hay copias. Por ahora se ve solo la tapa, dibujada en `revistas.js`.
+- Tuky las encuentra, se indigna con la nota "El orgasmo cósmico", que se ríe de un gráfico suyo con el tiempo al revés, y se las lleva. El chiste es el error técnico, nunca la vida de los profesores. Elisa sale en el auto a buscar al Dire, a Bit (técnicas digitales) y a Amén (catequesis), por el camino más largo.
+- Los cinco escapan, cada uno por su lado, para recuperarlas. Ahí termina lo hecho. Los apodos Bit y Amén son provisorios.
+- Entre ellos se dicen Lean (Cieri), Bato (Santamaría), Larry (Larralde), Trobi (Torriani) y Marquitos (Fridel).
+- Quién fue y qué hay en el álef lo deciden entre los cinco.

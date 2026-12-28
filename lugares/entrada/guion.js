@@ -107,7 +107,7 @@ async function charla(j){
     if(k==='chicle'){await L(j,'No voy a preguntar para qué. Es una forma de respetarte.');await L(j,'Tomá, chicle de frutilla. No es para el bigote.');j.marcar('entrada.chicle');j.dar('chicle')}
     if(k==='luz'){await L(j,'Hay linterna. Las pilas las usaste vos, para la señora que te dice que sos una pradera.');j.marcar('entrada.pidioLuz');j.dar('linterna');await G(j,'Me hace muy bien.');await L(j,'Se te nota, Tuky. Estás muy… verde.')}
     if(k==='historia'){await L(j,'Esperá que apago la radio. Eso no se contesta con ruido.');j.marcar('entrada.radioOff');j.sonar('papel');await L(j,'Diez años golpeando la puerta. Y una noche los de adentro abrieron solos, para entrar un caballo de madera.');await G(j,'Qué lindo gesto, regalar un caballo.');await L(j,'Al que abrió la puerta, no sé por qué, siempre me lo imagino con bigotes.')}
-    if(k==='cuatro'&&!m('cuatro')){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde y Torriani? Un desastre. Irrecuperables. Les puse un uno a cada uno y me quedé corta.');await L(j,'Torriani hizo un machete en el torno. De bronce. Con toda la guerra del Peloponeso grabada.');await G(j,'¿Y se lo sacaste?');await L(j,'No vi nada. Tenía los anteojos puestos.');await G(j,'¿Te estás riendo?');await L(j,'Es alergia.')}
+    if(k==='cuatro'&&!m('cuatro')){j.marcar('entrada.cuatro');await L(j,'¿Cieri, Santamaría, Larralde, Torriani y Fridel? Un desastre. Irrecuperables. Les puse un uno a cada uno y me quedé corta.');await L(j,'Torriani hizo un machete en el torno. De bronce. Con toda la guerra del Peloponeso grabada.');await G(j,'¿Y se lo sacaste?');await L(j,'No vi nada. Tenía los anteojos puestos.');await G(j,'¿Te estás riendo?');await L(j,'Es alergia.')}
     else if(k==='cuatro'){await L(j,'Es evidencia.');await G(j,'Está plastificada.');await L(j,'Es evidencia que quiero conservar. Y si les contás que me hacen reír, lo niego y les tomo la Ilíada, verso por verso.')}
     if(k==='sombrero'){await L(j,'Mío. Es para el sol.');await G(j,'Son las doce de la noche.');await L(j,'Por eso está guardado.');await L(j,'Algún día un templo griego, Tuky. Un avión a hélice. Un mapa. Lejos de Ramos Mejía.');await G(j,'¡Qué lindo! ¿Y yo qué hago?');await L(j,'Vos cuidás el campamento. Desde Ramos Mejía.')}
     if(k==='filo'){await L(j,'Platón quería echar a los poetas de su república. Yo empezaría por sexto año.');await G(j,'Pero Aristóteles fue maestro de Alejandro Magno.');await L(j,'Claro. A él le tocó Alejandro. A mí me tocó Torriani.')}
@@ -118,25 +118,26 @@ async function charla(j){
 async function abrir(j){
   if(!j.tiene('linterna')){await G(j,'Abro y… negro. Negro absoluto. Necesito una linterna.');return G(j,'Elisa debe tener una. Elisa tiene de todo.')}
   if(!j.marca('entrada.conPilas')){await G(j,'Adentro no se ve nada y la linterna no tiene pilas.');return G(j,'Algo mío tiene pilas. Seguro. Lo tengo en el bolsillo.')}
-  await G(j,'Entra. Gira. Abre. Es la primera vez que me salen las tres.');j.sonar('puerta');j.quitar('llave');
+  await G(j,'Entra. Gira. Abre. Es la primera vez que me salen las tres.');j.sonar('puerta');
   await L(j,'¡Dos minutos, Tuky! ¡Yo te espero hasta mañana, tranquilo!');
-  await j.irA('hall',44,132,1)}
+  j.quitar('llave');await j.irA('hall',44,132,1)}
 
 // ---------- el hall ----------
-const ojos=[[284,106],[295,100],[304,108],[311,97]],P=['cieri','santamaria','larralde','torriani'];
+const P=Juego.alumnos.map(a=>a[0]),ojos=[[284,106],[295,100],[304,108],[311,97],[275,99],[270,108]].slice(0,P.length);
 Juego.sala('hall',{
   inicio:[44,132],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
-  gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:[252,270,290,307][i],y:[127,130,128,131][i],dir:-1,si:j=>j.marca('entrada.salieron')}]))},
+  gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(252+i*56/(P.length-1)),y:i%2?131:127,dir:-1,si:j=>j.marca('entrada.salieron')}]))},
   fondo:(g,j)=>A.hall(g,j.marca('entrada.copas'),!j.marca('entrada.pruebas')),
   encima(g,t,j){const prendida=j.marca('entrada.todoLuz');if(prendida)return;
     let l=j.marca('entrada.luz')?Juego.raton:null;if(l&&j.marca('entrada.salieron'))l=[278,104];
     A.noche(g,[j.x,104],l,j.marca('entrada.salieron')?44:31);
     if(j.marca('entrada.pruebas')&&!j.marca('entrada.salieron'))ojos.forEach(([x,y],i)=>{if((t+i*900)%3400>220){g.r(x,y,2,2,'#f4f0c0');g.r(x+4,y,2,2,'#f4f0c0')}})},
-  async alEntrar(j){if(j.marca('entrada.luz'))return;
+  async alEntrar(j){if(j.marca('entrada.salieron'))return j.marca('entrada.requisa')?Revistas.seguir(j):final(j); // cerró en el medio
+    if(j.marca('entrada.luz'))return;
     await G(j,'No veo nada. No es miedo: es una respuesta evolutiva.');j.marcar('entrada.luz');j.sonar('agarrar');await j.esperar(500);
     await G(j,'¡Ah! El hall. Oscuridad, sombras en la pared… Es la caverna de Platón, pero con cartelera.');
     await G(j,'A ver. ¿Dónde dejé las pruebas?')},
-  pista:async j=>G(j,j.marca('entrada.pruebas')?'En la caverna de Platón había sombras en la pared. Acá hay ojos abajo de la escalera. Ocho. Habría que alumbrarlos.':'Platón decía que aprender es recordar. A ver si recuerdo: las pruebas las dejé arriba de algo. Arriba de algo con vidrio y copas.'),
+  pista:async j=>G(j,j.marca('entrada.pruebas')?'En la caverna de Platón había sombras en la pared. Acá hay ojos abajo de la escalera. Diez. Habría que alumbrarlos.':'Platón decía que aprender es recordar. A ver si recuerdo: las pruebas las dejé arriba de algo. Arriba de algo con vidrio y copas.'),
   cosas:{
     salida:{nombre:'puerta de calle',zona:[4,46,34,72],pie:[36,130],mirar:'La puerta de calle. Del otro lado está Elisa, leyendo con la frazada puesta.',abrir:async j=>{j.sonar('trueno');await L(j,'¡Suelten esa ánfora, que es del siglo quinto antes de Cristo!');await G(j,'¿Todo bien, mi amor?');await L(j,'¡Todo tranquilo, Tuky! ¡Estoy leyendo!');await G(j,j.marca('entrada.pruebas')?'Cómo se mete en los libros. Ahora, eso que se movió abajo de la escalera…':'Cómo se mete en los libros. Sigo buscando las pruebas.')},salida:true},
     cartelera:{nombre:'cartelera',zona:[47,42,46,40],pie:[72,128],mirar:['«Se perdió una campera azul.» «Se encontró una campera azul.» Están una al lado de la otra. Hace meses.','«Charla de Psicología: no se suspende por falta de público.» Fue un éxito. Vine yo.','«Taller de 6to: se ruega devolver el soldador. Y la puerta del taller.»'],agarrar:'Si saco una chinche se cae todo el sistema.'},
@@ -159,7 +160,8 @@ async function tomar(j){
   await G(j,'Pero las tengo. A ver si están todas… Un momento.');
   await j.tarjeta('pruebas',CUATRO);
   await G(j,'Pregunté qué es el inconsciente. Cuatro contestaron con una sola letra. ¡Qué profundo!');
-  await G(j,'Cieri, Santamaría, Larralde y Torriani. Sexto año, industrial. Los que me soldaron la silla al piso.');
+  await G(j,'Y Fridel la entregó en blanco. Más profundo todavía.');
+  await G(j,'Cieri, Santamaría, Larralde, Torriani y Fridel. Sexto año, industrial. Los que me soldaron la silla al piso.');
   await G(j,'¿Qué fue eso? Hay algo abajo de la escalera.')}
 async function final(j,forzado){
   if(!j.marca('entrada.pruebas'))return G(j,'Primero las pruebas. Después el abismo.');
@@ -171,6 +173,7 @@ async function final(j,forzado){
   await G(j,'¡Es medianoche! ¡Sexto año! ¿Qué hacen acá? ¡Si ni de día vienen!');
   await j.decir('larralde','Lo mismo que usted. Vinimos a buscar las pruebas.');
   await j.decir('torriani','Porque nosotros no escribimos esas letras.');
+  await j.decir('fridel','La mía estaba en blanco. Esa sí es mía.');
   await G(j,'¿Cómo que no las…?');
   j.sonar('timbre');j.marcar('entrada.todoLuz');await j.esperar(1900);
   await j.decir('santamaria','Ese timbre lo arreglamos nosotros en el taller.');
@@ -181,6 +184,5 @@ async function final(j,forzado){
   await j.decir('larralde','¿Zambri está acá? Nos vio entrar. Miró para otro lado y dijo «qué linda noche».');
   await G(j,'Santo Tomás decía que todo lo que se mueve, alguien lo mueve. Entonces…');
   await G(j,'…¿quién lo tocó?');
-  await j.esperar(500);
-  await j.creditos()}
+  await Revistas.aparecen(j)}
 }

@@ -52,17 +52,30 @@ Juego.personaje('elisa',{nombre:'Elisa',color:'#ff9fa8',alto:49,dibujar(p,{t,hab
   p.r(26,23,3,1,'#d1263c');if(habla)p.r(26,24,2,1,'#8a1626');p.p(21,23,'#e8c65a');
   contorno(p,'#0c0a18')}});
 
-// Los cuatro. Uniforme de camisa celeste y pantalón gris.
-const pibe=(n,color,rasgos)=>Juego.personaje(n,{nombre:n,color,alto:44,dibujar(p,{t,habla}){
-  const {h=0,pelo='#2a1c1c',piel='#e2a880',extra}=rasgos,Y=22-h;
-  p.r(20,48,4,12,'#4b5060');p.r(25,48,4,12,'#5c6274');p.r(19,60,5,2,'#e6e6e6');p.r(25,60,6,2,'#f4f4f4');
-  p.poli([[19,Y+13],[30,Y+13],[31,49],[18,49]],'#74a5dc');p.r(18,Y+17,3,32-Y+0,'#5482bd');p.r(24,Y+13,3,2,piel);p.r(28,Y+18,1,29-Y+1,'#97c0ec');
-  p.r(17,Y+14,3,14,'#5c8bc8');p.r(17,Y+27,3,3,piel);p.r(29,Y+14,3,14,'#86b4e6');p.r(29,Y+27,3,3,piel);
-  p.r(20,Y+3,10,9,piel);p.r(21,Y+12,8,1,piel);p.r(30,Y+7,1,2,piel);p.r(20,Y+5,2,6,'#b87e5c');
-  p.r(20,Y,10,3,pelo);p.r(19,Y+1,2,7,pelo);p.r(25,Y+6,1,2,'#17121c');p.r(28,Y+6,1,2,'#17121c');
-  extra?.(p,Y,pelo);p.r(25,Y+10,4,habla?2:1,'#7c2f35');contorno(p,'#0c0a18')}});
-pibe('cieri','#9fe0ff',{h:3,pelo:'#3a261c',extra:(p,Y,c)=>{p.r(19,Y,3,14,c);p.r(22,Y+2,5,2,c)}});                       // pelo largo
-pibe('santamaria','#b8f08c',{h:-3,piel:'#c98d62',pelo:'#17121c',extra:(p,Y,c)=>{for(const[x,y]of[[19,0],[22,-2],[26,-2],[29,0],[18,3],[30,2]])p.o(x,Y+y,2,2,c)}}); // rulos
-pibe('larralde','#ffc36b',{h:6,pelo:'#6e4422',extra:(p,Y)=>{p.r(24,Y+5,3,1,'#222');p.r(28,Y+5,3,1,'#222');p.p(27,Y+6,'#222');p.r(24,Y+8,3,1,'#222');p.r(28,Y+8,2,1,'#222')}}); // el alto de anteojos
-pibe('torriani','#e6a8ff',{h:0,pelo:'#a8323a',piel:'#efbd98',extra:(p,Y)=>{p.r(19,Y-2,11,4,'#a8323a');p.r(15,Y+1,6,2,'#7d2230');p.r(21,Y-2,5,1,'#d25a50')}});           // la gorra para atrás
+// Los alumnos, en orden. El final y los créditos se acomodan solos a esta lista.
+// Para sumar uno: agregarlo acá, dibujarlo abajo con pibe() y nombrarlo en los textos.
+Juego.alumnos=[['cieri','Cieri'],['santamaria','Santamaría'],['larralde','Larralde'],['torriani','Torriani'],['fridel','Fridel']];
+// Uniforme de camisa celeste y pantalón gris.
+// Rasgos: h, cuánto más alto; ancho, cuánto más relleno; ojos, el color; extra, lo que cambia en cada uno.
+const pibe=(n,color,rasgos)=>{const {h=0,ancho=0,pelo='#2a1c1c',piel='#e2a880',sombra='#b87e5c',ojos='#4a2c1a',camisa='#74a5dc',mangas=['#5c8bc8','#86b4e6'],extra}=rasgos;Juego.personaje(n,{nombre:n,color,alto:42+h,dibujar(p,{t,habla,anda}){
+  const Y=22-h,w=ancho,f=anda?Math.floor(t/90)%4:-1,a=[4,0,-4,0][f]||0;
+  const pierna=(x,d,c,z)=>{p.poli([[x,47],[x+5,47],[x+5+d,60],[x+d,60]],c);p.r(x+d-(z==='#e6e6e6'?1:0),60,6,2,z)};
+  pierna(20,-a,'#4b5060','#e6e6e6');pierna(25,a,'#5c6274','#f4f4f4');
+  p.poli([[19-w,Y+13],[30+w,Y+13],[31+w,49],[18-w,49]],camisa);p.r(18-w,Y+17,3,32-Y,'#5482bd');p.r(24,Y+13,3,2,piel);p.r(28+w,Y+18,1,30-Y,'#97c0ec');
+  p.r(17-w,Y+14,3,14,mangas[0]);p.r(17-w-(a?1:0),Y+27,3,3,piel);p.r(29+w,Y+14,3,14,mangas[1]);p.r(29+w+(a?1:0),Y+27,3,3,piel);
+  p.r(20,Y+3,10,9,piel);p.r(21,Y+12,8,1,piel);p.r(30,Y+7,1,2,piel);p.r(20,Y+5,2,6,sombra);if(w)p.r(22,Y+12,8,1,piel);
+  p.r(20,Y,10,3,pelo);p.r(19,Y+1,2,7,pelo);
+  for(const x of[23,27]){p.r(x,Y+5,3,2,'#f7f6ea');p.r(x+1,Y+5,1,2,ojos);p.r(x,Y+4,3,1,'#3a261c')}
+  extra?.(p,Y,pelo,piel);p.r(25,Y+10,4,habla?2:1,'#7c2f35');contorno(p,'#0c0a18')}})};
+const CELESTE='#2f8fe0';
+// Lean: el más alto, rubio, pelo hasta los hombros.
+pibe('cieri','#9fe0ff',{h:7,pelo:'#d9b04e',piel:'#ecbb94',ojos:CELESTE,extra:(p,Y,c)=>{p.r(18,Y+1,4,15,c);p.r(17,Y+8,2,7,c);p.r(20,Y-1,9,2,c);p.r(21,Y,6,1,'#f2d684');p.r(19,Y+4,1,11,'#b08a34');p.r(28,Y+1,3,2,c)}});
+// Bato: morocho, pelo a medio crecer y camisa afuera.
+pibe('santamaria','#b8f08c',{h:4,pelo:'#1c1418',piel:'#dba47c',sombra:'#ac7450',extra:(p,Y,c)=>{p.r(18,Y,4,11,c);p.r(17,Y+4,2,5,c);p.r(20,Y-1,10,3,c);p.l(21,Y-1,19,Y-3,c);p.l(25,Y-1,27,Y-3,c);p.p(30,Y-1,c);p.r(24,Y+2,2,2,c);p.r(28,Y+2,2,1,c);p.r(18,Y+11,1,2,c);p.r(22,49,5,3,'#74a5dc');p.r(28,48,3,2,'#86b4e6');p.r(24,Y+13,2,5,'#dba47c');p.p(27,Y+15,'#e9f2fb')}});
+// Larry: alto, flaco, morocho, con rulos.
+pibe('larralde','#ffc36b',{h:6,ancho:-1,pelo:'#2a1a18',piel:'#e6b088',ojos:CELESTE,extra:(p,Y,c)=>{for(const[x,y]of[[19,1],[21,-2],[25,-3],[29,-1],[18,5]])p.o(x,Y+y,2,2,c);p.p(21,Y-3,'#5a3a32');p.p(25,Y-4,'#5a3a32');p.p(28,Y-2,'#5a3a32');p.p(18,Y+1,'#5a3a32')}});
+// Trobi: rubio oscuro de pelo corto, ojos marrones, gorra para atrás y chaleco de taller.
+pibe('torriani','#e6a8ff',{h:4,ancho:2,pelo:'#b5873a',piel:'#e6b088',extra:(p,Y,c)=>{p.r(17,Y+14,6,33-Y+1,'#2f4270');p.r(28,Y+14,5,33-Y+1,'#3d5590');p.r(29,Y+19,3,1,'#e8c65a');p.r(19,Y-2,11,4,'#a8323a');p.r(15,Y+1,6,2,'#7d2230');p.r(21,Y-2,5,1,'#d25a50');p.r(27,Y+2,3,1,c)}});
+// Marquitos: rubio claro de pelo corto. Auriculares al cuello.
+pibe('fridel','#ff9a7a',{h:6,ancho:1,pelo:'#ecd07e',piel:'#f6d3b8',sombra:'#d2a184',ojos:'#4fa39a',extra:(p,Y,c)=>{p.r(20,Y-1,10,2,c);for(const x of[21,24,27])p.p(x,Y-2,c);p.r(21,Y,6,1,'#fff0b4');p.r(17,Y+11,15,2,'#2b2f42');p.r(15,Y+10,3,5,'#c23b3b');p.r(31,Y+10,3,5,'#c23b3b')}});
 }

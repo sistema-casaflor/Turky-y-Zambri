@@ -32,7 +32,8 @@ h1{font:400 clamp(38px,12cqw,150px)/1 Limelight,var(--px);margin:0;color:#f6e7bd
 #titulo p{margin:1.4cqw 0 0;font-size:clamp(15px,2.8cqw,30px);text-shadow:2px 2px #07050f}
 #titulo div{margin-top:auto;margin-bottom:4cqw;display:flex;gap:12px}
 #titulo button{background:#a8323a;color:#fff3d6;font-weight:600;font-size:clamp(17px,2.8cqw,28px);padding:.2em 1.1em;box-shadow:inset -3px -3px #6d1c2c,inset 3px 3px #d25a50}
-#titulo #seguir{background:var(--violeta);box-shadow:inset -3px -3px #171129,inset 3px 3px #54478a}
+#titulo small{font-size:max(13px,1.7cqw);text-shadow:1px 1px #07050f;margin:-3cqw 0 1cqw}
+#titulo #seguir:not([hidden])+#empezar{background:var(--violeta);box-shadow:inset -3px -3px #171129,inset 3px 3px #54478a}
 #titulo button:hover{filter:brightness(1.15)}
 #abajo{width:var(--w);min-height:172px;padding-bottom:4px}
 #frase{margin:0;padding:5px 10px;text-align:center;color:var(--lila);font-size:18px;min-height:33px}
@@ -62,6 +63,10 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .pruebas div{background:#f3f1e4 repeating-linear-gradient(#0000 0 1.5cqw,#b9cbe0 1.5cqw 1.7cqw);border-left:.4cqw solid #d98a8a;padding:1cqw;box-shadow:.8cqw .8cqw 0 #07050f99;text-align:center;font-size:max(10px,1.8cqw)}
 .pruebas div:nth-child(even){transform:translateY(1.6cqw) rotate(2deg)}
 .pruebas b{display:block;font:400 11cqw/1.15 Limelight,serif;color:#2c4c9c}
+#tarjeta.revista{width:max-content;display:flex;gap:2cqw}
+#tarjeta.revista img{height:44cqw;image-rendering:pixelated;box-shadow:.8cqw .8cqw 0 #07050f99}
+#tarjeta.revista img:nth-child(2){transform:translateY(1cqw) rotate(2.4deg)}
+#tarjeta.revista:has(img+img) img{height:36cqw}
 @media(max-width:599px){
   body:not(.lado) #panel{grid-template-columns:minmax(0,1fr)}
   #abajo{min-height:250px}#inv{grid-auto-rows:52px}#inv canvas{width:44px}
@@ -74,3 +79,4 @@ body:has(#titulo:not([hidden])) #pista,body:has(#final:not([hidden])) #pista{dis
 .lado #inv{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:46px}.lado #inv canvas{width:40px}
 .lado #opciones{grid-template-columns:minmax(0,1fr)}.lado #frase{font-size:15px}.lado #opciones button{font-size:16px}
 @media(prefers-reduced-motion:reduce){#telon{transition:none}}
+@media(min-width:600px){#titulo div{align-self:flex-start;margin-left:4cqw}}
