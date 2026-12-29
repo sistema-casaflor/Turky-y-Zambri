@@ -16,6 +16,7 @@ Aventura gráfica para el navegador, en español rioplatense, con JavaScript sin
 
 - `motor/`: verbos, inventario, diálogos, sonido, dibujo. Casi nunca hay que tocarlo.
 - `motor/pantalla.js`: pantalla completa, el cartel para girar el teléfono y el aviso para el iPhone, que no le da pantalla completa a una página: ahí se agrega al inicio (`manifest.webmanifest`, `iconos/`).
+- `motor/musica.js`: un tema por lugar, escritos con notas y acordes (`d4 f4 - a4`, `Dm | A7`). Arriba está explicado cómo se escriben. Los toca `motor/sonido.js`.
 - `motor/personajes.js`: cómo se ve y de qué color habla cada personaje.
 - `lugares/entrada/`: la vereda y el hall. `arte.js` dibuja, `guion.js` tiene los textos y acertijos, y `revistas.js` sigue desde el encuentro con los seis hasta que llegan los profesores.
 - `lugares/revistas/`: las tres «Hechos» y su visor. `await Hechos.leer(1)` abre la número 1 en letra grande, de a un artículo; el botón «Original» muestra la hoja escaneada. Los textos están en `textos.js`: una nota `{lapiz:'…'}` es una pista escrita en el margen (ayuda, pero no dice la solución). Cada nombre tapado va como barra negra. Las páginas van con las barras negras puestas: nunca subir una versión sin tapar, porque aparecen personas reales.
@@ -44,7 +45,7 @@ Juego.objeto('pelota', {
 Juego.sala('patio', {
   inicio: [40, 130],              // dónde aparece Tuky
   piso: [10, 122, 310, 150],      // por dónde camina: x1, y1, x2, y2
-  ambiente: { musica: 'calle', lluvia: 0 },
+  ambiente: { musica: 'patio', lluvia: 0 },
   fondo: g => { g.grad(0, 0, 320, 160, ['#10183e', '#4a4480']); },
   pista: async j => j.decir('tuky', 'Miraría la pelota.'),
   cosas: {
@@ -66,6 +67,15 @@ Lo que está más adelante que el que camina, como el árbol de la vereda, va ta
 Un texto suelto lo dice el personaje que se maneja. Una lista de textos va rotando. Una función es una escena.
 Todo lo que se agarra con `j.dar` tiene que estar registrado con `Juego.objeto`.
 Para recordar algo que pasó: `j.marcar('patio.abrio')` y `j.marca('patio.abrio')`. Para contar veces: `j.cuenta('patio.visitas')`. Empezar siempre con el nombre del lugar.
+
+## La música
+
+Cada lugar elige su tema con `ambiente: { musica: 'patio' }`: están en `motor/musica.js` y son `calle` (la vereda y los créditos), `hall`, `pasillo`, `patio`, `taller`, `laboratorio`, `computacion`, `preceptoria`, `tercero` y `direccion`. Un nombre que no existe suena como `calle`.
+
+- Tienen que ser melodías propias: nunca copiar ni versionar la de otro juego, porque la página es pública. Todos son parientes de la milonga de la vereda, que a Bat le gusta como está.
+- Al cambiar de lugar o de personaje, un tema baja mientras sube el otro. Al volver, sigue desde la parte siguiente. Si los dos lugares comparten tema, no se corta.
+- Cuando se acerca un docente la música se apaga y queda un corazón. Lo maneja `lugares/ronda.js` con `Sonido.tension(0…3)`: no hay que hacer nada en cada lugar.
+- Para escuchar uno sin jugar, en la consola: `Sonido.ambiente({musica:'patio'})`. `pruebas/musica.cjs` controla que las notas estén bien escritas y que todos suenen parejo.
 
 ## Cómo se dibuja
 

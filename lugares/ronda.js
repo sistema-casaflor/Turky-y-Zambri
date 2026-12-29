@@ -52,7 +52,7 @@ const Ronda=window.Ronda={CASA,trae:null,   // trae: el docente que lleva a algu
     s.fondo=(g,j)=>{Aula.clara=j.marca(id+'.luz');try{fondo(g,j)}finally{Aula.clara=false}
       const[x,y]=c.luz,si=j.marca(id+'.luz');A.caja(g,x-.5,y-.5,8,11,'#fffae0',{s:'#d0c0d8',i:.4,b:1.2});g.v([[x+3.4,y+3],[x+3.4,y+7]],3,A.TINTA);g.e(x+3.4,y+(si?3:7),1.7,1.7,si?'#ffd45c':'#e8304c')};
     s.vivo=(g,t,j)=>{vivo?.(g,t,j);if(entra&&c.abierta)c.abierta(g)};
-    s.encima=(g,t,j)=>{encima?.(g,t,j);oscuridad(g,t,j,id);if(!entra)ruidos(g,t,j,id)};
+    s.encima=(g,t,j)=>{encima?.(g,t,j);Sonido.tension(entra?3:docente(j,id)?Math.min(2,num(id+'.pasos')):0);oscuridad(g,t,j,id);if(!entra)ruidos(g,t,j,id)};
     s.alSalir=j=>{entra=null;calma(j,id)};
     s.pista=async j=>num(id+'.pasos')?j.yo(j.marca(id+'.luz')?'Se acerca alguien. O apago la luz, o me escondo.':'Viene alguien. Hay que esconderse, ya.'):pista(j);
     s.antes=async(j,cosa,v,it)=>{previo=num(id+'.pasos');if(cosa!==c.puerta||v!=='abrir'||it||c.libre?.(j))return false;

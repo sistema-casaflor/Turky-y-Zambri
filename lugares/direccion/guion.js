@@ -8,7 +8,7 @@ const presos=j=>j.todos.filter(q=>q!==j.quien&&j.esta(q,'direccion')),lugar=i=>[
 Juego.objeto('llaveDireccion',{nombre:'llave de la dirección',icono:p=>{const L=(c,w)=>{p.v([[10,12],[21,12]],w,c);p.v([[17,12],[17,16]],w,c);p.v([[20.6,12],[20.6,16.6]],w,c)};L(A.TINTA,4.4);p.e(7,12,5.8,5.8,A.TINTA);L('#ffd45c',2.4);p.e(7,12,4.8,4.8,'#ffd45c');p.e(7,12,2.1,2.1,A.TINTA);p.v([[4,9.6],[6.4,8.2]],1.1,'#fffbd0')},
   mirar:'La llave de la dirección. Si alguien cae, se la puedo mandar por el conducto. Si caigo yo, la vuelven a colgar.',conNada:'Esta llave abre una sola puerta: la de la dirección. Por el conducto llega a cualquier lado.'});
 Juego.sala('direccion',{
-  inicio:[96,136],piso:[20,126,262,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[96,136],piso:[20,126,262,150],ambiente:{musica:'direccion',lluvia:0},
   brillos:()=>[[58,40,44,'#8fa4ff',.45,1,6]],
   gente:Object.fromEntries(['joan','ferrando','rizo','elisa','tuky'].map(q=>[q,{x:258,y:134,dir:-1,si:()=>Ronda.trae===q}])),
   fondo(g,j){const {pieza,caja,TINTA}=A;

@@ -3,7 +3,7 @@
 const A=Arte,gira=j=>j.marca('taller.torno');
 Juego.objeto('remaches',{nombre:'puñado de remaches',icono:p=>{for(const[x,y,k]of[[5,5,.5],[14,4,-.5],[8,13,-.3],[17,13,.6]]){p.v([[x+1,y+2],[x+1+k*2,y+7]],3.8,A.TINTA);p.v([[x+1,y+2],[x+1+k*2,y+7]],2.3,'#b8b0e4');p.e(x+1,y+1,4,2.2,A.TINTA);p.e(x+1,y+.9,3.1,1.4,'#f0ecff')}},mirar:'Remaches de aluminio. Con estos encuadernamos la Hechos. Mismo largo, misma cabeza. Son una huella.',conNada:'Se puede remachar. La pregunta es si se debe.'});
 Juego.sala('taller',{
-  inicio:[120,138],piso:[20,126,262,150],ambiente:{musica:'calle',lluvia:0},
+  inicio:[120,138],piso:[20,126,262,150],ambiente:{musica:'taller',lluvia:0},
   fondo(g,j){const {pieza,caja,TINTA}=A,m=k=>j.marca('taller.'+k);
     A.muro(g,{alto:['#c4c05c','#e0d878','#90984c','#586450'],bajo:['#4c9478','#347068'],zocalo:'#2c3c60',filo:'#6c94a8',lx:120});A.piedra(g,'#8c84a4','#a09ab8','#544c7c');
     Aula.conducto(g,26,24);Aula.puerta(g,284,false);

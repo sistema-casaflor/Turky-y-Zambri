@@ -14,7 +14,7 @@ const Puesto=(g,x,y,k)=>{const {pieza,TINTA}=A,P=l=>l.map(([a,b,c])=>[x+a*k,y+b*
   const v=P([[3,4],[21.6,3.4],[21.6,19],[3.4,19.6]]).map(p=>[p[0],p[1],1]);pieza(g,v,'#1c3468',1.2);g.en(v,()=>g.poli(P([[13,2],[18,2],[9,21],[4,21]]),'#34549c'));g.e(x+24.6*k,y+21*k,.9,.9,'#2cd070')};
 Juego.objeto('iliada',{nombre:'Ilíada multimedia',icono:p=>{A.pieza(p,[[4,3.4],[19,2.2],[19.6,20],[4.6,21.4]],'#e8304c',1.6);p.poli([[4,3.4],[7,3.1],[7.4,21],[4.6,21.4]],'#a01c4c');p.v([[9.6,6.4],[16.6,5.9]],1.4,'#ffd45c');A.pieza(p,[[9.4,10],[17,9.6],[17.2,17.4],[9.6,17.8]],'#3c3c9c',1);p.r(11,14,4,4,'#fffae0');p.r(12,10,3,2,'#c8c0f0')},mirar:'La Ilíada multimedia. Viene en cuarenta disquetes. En el treinta y nueve recién llegan a Troya.',abrir:'La caja está vacía. Los disquetes se usaron para pasar jueguitos.',conNada:'Una enciclopedia resuelve casi todo. Esto, no.'});
 Juego.sala('computacion',{
-  inicio:[170,136],piso:[56,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[170,136],piso:[56,126,300,150],ambiente:{musica:'computacion',lluvia:0},
   brillos:()=>[[160,44,40,'#8fa4ff',.45,1,6]],
   fondo(g,j){const {pieza,caja,TINTA}=A,R=azar(21);
     A.muro(g,{alto:['#5c8cd8','#78a8f0','#4464b0','#343c80'],bajo:['#4c4c98','#38387c'],zocalo:'#241c54',filo:'#7c84d8',moldura:'#ffe4b0',lx:160});A.damero(g,'#8c88c8','#a8a8e0','#4c4890');

@@ -4,7 +4,7 @@ const A=Arte;
 const sellar=async j=>{if(j.marca('preceptoria.sellado'))return j.yo('Ya tiene un sello. Con dos parecería falso.');j.marcar('preceptoria.sellado');j.sonar('agarrar');await j.yo('Pum. «LLEGÓ TARDE». Ya no es una revista: es un trámite.')};
 Juego.objeto('sello',{nombre:'sello de llegada tarde',icono:p=>{A.pieza(p,[[3,14.6],[21,14],[21,18],[3,18.4]],'#a84838',1.5);A.pieza(p,[[4,18.4],[20,18],[20,21],[4,21.4]],'#e8304c',1.3);p.v([[12,14],[12,8]],5.6,A.TINTA);p.v([[12,14],[12,8]],3.8,'#d87838');p.e(12,6,5,4.4,A.TINTA);p.e(12,5.8,4,3.4,'#ff9850');p.e(10.6,4.6,1.2,.9,'#ffe0b0')},mirar:'El sello que dice «LLEGÓ TARDE». Con esto en la mano, el que decide qué hora es soy yo.',con:{paquete:j=>sellar(j)},conNada:'Lo sello. No cambia nada, pero ahora llegó tarde.'});
 Juego.sala('preceptoria',{
-  inicio:[140,136],piso:[20,126,262,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[140,136],piso:[20,126,262,150],ambiente:{musica:'preceptoria',lluvia:0},
   fondo(g,j){const {pieza,caja,TINTA}=A,m=k=>j.marca('preceptoria.'+k);
     A.muro(g,{alto:['#f08c78','#ffac8c','#cc6478','#8c4068'],bajo:['#7c60c0','#5c44a0'],zocalo:'#3c2870',lx:190});A.damero(g,'#6c8cc0','#8cacd8','#3c4890');
     Aula.puerta(g,284,false);
