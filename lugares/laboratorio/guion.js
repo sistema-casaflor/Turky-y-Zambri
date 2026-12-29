@@ -3,7 +3,7 @@
 const A=Arte,libre=j=>j.marca('laboratorio.libre');
 Juego.objeto('fusible',{nombre:'fusible',icono:p=>{A.pieza(p,[[5,8],[19,7],[19,16],[5,17]],'#c4ecff',1.6);p.v([[7,14],[11,10],[13,14],[17,10]],1.2,'#e8304c');p.v([[7,9.6],[17,9]],1,'#fff');for(const x of[1.6,16.6])A.pieza(p,[[x,7],[x+5.6,6.6],[x+5.6,17],[x,17.4]],'#ffd45c',1.6)},mirar:'Un fusible de diez amperes. Se quema él para que no se queme lo demás. Un mártir.',conNada:'Acá no va. El fusible va donde se corta todo.'});
 Juego.sala('laboratorio',{
-  inicio:[150,136],piso:[20,126,262,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[150,136],piso:[20,126,262,150],ambiente:{musica:'laboratorio',lluvia:0},
   brillos:()=>[[93,81,34,'#4fff8a',.5,.9,5]],
   fondo(g,j){const {pieza,caja,TINTA}=A;
     A.muro(g,{alto:['#6cc8a0','#90e0b0','#3c9c90','#24607c'],bajo:['#2c8498','#206084'],zocalo:'#2c3478',filo:'#6c84d0',lx:130});A.damero(g,'#70a8b8','#94c8cc','#2c5488');

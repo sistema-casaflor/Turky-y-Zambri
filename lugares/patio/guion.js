@@ -12,7 +12,7 @@ const tramo=(g,x0,y0,x1,y1)=>{const {pieza,TINTA}=A,n=6,dx=(x1-x0)/n,dy=(y1-y0)/
   for(let i=0;i<=n;i+=2)g.v([[x0+dx*i,y0+dy*i],[x0+dx*i,y0+dy*i-11]],1,TINTA);g.v([[x0,y0-11],[x1,y1-11]],2.6,TINTA);g.v([[x0,y0-11],[x1,y1-11]],1.3,'#ffb04c')};
 const descanso=(g,x,y,w,s)=>{const a=s<0?x+.8:x+w-.8,b=s<0?x+w:x;g.v([[a,y],[a,y-11,1],[b,y-11]],2.6,A.TINTA);g.v([[a,y],[a,y-11,1],[b,y-11]],1.3,'#ffb04c');A.pieza(g,[[x,y],[x+w,y],[x+w,y+5],[x,y+5]],'#e8a880',1.2);g.v([[x+.6,y+.8],[x+w-.6,y+.8]],1,'#fff0cc')};
 Juego.sala('patio',{
-  ancho:LARGO,inicio:[130,138],piso:[34,131,922,150],ambiente:{musica:'calle',lluvia:0},
+  ancho:LARGO,inicio:[130,138],piso:[34,131,922,150],ambiente:{musica:'patio',lluvia:0},
   penumbra:'rgba(16,8,52,.7)',
   fondo(g,j){const {pieza,TINTA}=A,m=k=>j.marca('patio.'+k),R=azar(23);
     // las dos paredes: la larga y, pasando la esquina, la del fondo

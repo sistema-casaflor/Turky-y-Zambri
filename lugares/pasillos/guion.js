@@ -23,7 +23,7 @@ Juego.escaleraFondo={primero:subir(['patio','Bajar al patio.',PATIO],['segundo',
 
 // ---------- primer piso ----------
 Juego.sala('primero',{
-  inicio:[60,136],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[60,136],piso:[20,126,300,150],ambiente:{musica:'pasillo',lluvia:0},
   fondo(g,j){const {pieza,TINTA}=A;
     A.muro(g,{alto:['#f0b060','#ffc878','#c87c50','#7c4460'],bajo:['#58a078','#3c7c68'],zocalo:'#2c4460',filo:'#7cb8a0',lx:140});A.damero(g,'#a894c0','#c0b0d4','#544878');
     // la escalera recta, que baja al patio
@@ -57,7 +57,7 @@ Ronda.armar('primero',{puerta:'central',oye:'Se escucha a Joan contar escalones.
 // ---------- segundo piso ----------
 const salio=j=>j.marca('laboratorio.salio');
 Juego.sala('segundo',{
-  inicio:[230,136],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[230,136],piso:[20,126,300,150],ambiente:{musica:'pasillo',lluvia:0},
   brillos:()=>[[126,60,38,'#8fa4ff',.4,1,6]],
   fondo(g,j){const {pieza,caja,TINTA}=A;
     A.muro(g,{alto:['#b484d8','#cca0ec','#8458b0','#4c347c'],bajo:['#4c80b8','#386090'],zocalo:'#2c2c68',filo:'#84a8e0',lx:120});A.damero(g,'#8c9cc0','#a8b8d4','#444c80');
@@ -92,7 +92,7 @@ Ronda.armar('segundo',{puerta:'computacion',oye:'Alguien da vuelta una página, 
 // ---------- el pasillo del taller ----------
 const doble=(g,x,c,s,t)=>{aula(g,x,30,c,s);letrero(g,x+15,21,50,t,'#ffd45c','#4c2468')};
 Juego.sala('talleres',{
-  inicio:[48,136],piso:[20,126,270,150],ambiente:{musica:'calle',lluvia:0},
+  inicio:[48,136],piso:[20,126,270,150],ambiente:{musica:'taller',lluvia:0},
   fondo(g,j){const {pieza,TINTA}=A;
     A.muro(g,{alto:['#b8b468','#d4cc80','#88905c','#505c58'],bajo:['#c86c4c','#984c48'],zocalo:'#3c2c50',filo:'#e8a080',lx:150});A.piedra(g,'#8c84a4','#a09ab8','#544c7c');
     // el portón, visto de adentro

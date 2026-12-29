@@ -133,7 +133,7 @@ async function abrir(j){
 // ---------- el hall ----------
 const P=Juego.alumnos.map(a=>a[0]),M=(j,k)=>j.marca('entrada.'+k);
 Juego.sala('hall',{
-  inicio:[44,132],piso:[20,126,300,150],ambiente:{musica:'biblioteca',lluvia:0},
+  inicio:[44,132],piso:[20,126,300,150],ambiente:{musica:'hall',lluvia:0},
   // Los seis salen de abajo de la escalera. Cómo corren está en revistas.js.
   gente:{elisa:{x:30,y:104,si:()=>false},...Object.fromEntries(P.map((n,i)=>[n,{x:Math.round(218+i*88/(P.length-1)),y:i%2?133:128,dir:-1,si:j=>M(j,'salieron')}]))},
   fondo:(g,j)=>A.hall(g,M(j,'copas')),

@@ -6,7 +6,7 @@ Juego.objeto('tablon',{nombre:'tablón',icono:p=>{A.pieza(p,[[1.6,16.6],[18.6,3]
 Juego.objeto('bolsa',{nombre:'bolsa de cemento vacía',icono:p=>{A.pieza(p,[[4,5],[7,3],[12,4.4],[17,2.6],[20,4.6],[21,20],[12,21.6],[3,20.6]],'#e0d0c0',1.6);p.f([[16,4,1],[20,4.8,1],[20.6,20,1],[16,20.8,1]],'#b89cac');p.poli([[6,9],[17.4,8.6],[17.6,14.6],[6.2,15]],'#e8304c');p.v([[8,11.8],[15.6,11.6]],1.5,'#fffae0')},mirar:'Vacía. El cemento que tenía adentro nunca apareció. El techo tampoco.',conNada:'Una bolsa vacía tapa muchas cosas. Esta, no.',
   con:{paquete:async j=>{j.marcar('tercero.embolsado');j.quitar('bolsa');j.sonar('papel');await j.yo('Una revista en una bolsa de cemento. Ahora nadie la va a levantar.')}}});
 Juego.sala('tercero',{
-  inicio:[176,138],piso:[116,126,262,150],ambiente:{musica:'calle',lluvia:0},penumbra:'rgba(16,8,52,.72)',
+  inicio:[176,138],piso:[116,126,262,150],ambiente:{musica:'tercero',lluvia:0},penumbra:'rgba(16,8,52,.72)',
   brillos:()=>[[70,24,46,'#8fa4ff',.4,1,6]],
   fondo(g,j){const {pieza,caja,TINTA}=A,R=azar(47);
     // el techo no está: se ve el cielo entre las vigas
